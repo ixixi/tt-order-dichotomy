@@ -809,3 +809,59 @@ import TTOrder
 #print axioms TTOrder.padded_lower
 #check TTOrder.unary_reduction
 #print axioms TTOrder.unary_reduction
+
+-- TTOrder.Upper.Crossing.Array
+#check TTOrder.Crossing.corner_le_band
+#print axioms TTOrder.Crossing.corner_le_band
+#check TTOrder.Crossing.corner_le_wing
+#print axioms TTOrder.Crossing.corner_le_wing
+#check TTOrder.Crossing.wing_le_front
+#print axioms TTOrder.Crossing.wing_le_front
+#check TTOrder.Crossing.band_le_front
+#print axioms TTOrder.Crossing.band_le_front
+#check TTOrder.Crossing.band_sub
+#print axioms TTOrder.Crossing.band_sub
+#check TTOrder.Crossing.band_eval
+#print axioms TTOrder.Crossing.band_eval
+#check TTOrder.Crossing.outside_le_wing
+#print axioms TTOrder.Crossing.outside_le_wing
+#check TTOrder.Crossing.inside_le_band
+#print axioms TTOrder.Crossing.inside_le_band
+#check TTOrder.Crossing.outside_turn
+#print axioms TTOrder.Crossing.outside_turn
+#check TTOrder.Crossing.inside_turn
+#print axioms TTOrder.Crossing.inside_turn
+
+-- TTOrder.Upper.Crossing.Bound
+#check TTOrder.Crossing.spread
+#print axioms TTOrder.Crossing.spread
+#check TTOrder.Crossing.thin
+#print axioms TTOrder.Crossing.thin
+#check TTOrder.Crossing.crossing_bound
+#print axioms TTOrder.Crossing.crossing_bound
+#check TTOrder.Crossing.crossing_tight
+#print axioms TTOrder.Crossing.crossing_tight
+
+-- TTOrder.Upper.Crossing.Cuts
+#check TTOrder.Crossing.select_out
+#print axioms TTOrder.Crossing.select_out
+#check TTOrder.Crossing.bundle_front
+#print axioms TTOrder.Crossing.bundle_front
+#check TTOrder.Crossing.turn_bundle
+#print axioms TTOrder.Crossing.turn_bundle
+#check TTOrder.Crossing.separate
+#print axioms TTOrder.Crossing.separate
+#check TTOrder.Crossing.coordinate
+#print axioms TTOrder.Crossing.coordinate
+#check TTOrder.Crossing.outside_cut
+#print axioms TTOrder.Crossing.outside_cut
+#check TTOrder.Crossing.inside_cut
+#print axioms TTOrder.Crossing.inside_cut
+
+-- TTOrder.Upper.Crossing
+#check TTOrder.crossing_at_rank
+#print axioms TTOrder.crossing_at_rank
+#check TTOrder.high_crossing
+#print axioms TTOrder.high_crossing
+#check TTOrder.high_crossing_map
+#print axioms TTOrder.high_crossing_map

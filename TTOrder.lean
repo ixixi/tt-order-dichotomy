@@ -7,3 +7,4 @@ public import TTOrder.Upper.Threshold
 public import TTOrder.Upper.Implication
 public import TTOrder.Algebra.Extract
 public import TTOrder.Clock.Equivalence
+public import TTOrder.Upper.Crossing
