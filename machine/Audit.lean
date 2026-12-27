@@ -962,6 +962,146 @@ import TTOrderMachine
 #check TTOrder.Queue.HeavyTime.row
 #print axioms TTOrder.Queue.HeavyTime.row
 
+-- TTOrderMachine.FlatHigh.Size
+#check TTOrder.FlatHigh.moves_mem
+#print axioms TTOrder.FlatHigh.moves_mem
+#check TTOrder.FlatHigh.append_axis
+#print axioms TTOrder.FlatHigh.append_axis
+#check TTOrder.FlatHigh.tick_size
+#print axioms TTOrder.FlatHigh.tick_size
+#check TTOrder.FlatHigh.inner_size
+#print axioms TTOrder.FlatHigh.inner_size
+#check TTOrder.FlatHigh.trial_size
+#print axioms TTOrder.FlatHigh.trial_size
+#check TTOrder.FlatHigh.phase_size
+#print axioms TTOrder.FlatHigh.phase_size
+
+-- TTOrderMachine.FlatHigh.Tick
+#check TTOrder.FlatHigh.Timed.pull
+#print axioms TTOrder.FlatHigh.Timed.pull
+#check TTOrder.FlatHigh.Timed.read
+#print axioms TTOrder.FlatHigh.Timed.read
+#check TTOrder.FlatHigh.Timed.front_time
+#print axioms TTOrder.FlatHigh.Timed.front_time
+#check TTOrder.FlatHigh.Timed.back_time
+#print axioms TTOrder.FlatHigh.Timed.back_time
+#check TTOrder.FlatHigh.Timed.moves_time
+#print axioms TTOrder.FlatHigh.Timed.moves_time
+#check TTOrder.FlatHigh.Timed.done_time
+#print axioms TTOrder.FlatHigh.Timed.done_time
+#check TTOrder.FlatHigh.Timed.tick_time
+#print axioms TTOrder.FlatHigh.Timed.tick_time
+#check TTOrder.FlatHigh.tickBudget_time
+#print axioms TTOrder.FlatHigh.tickBudget_time
+#check TTOrder.FlatHigh.phaseBudget_time
+#print axioms TTOrder.FlatHigh.phaseBudget_time
+
+-- TTOrderMachine.FlatHigh
+#check TTOrder.FlatHigh.repeat_time
+#print axioms TTOrder.FlatHigh.repeat_time
+#check TTOrder.FlatHigh.Timed.through_time
+#print axioms TTOrder.FlatHigh.Timed.through_time
+#check TTOrder.FlatHigh.Timed.trial_time
+#print axioms TTOrder.FlatHigh.Timed.trial_time
+#check TTOrder.FlatHigh.Timed.phase_time
+#print axioms TTOrder.FlatHigh.Timed.phase_time
+#check TTOrder.FlatHigh.Timed.phases_time
+#print axioms TTOrder.FlatHigh.Timed.phases_time
+#check TTOrder.FlatHigh.solve_time
+#print axioms TTOrder.FlatHigh.solve_time
+
+-- TTOrderMachine.LowTime
+#check TTOrder.Low.Fast.pull
+#print axioms TTOrder.Low.Fast.pull
+#check TTOrder.Low.Fast.probe_time
+#print axioms TTOrder.Low.Fast.probe_time
+#check TTOrder.Low.Fast.direct_time
+#print axioms TTOrder.Low.Fast.direct_time
+#check TTOrder.Low.Fast.pair_time
+#print axioms TTOrder.Low.Fast.pair_time
+#check TTOrder.Low.Fast.choose_time
+#print axioms TTOrder.Low.Fast.choose_time
+
+-- TTOrderMachine.Low
+#check TTOrder.Low.key_eq
+#print axioms TTOrder.Low.key_eq
+#check TTOrder.Low.ask_ok
+#print axioms TTOrder.Low.ask_ok
+#check TTOrder.Low.fast
+#print axioms TTOrder.Low.fast
+#check TTOrder.Low.ground_eq
+#print axioms TTOrder.Low.ground_eq
+#check TTOrder.Low.read_ok
+#print axioms TTOrder.Low.read_ok
+#check TTOrder.Low.read_time
+#print axioms TTOrder.Low.read_time
+#check TTOrder.Low.search_two
+#print axioms TTOrder.Low.search_two
+#check TTOrder.Low.search_three
+#print axioms TTOrder.Low.search_three
+#check TTOrder.Low.rational_two
+#print axioms TTOrder.Low.rational_two
+#check TTOrder.Low.finite_two
+#print axioms TTOrder.Low.finite_two
+#check TTOrder.Low.rational_three
+#print axioms TTOrder.Low.rational_three
+#check TTOrder.Low.finite_three
+#print axioms TTOrder.Low.finite_three
+
+-- TTOrderMachine.FlatAlgebra
+#check TTOrder.FlatAlgebra.row_time
+#print axioms TTOrder.FlatAlgebra.row_time
+#check TTOrder.FlatAlgebra.dimension_time
+#print axioms TTOrder.FlatAlgebra.dimension_time
+#check TTOrder.FlatAlgebra.contains_time
+#print axioms TTOrder.FlatAlgebra.contains_time
+#check TTOrder.FlatAlgebra.prune_time
+#print axioms TTOrder.FlatAlgebra.prune_time
+#check TTOrder.FlatAlgebra.products_time
+#print axioms TTOrder.FlatAlgebra.products_time
+#check TTOrder.FlatAlgebra.powers_time
+#print axioms TTOrder.FlatAlgebra.powers_time
+#check TTOrder.FlatAlgebra.basis_time
+#print axioms TTOrder.FlatAlgebra.basis_time
+#check TTOrder.FlatAlgebra.central_time
+#print axioms TTOrder.FlatAlgebra.central_time
+#check TTOrder.FlatAlgebra.fast
+#print axioms TTOrder.FlatAlgebra.fast
+#check TTOrder.FlatAlgebra.rational_time
+#print axioms TTOrder.FlatAlgebra.rational_time
+#check TTOrder.FlatAlgebra.finite_time
+#print axioms TTOrder.FlatAlgebra.finite_time
+
+-- TTOrderMachine.FlatSelect
+#check TTOrder.FlatSelect.slots_time
+#print axioms TTOrder.FlatSelect.slots_time
+#check TTOrder.FlatSelect.familySize_time
+#print axioms TTOrder.FlatSelect.familySize_time
+#check TTOrder.FlatSelect.winners_time
+#print axioms TTOrder.FlatSelect.winners_time
+#check TTOrder.FlatSelect.Fast.pull
+#print axioms TTOrder.FlatSelect.Fast.pull
+#check TTOrder.FlatSelect.pool_time
+#print axioms TTOrder.FlatSelect.pool_time
+#check TTOrder.FlatSelect.algebra_time
+#print axioms TTOrder.FlatSelect.algebra_time
+#check TTOrder.FlatSelect.covered_time
+#print axioms TTOrder.FlatSelect.covered_time
+#check TTOrder.FlatSelect.dim_time
+#print axioms TTOrder.FlatSelect.dim_time
+#check TTOrder.FlatSelect.enough_time
+#print axioms TTOrder.FlatSelect.enough_time
+#check TTOrder.FlatSelect.best_time
+#print axioms TTOrder.FlatSelect.best_time
+#check TTOrder.FlatSelect.run_time
+#print axioms TTOrder.FlatSelect.run_time
+
+-- TTOrderMachine.FlatSelect.Provider
+#check TTOrder.FlatSelect.provider_fast
+#print axioms TTOrder.FlatSelect.provider_fast
+#check TTOrder.FlatSelect.provider_run_time
+#print axioms TTOrder.FlatSelect.provider_run_time
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

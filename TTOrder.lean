@@ -73,3 +73,7 @@ public import TTOrder.Cost.FlatPivot
 public import TTOrder.Cost.Queue.Engine
 public import TTOrder.Cost.FlatChannels
 public import TTOrder.Cost.Queue.Strategy
+
+public import TTOrder.Cost.Low.Order
+public import TTOrder.Cost.FlatAlgebra
+public import TTOrder.Cost.FlatSelect

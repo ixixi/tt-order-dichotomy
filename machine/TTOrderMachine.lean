@@ -19,3 +19,7 @@ public import TTOrderMachine.FlatBook
 public import TTOrderMachine.EngineTime
 public import TTOrderMachine.FlatChannels
 public import TTOrderMachine.GateTime
+
+public import TTOrderMachine.Low
+public import TTOrderMachine.FlatAlgebra
+public import TTOrderMachine.FlatSelect.Provider
