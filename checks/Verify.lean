@@ -208,6 +208,48 @@ import TTOrder
 #check TTOrder.implication_cube_four
 #print axioms TTOrder.implication_cube_four
 
+-- TTOrder.Upper.Monotone
+#check TTOrder.contracted_swap
+#print axioms TTOrder.contracted_swap
+#check TTOrder.contracted_enlarge_left
+#print axioms TTOrder.contracted_enlarge_left
+#check TTOrder.contracted_enlarge
+#print axioms TTOrder.contracted_enlarge
+#check TTOrder.rank_le_partialRank
+#print axioms TTOrder.rank_le_partialRank
+#check TTOrder.partialRank_attained
+#print axioms TTOrder.partialRank_attained
+#check TTOrder.partialRank_mono
+#print axioms TTOrder.partialRank_mono
+#check TTOrder.partialRank_swap
+#print axioms TTOrder.partialRank_swap
+
+-- TTOrder.Upper.Endpoints
+#check TTOrder.contracted_coordinate
+#print axioms TTOrder.contracted_coordinate
+#check TTOrder.partialRank_pos
+#print axioms TTOrder.partialRank_pos
+#check TTOrder.partialRank_empty
+#print axioms TTOrder.partialRank_empty
+#check TTOrder.contracted_compl_rank
+#print axioms TTOrder.contracted_compl_rank
+#check TTOrder.partialRank_compl
+#print axioms TTOrder.partialRank_compl
+#check TTOrder.partialRank_one_side
+#print axioms TTOrder.partialRank_one_side
+
+-- TTOrder.Upper.Deletion
+#check TTOrder.partialRank_sound_map
+#print axioms TTOrder.partialRank_sound_map
+#check TTOrder.witness_projection
+#print axioms TTOrder.witness_projection
+#check TTOrder.eraseBlocks_single
+#print axioms TTOrder.eraseBlocks_single
+#check TTOrder.delete_singleton
+#print axioms TTOrder.delete_singleton
+#check TTOrder.small_witness_map
+#print axioms TTOrder.small_witness_map
+
 -- TTOrder.Algebra.Orbit
 #check TTOrder.orbitMap_apply
 #print axioms TTOrder.orbitMap_apply
