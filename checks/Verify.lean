@@ -1383,3 +1383,55 @@ import TTOrder
 #print axioms TTOrder.product_residual
 #check TTOrder.product_extract
 #print axioms TTOrder.product_extract
+
+-- TTOrder.Upper.Sides.Boundary
+#check TTOrder.linked_two
+#print axioms TTOrder.linked_two
+#check TTOrder.LinkedAt.inter_le
+#print axioms TTOrder.LinkedAt.inter_le
+#check TTOrder.LinkedAt.union_le
+#print axioms TTOrder.LinkedAt.union_le
+#check TTOrder.RankBoundary.rest'
+#print axioms TTOrder.RankBoundary.rest'
+#check TTOrder.RankBoundary.reverse
+#print axioms TTOrder.RankBoundary.reverse
+#check TTOrder.RankBoundary.disjoint
+#print axioms TTOrder.RankBoundary.disjoint
+#check TTOrder.RankBoundary.outside
+#print axioms TTOrder.RankBoundary.outside
+#check TTOrder.RankBoundary.clamp
+#print axioms TTOrder.RankBoundary.clamp
+
+-- TTOrder.Upper.Sides.Strong
+#check TTOrder.RankBoundary.orient
+#print axioms TTOrder.RankBoundary.orient
+#check TTOrder.strong_side
+#print axioms TTOrder.strong_side
+
+-- TTOrder.Upper.Sides.Reuse
+#check TTOrder.RankBoundary.crossing_exterior
+#print axioms TTOrder.RankBoundary.crossing_exterior
+#check TTOrder.RankBoundary.align
+#print axioms TTOrder.RankBoundary.align
+#check TTOrder.RankBoundary.align_le
+#print axioms TTOrder.RankBoundary.align_le
+#check TTOrder.RankBoundary.align_rank
+#print axioms TTOrder.RankBoundary.align_rank
+#check TTOrder.RankBoundary.diff
+#print axioms TTOrder.RankBoundary.diff
+#check TTOrder.RankBoundary.move
+#print axioms TTOrder.RankBoundary.move
+#check TTOrder.RankBoundary.transport
+#print axioms TTOrder.RankBoundary.transport
+#check TTOrder.aligned_boundary
+#print axioms TTOrder.aligned_boundary
+
+-- TTOrder.Upper.Sides.Laminar
+#check TTOrder.laminar_bound
+#print axioms TTOrder.laminar_bound
+#check TTOrder.StrongSide.flip
+#print axioms TTOrder.StrongSide.flip
+#check TTOrder.StrongSide.nested
+#print axioms TTOrder.StrongSide.nested
+#check TTOrder.strong_count
+#print axioms TTOrder.strong_count
