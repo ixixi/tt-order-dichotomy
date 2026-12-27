@@ -4525,3 +4525,105 @@ import TTOrder
 #print axioms TTOrder.FlatPivot.from_label
 #check TTOrder.FlatPivot.witness_spec
 #print axioms TTOrder.FlatPivot.witness_spec
+
+-- TTOrder.Cost.FlatBook.Keys
+#check TTOrder.FlatBook.ground_mem
+#print axioms TTOrder.FlatBook.ground_mem
+#check TTOrder.FlatBook.ground_preimage
+#print axioms TTOrder.FlatBook.ground_preimage
+#check TTOrder.FlatBook.singleton
+#print axioms TTOrder.FlatBook.singleton
+#check TTOrder.FlatBook.key_filter
+#print axioms TTOrder.FlatBook.key_filter
+#check TTOrder.FlatBook.nonempty
+#print axioms TTOrder.FlatBook.nonempty
+#check TTOrder.FlatBook.any_key
+#print axioms TTOrder.FlatBook.any_key
+#check TTOrder.FlatBook.add_key
+#print axioms TTOrder.FlatBook.add_key
+#check TTOrder.FlatBook.diff_key
+#print axioms TTOrder.FlatBook.diff_key
+#check TTOrder.FlatBook.meets_key
+#print axioms TTOrder.FlatBook.meets_key
+#check TTOrder.FlatBook.contained_key
+#print axioms TTOrder.FlatBook.contained_key
+#check TTOrder.FlatBook.cover
+#print axioms TTOrder.FlatBook.cover
+#check TTOrder.FlatBook.ground_key
+#print axioms TTOrder.FlatBook.ground_key
+#check TTOrder.FlatBook.ground_length
+#print axioms TTOrder.FlatBook.ground_length
+#check TTOrder.FlatBook.any_ground
+#print axioms TTOrder.FlatBook.any_ground
+#check TTOrder.FlatBook.all_ground
+#print axioms TTOrder.FlatBook.all_ground
+#check TTOrder.FlatBook.neg_key
+#print axioms TTOrder.FlatBook.neg_key
+#check TTOrder.FlatBook.rest_key
+#print axioms TTOrder.FlatBook.rest_key
+#check TTOrder.FlatBook.Accurate.test_key
+#print axioms TTOrder.FlatBook.Accurate.test_key
+#check TTOrder.FlatBook.Accurate.cut_key
+#print axioms TTOrder.FlatBook.Accurate.cut_key
+
+-- TTOrder.Cost.FlatBook.Least
+#check TTOrder.FlatBook.step_key
+#print axioms TTOrder.FlatBook.step_key
+#check TTOrder.FlatBook.walk_key
+#print axioms TTOrder.FlatBook.walk_key
+#check TTOrder.FlatBook.walk_mem
+#print axioms TTOrder.FlatBook.walk_mem
+#check TTOrder.FlatBook.Accurate.edge_key
+#print axioms TTOrder.FlatBook.Accurate.edge_key
+#check TTOrder.FlatBook.Accurate.seed_key
+#print axioms TTOrder.FlatBook.Accurate.seed_key
+#check TTOrder.FlatBook.Accurate.raw_key
+#print axioms TTOrder.FlatBook.Accurate.raw_key
+#check TTOrder.FlatBook.Accurate.least_key
+#print axioms TTOrder.FlatBook.Accurate.least_key
+#check TTOrder.FlatBook.Accurate.cell_key
+#print axioms TTOrder.FlatBook.Accurate.cell_key
+
+-- TTOrder.Cost.FlatBook.Survey
+#check TTOrder.FlatBook.crosses_key
+#print axioms TTOrder.FlatBook.crosses_key
+#check TTOrder.FlatBook.Accurate.side_key
+#print axioms TTOrder.FlatBook.Accurate.side_key
+#check TTOrder.FlatBook.Accurate.candidate_key
+#print axioms TTOrder.FlatBook.Accurate.candidate_key
+#check TTOrder.FlatBook.Accurate.clean_key
+#print axioms TTOrder.FlatBook.Accurate.clean_key
+#check TTOrder.FlatBook.Accurate.strong_candidate
+#print axioms TTOrder.FlatBook.Accurate.strong_candidate
+#check TTOrder.FlatBook.Accurate.recognizes
+#print axioms TTOrder.FlatBook.Accurate.recognizes
+
+-- TTOrder.Cost.FlatBook.Boundary
+#check TTOrder.FlatBook.Accurate.valid_key
+#print axioms TTOrder.FlatBook.Accurate.valid_key
+#check TTOrder.FlatBook.Accurate.choices_sound
+#print axioms TTOrder.FlatBook.Accurate.choices_sound
+#check TTOrder.FlatBook.Accurate.left_sound
+#print axioms TTOrder.FlatBook.Accurate.left_sound
+#check TTOrder.FlatBook.Accurate.choices_complete
+#print axioms TTOrder.FlatBook.Accurate.choices_complete
+#check TTOrder.FlatBook.Accurate.accept_key
+#print axioms TTOrder.FlatBook.Accurate.accept_key
+
+-- TTOrder.Cost.FlatBook
+#check TTOrder.FlatBook.Correct.mem
+#print axioms TTOrder.FlatBook.Correct.mem
+#check TTOrder.FlatBook.Correct.size
+#print axioms TTOrder.FlatBook.Correct.size
+#check TTOrder.FlatBook.entries_correct
+#print axioms TTOrder.FlatBook.entries_correct
+
+-- TTOrder.Cost.Queue.Engine
+#check TTOrder.Queue.Runs.refresh
+#print axioms TTOrder.Queue.Runs.refresh
+#check TTOrder.Queue.Runs.stored
+#print axioms TTOrder.Queue.Runs.stored
+#check TTOrder.Queue.Runs.answer
+#print axioms TTOrder.Queue.Runs.answer
+#check TTOrder.Queue.Runs.order
+#print axioms TTOrder.Queue.Runs.order

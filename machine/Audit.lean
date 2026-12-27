@@ -796,6 +796,84 @@ import TTOrderMachine
 #check TTOrder.Queue.verify_time
 #print axioms TTOrder.Queue.verify_time
 
+-- TTOrderMachine.FlatBook.Keys
+#check TTOrder.FlatBook.Fast.pull
+#print axioms TTOrder.FlatBook.Fast.pull
+#check TTOrder.FlatBook.Fast.read
+#print axioms TTOrder.FlatBook.Fast.read
+#check TTOrder.FlatBook.one_time
+#print axioms TTOrder.FlatBook.one_time
+#check TTOrder.FlatBook.add_time
+#print axioms TTOrder.FlatBook.add_time
+#check TTOrder.FlatBook.diff_time
+#print axioms TTOrder.FlatBook.diff_time
+#check TTOrder.FlatBook.free_time
+#print axioms TTOrder.FlatBook.free_time
+#check TTOrder.FlatBook.rest_time
+#print axioms TTOrder.FlatBook.rest_time
+#check TTOrder.FlatBook.neg_time
+#print axioms TTOrder.FlatBook.neg_time
+#check TTOrder.FlatBook.meets_time
+#print axioms TTOrder.FlatBook.meets_time
+#check TTOrder.FlatBook.contained_time
+#print axioms TTOrder.FlatBook.contained_time
+#check TTOrder.FlatBook.Fast.test_time
+#print axioms TTOrder.FlatBook.Fast.test_time
+#check TTOrder.FlatBook.Fast.cut_time
+#print axioms TTOrder.FlatBook.Fast.cut_time
+
+-- TTOrderMachine.FlatBook.Reach
+#check TTOrder.FlatBook.Fast.edge_time
+#print axioms TTOrder.FlatBook.Fast.edge_time
+#check TTOrder.FlatBook.Fast.seed_time
+#print axioms TTOrder.FlatBook.Fast.seed_time
+#check TTOrder.FlatBook.FastGraph.pull
+#print axioms TTOrder.FlatBook.FastGraph.pull
+#check TTOrder.FlatBook.FastGraph.step_time
+#print axioms TTOrder.FlatBook.FastGraph.step_time
+#check TTOrder.FlatBook.FastGraph.walk_time
+#print axioms TTOrder.FlatBook.FastGraph.walk_time
+#check TTOrder.FlatBook.Fast.graph
+#print axioms TTOrder.FlatBook.Fast.graph
+
+-- TTOrderMachine.FlatBook.Survey
+#check TTOrder.FlatBook.Fast.raw_time
+#print axioms TTOrder.FlatBook.Fast.raw_time
+#check TTOrder.FlatBook.Fast.least_time
+#print axioms TTOrder.FlatBook.Fast.least_time
+#check TTOrder.FlatBook.Fast.side_time
+#print axioms TTOrder.FlatBook.Fast.side_time
+#check TTOrder.FlatBook.Fast.candidates_time
+#print axioms TTOrder.FlatBook.Fast.candidates_time
+
+-- TTOrderMachine.FlatBook
+#check TTOrder.FlatBook.crosses_time
+#print axioms TTOrder.FlatBook.crosses_time
+#check TTOrder.FlatBook.Fast.clean_time
+#print axioms TTOrder.FlatBook.Fast.clean_time
+#check TTOrder.FlatBook.Fast.valid_time
+#print axioms TTOrder.FlatBook.Fast.valid_time
+#check TTOrder.FlatBook.Fast.choices_time
+#print axioms TTOrder.FlatBook.Fast.choices_time
+#check TTOrder.FlatBook.Fast.accept_time
+#print axioms TTOrder.FlatBook.Fast.accept_time
+#check TTOrder.FlatBook.Fast.entries_time
+#print axioms TTOrder.FlatBook.Fast.entries_time
+#check TTOrder.FlatBook.entries_time
+#print axioms TTOrder.FlatBook.entries_time
+
+-- TTOrderMachine.EngineTime
+#check TTOrder.Queue.capacity_bound
+#print axioms TTOrder.Queue.capacity_bound
+#check TTOrder.Queue.capacity_time
+#print axioms TTOrder.Queue.capacity_time
+#check TTOrder.Queue.Efficient.refresh
+#print axioms TTOrder.Queue.Efficient.refresh
+#check TTOrder.Queue.Efficient.store
+#print axioms TTOrder.Queue.Efficient.store
+#check TTOrder.Queue.Efficient.solve
+#print axioms TTOrder.Queue.Efficient.solve
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

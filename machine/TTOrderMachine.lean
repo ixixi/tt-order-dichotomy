@@ -15,3 +15,5 @@ public import TTOrderMachine.FlatPad
 public import TTOrderMachine.Components
 public import TTOrderMachine.FlatPivot
 public import TTOrderMachine.WalkTime
+public import TTOrderMachine.FlatBook
+public import TTOrderMachine.EngineTime
