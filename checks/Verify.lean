@@ -3003,3 +3003,147 @@ import TTOrder
 #print axioms TTOrder.Path.concrete_size
 #check TTOrder.Path.concrete_unary
 #print axioms TTOrder.Path.concrete_unary
+
+-- TTOrder.Cost.Elimination.Scan
+#check TTOrder.Elimination.choose_none
+#print axioms TTOrder.Elimination.choose_none
+#check TTOrder.Elimination.choose_some
+#print axioms TTOrder.Elimination.choose_some
+#check TTOrder.Elimination.clear_zero
+#print axioms TTOrder.Elimination.clear_zero
+#check TTOrder.Elimination.scan_length
+#print axioms TTOrder.Elimination.scan_length
+#check TTOrder.Elimination.scan_subset
+#print axioms TTOrder.Elimination.scan_subset
+#check TTOrder.Elimination.scan_vanish
+#print axioms TTOrder.Elimination.scan_vanish
+#check TTOrder.Elimination.selection
+#print axioms TTOrder.Elimination.selection
+
+-- TTOrder.Cost.Elimination.Invariant
+#check TTOrder.Elimination.initial
+#print axioms TTOrder.Elimination.initial
+#check TTOrder.Elimination.Stage.update
+#print axioms TTOrder.Elimination.Stage.update
+#check TTOrder.Elimination.During.stage
+#print axioms TTOrder.Elimination.During.stage
+
+-- TTOrder.Cost.Elimination.Projection
+#check TTOrder.Elimination.aug_col
+#print axioms TTOrder.Elimination.aug_col
+#check TTOrder.Elimination.aug_last
+#print axioms TTOrder.Elimination.aug_last
+#check TTOrder.Elimination.projection_mem
+#print axioms TTOrder.Elimination.projection_mem
+#check TTOrder.Elimination.residual_eq
+#print axioms TTOrder.Elimination.residual_eq
+#check TTOrder.Elimination.residual_coordinate
+#print axioms TTOrder.Elimination.residual_coordinate
+
+-- TTOrder.Cost.Elimination.Word
+#check TTOrder.Elimination.augmented_entries
+#print axioms TTOrder.Elimination.augmented_entries
+#check TTOrder.Elimination.probe_entries
+#print axioms TTOrder.Elimination.probe_entries
+#check TTOrder.Elimination.work_word
+#print axioms TTOrder.Elimination.work_word
+#check TTOrder.Elimination.during_word
+#print axioms TTOrder.Elimination.during_word
+
+-- TTOrder.Cost.Elimination.Cells
+#check TTOrder.Elimination.sized
+#print axioms TTOrder.Elimination.sized
+#check TTOrder.Elimination.div_size
+#print axioms TTOrder.Elimination.div_size
+#check TTOrder.Elimination.mul_size
+#print axioms TTOrder.Elimination.mul_size
+#check TTOrder.Elimination.update_sizes
+#print axioms TTOrder.Elimination.update_sizes
+
+-- TTOrder.Cost.Elimination.Compress
+#check TTOrder.Elimination.compress_spec
+#print axioms TTOrder.Elimination.compress_spec
+#check TTOrder.Elimination.old_reduce
+#print axioms TTOrder.Elimination.old_reduce
+#check TTOrder.Elimination.expand_zero
+#print axioms TTOrder.Elimination.expand_zero
+#check TTOrder.Elimination.sweepRows_equiv
+#print axioms TTOrder.Elimination.sweepRows_equiv
+#check TTOrder.Elimination.decision
+#print axioms TTOrder.Elimination.decision
+#check TTOrder.Elimination.sweepRows_card
+#print axioms TTOrder.Elimination.sweepRows_card
+#check TTOrder.Elimination.cost_mono
+#print axioms TTOrder.Elimination.cost_mono
+#check TTOrder.Elimination.expand_card
+#print axioms TTOrder.Elimination.expand_card
+#check TTOrder.Elimination.sweepRows_cost
+#print axioms TTOrder.Elimination.sweepRows_cost
+
+-- TTOrder.Cost.Elimination.Candidates
+#check TTOrder.Elimination.survive
+#print axioms TTOrder.Elimination.survive
+#check TTOrder.Elimination.trial_sound
+#print axioms TTOrder.Elimination.trial_sound
+#check TTOrder.Elimination.trial_bounds
+#print axioms TTOrder.Elimination.trial_bounds
+#check TTOrder.Elimination.workBits_mono
+#print axioms TTOrder.Elimination.workBits_mono
+#check TTOrder.Elimination.cell_bound
+#print axioms TTOrder.Elimination.cell_bound
+#check TTOrder.Elimination.arithmetic_bound
+#print axioms TTOrder.Elimination.arithmetic_bound
+
+-- TTOrder.Cost.Elimination
+#check TTOrder.Elimination.on_bits
+#print axioms TTOrder.Elimination.on_bits
+#check TTOrder.Elimination.rational_test
+#print axioms TTOrder.Elimination.rational_test
+
+-- TTOrder.Cost.Fixed.Basic
+#check TTOrder.Fixed.axes_tag
+#print axioms TTOrder.Fixed.axes_tag
+#check TTOrder.Fixed.tag_data
+#print axioms TTOrder.Fixed.tag_data
+
+-- TTOrder.Cost.Fixed.Rank
+#check TTOrder.Fixed.values_minor
+#print axioms TTOrder.Fixed.values_minor
+#check TTOrder.Fixed.minor_values
+#print axioms TTOrder.Fixed.minor_values
+#check TTOrder.Fixed.cutRank_iff
+#print axioms TTOrder.Fixed.cutRank_iff
+#check TTOrder.Fixed.cutRank_le_iff
+#print axioms TTOrder.Fixed.cutRank_le_iff
+#check TTOrder.Fixed.fits_iff
+#print axioms TTOrder.Fixed.fits_iff
+#check TTOrder.Fixed.fits_all_iff
+#print axioms TTOrder.Fixed.fits_all_iff
+
+-- TTOrder.Cost.Fixed.Walk
+#check TTOrder.Fixed.board_card
+#print axioms TTOrder.Fixed.board_card
+#check TTOrder.Fixed.states_card
+#print axioms TTOrder.Fixed.states_card
+#check TTOrder.Fixed.mem_step
+#print axioms TTOrder.Fixed.mem_step
+#check TTOrder.Fixed.run_same
+#print axioms TTOrder.Fixed.run_same
+#check TTOrder.Fixed.branch
+#print axioms TTOrder.Fixed.branch
+#check TTOrder.Fixed.unbranch
+#print axioms TTOrder.Fixed.unbranch
+#check TTOrder.Fixed.states_iff
+#print axioms TTOrder.Fixed.states_iff
+
+-- TTOrder.Cost.Fixed.Test
+#check TTOrder.Fixed.finalCheck_iff
+#print axioms TTOrder.Fixed.finalCheck_iff
+#check TTOrder.Fixed.test_tape
+#print axioms TTOrder.Fixed.test_tape
+#check TTOrder.Fixed.test_iff
+#print axioms TTOrder.Fixed.test_iff
+#check TTOrder.Fixed.test_false_iff
+#print axioms TTOrder.Fixed.test_false_iff
+#check TTOrder.Fixed.fits_test
+#print axioms TTOrder.Fixed.fits_test
