@@ -17,7 +17,7 @@ rev = "f0eaf35eb76b91b54f5f62da8358e3f423a724d5"
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
 
 [[lean_lib]]
 name = "TTOrderMachine"

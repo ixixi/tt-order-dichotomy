@@ -121,7 +121,7 @@ For the encoded version, [Input](TTOrder/Cost/Encoding/Input.lean) checks the di
 
 ## Reproduce the checks
 
-Use Lean 4.37.1 and the dependencies pinned in `lake-manifest.json`. From a fresh checkout run
+This verification snapshot uses Lean 4.37.0 and the [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a) pinned by CSLib and Cslib Frontier. The [preprint snapshot](https://github.com/ixixi/tt-order-dichotomy/tree/4f0efb7929c5a27a5b743b8ad5f3a559bb9f9ba5) used Lean 4.37.1. The paper and the mathematical development are unchanged. From a fresh checkout run
 
 ```sh
 lake exe cache get $(grep -rh '^public import Mathlib\.' TTOrder/ | awk '{print $3}' | sort -u)

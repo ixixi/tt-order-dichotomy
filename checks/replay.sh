@@ -28,7 +28,7 @@ lake "${options[@]}" env bash -eu -o pipefail -c '
     con-ron --verified --jobs=4 complete.ndjson
 ' bash "$work"
 
-# Match the export targets of Lake.CLI.Check.compareIt in Lean 4.37.1.
+# Match the export targets of Lake.CLI.Check.compareIt in Lean 4.37.0.
 # The comparison covers the general decision problem only.
 targets=(Quot Quot.mk Quot.lift Quot.ind TTOrderReview.fixed_width_dichotomy
     propext Quot.sound Classical.choice

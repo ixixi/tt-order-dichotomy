@@ -46,7 +46,7 @@ automation:
     - method: agent
       framework: OpenAI Codex
       models: [GPT-6]
-      tool_setup: Lean 4.37.1 with Lake, Mathlib, CSLib and Cslib Frontier.
+      tool_setup: Lean 4.37.0 with Lake, Mathlib, CSLib and Cslib Frontier.
     - method: other
       framework: Google Gemini
       models: [Gemini Carbon]
