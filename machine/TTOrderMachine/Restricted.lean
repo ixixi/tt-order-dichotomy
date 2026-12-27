@@ -58,11 +58,8 @@ theorem decoded_hardMap (s : Encoding.Bits) (t : ℕ) :
 def restrictedLanguage (r : Reader c) (b : ℕ) : Set (List Bool) :=
   {s | ∃ X, Encoding.Input.decode r s = some X ∧ Supplied b X ∧ HasOrder X.eval b}
 
-theorem restricted_hard (r : Reader c) (b : ℕ) (hb : 5 ≤ b) :
-    NPHard encBits (restrictedLanguage r b) := by
-  obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hb
-  apply ThreePartitionCompat.unary_npComplete.2.trans
-  refine ⟨hardMap c t,hardMap_time c t,fun s => ?_⟩
+theorem hardMap_restricted_iff (r : Reader c) (t : ℕ) (s : Encoding.Bits) :
+    s ∈ ThreePartitionCompat.unaryLanguage ↔ hardMap c t s ∈ restrictedLanguage r (5+t) := by
   obtain ⟨_,hw⟩ := decoded_hardMap s t
   obtain ⟨X,_,hx,_,hs,_⟩ := hw K c r
   rw [hardMap_iff r t]
@@ -72,5 +69,11 @@ theorem restricted_hard (r : Reader c) (b : ℕ) (hb : 5 ≤ b) :
   · exact fun h => ⟨X,hx,hs,h⟩
   · rintro ⟨Y,hy,_,h⟩
     exact Option.some.inj (hy.symm.trans hx) ▸ h
+
+theorem restricted_hard (r : Reader c) (b : ℕ) (hb : 5 ≤ b) :
+    NPHard encBits (restrictedLanguage r b) := by
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hb
+  apply ThreePartitionCompat.unary_npComplete.2.trans
+  exact ⟨hardMap c t,hardMap_time c t,hardMap_restricted_iff r t⟩
 
 end TTOrder

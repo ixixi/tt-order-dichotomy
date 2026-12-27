@@ -39,7 +39,7 @@ theorem Within.answer {F : Type} [Field F] [Infinite F] {φ : K →+* F}
   · rw [hasOrder_map]
     simpa only [he] using hasOrder_pad T (4-b) b
 
-/-- Theorem 1.2. A correct outcome is independent of choices of tables
+/-- Search tables through width four. A correct outcome is independent of choices of tables
 and stored paths. The order itself may depend on these choices. -/
 theorem search_through_four [Nonempty I] (T : Tensor K n) (hb : 1 ≤ b) (h₄ : b ≤ 4) :
     let U := fun x => extend K (pad T (4-b) x)
@@ -63,10 +63,10 @@ theorem search_through_four [Nonempty I] (T : Tensor K n) (hb : 1 ≤ b) (h₄ :
   exact ⟨hf,((verify_reconstruct T hb hn).mp hf).2.2⟩
 
 open scoped Classical in
-/-- The rank gap in the reduction for Theorem 1.1 at b = 5+t.
+/-- The rank gap in the "Saving one state" reduction at b = 5+t.
 The input cores are specified independently of any witness for the packing.
-The machine package proves the complexity classification in
-`TTOrder.fixed_width_dichotomy`. -/
+The machine package proves the result on encoded inputs in
+`TTOrder.saving_one_state` and the classification in `TTOrder.fixed_width_dichotomy`. -/
 theorem uniform_rank_gap {P : Instance} (h : Valid3P P) (t : ℕ) :
     ∃ w : List (Axis P), ∀ (F : Type) [Field F],
       let C := (inputTT F h).pad t

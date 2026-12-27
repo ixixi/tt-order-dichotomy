@@ -135,6 +135,8 @@ import TTOrderMachine
 -- TTOrderMachine.Restricted
 #check TTOrder.decoded_hardMap
 #print axioms TTOrder.decoded_hardMap
+#check TTOrder.hardMap_restricted_iff
+#print axioms TTOrder.hardMap_restricted_iff
 #check TTOrder.restricted_hard
 #print axioms TTOrder.restricted_hard
 
@@ -153,6 +155,8 @@ import TTOrderMachine
 #print axioms TTOrder.restricted_mem_NP
 #check TTOrder.restricted_npComplete
 #print axioms TTOrder.restricted_npComplete
+#check TTOrder.saving_one_state
+#print axioms TTOrder.saving_one_state
 
 -- TTOrderMachine.Flat
 #check TTOrder.Flat.sane_time
