@@ -4627,3 +4627,125 @@ import TTOrder
 #print axioms TTOrder.Queue.Runs.answer
 #check TTOrder.Queue.Runs.order
 #print axioms TTOrder.Queue.Runs.order
+
+-- TTOrder.Cost.FlatChannels.Basic
+#check TTOrder.FlatChannels.keys_mem
+#print axioms TTOrder.FlatChannels.keys_mem
+#check TTOrder.FlatChannels.keys_size
+#print axioms TTOrder.FlatChannels.keys_size
+#check TTOrder.FlatChannels.tabulate
+#print axioms TTOrder.FlatChannels.tabulate
+#check TTOrder.FlatChannels.push_eq
+#print axioms TTOrder.FlatChannels.push_eq
+
+-- TTOrder.Cost.FlatChannels.Sweep
+#check TTOrder.FlatChannels.linear
+#print axioms TTOrder.FlatChannels.linear
+#check TTOrder.FlatChannels.advance
+#print axioms TTOrder.FlatChannels.advance
+#check TTOrder.FlatChannels.captures
+#print axioms TTOrder.FlatChannels.captures
+
+-- TTOrder.Cost.FlatChannels.Extract
+#check TTOrder.FlatChannels.path_length
+#print axioms TTOrder.FlatChannels.path_length
+#check TTOrder.FlatChannels.path_at
+#print axioms TTOrder.FlatChannels.path_at
+#check TTOrder.FlatChannels.layers_eq
+#print axioms TTOrder.FlatChannels.layers_eq
+#check TTOrder.FlatChannels.channels_eq
+#print axioms TTOrder.FlatChannels.channels_eq
+#check TTOrder.FlatChannels.size
+#print axioms TTOrder.FlatChannels.size
+#check TTOrder.FlatChannels.safe
+#print axioms TTOrder.FlatChannels.safe
+#check TTOrder.FlatChannels.minor_eq
+#print axioms TTOrder.FlatChannels.minor_eq
+#check TTOrder.FlatChannels.space_eq
+#print axioms TTOrder.FlatChannels.space_eq
+
+-- TTOrder.Cost.FlatChannels.Height
+#check TTOrder.FlatChannels.bound_of_empty
+#print axioms TTOrder.FlatChannels.bound_of_empty
+#check TTOrder.FlatChannels.bound_of_label
+#print axioms TTOrder.FlatChannels.bound_of_label
+#check TTOrder.FlatChannels.bound_witness
+#print axioms TTOrder.FlatChannels.bound_witness
+#check TTOrder.FlatChannels.bound_channel
+#print axioms TTOrder.FlatChannels.bound_channel
+#check TTOrder.FlatChannels.rational_size
+#print axioms TTOrder.FlatChannels.rational_size
+#check TTOrder.FlatChannels.trivial_size
+#print axioms TTOrder.FlatChannels.trivial_size
+
+-- TTOrder.Cost.FlatChannels
+#check TTOrder.FlatChannels.minor_map
+#print axioms TTOrder.FlatChannels.minor_map
+#check TTOrder.FlatChannels.coefficient_map
+#print axioms TTOrder.FlatChannels.coefficient_map
+#check TTOrder.FlatChannels.span_map
+#print axioms TTOrder.FlatChannels.span_map
+#check TTOrder.FlatChannels.space_map
+#print axioms TTOrder.FlatChannels.space_map
+
+-- TTOrder.Cost.Queue.Assemble
+#check TTOrder.Queue.allowed_eq
+#print axioms TTOrder.Queue.allowed_eq
+#check TTOrder.Queue.Decoded.mono
+#print axioms TTOrder.Queue.Decoded.mono
+#check TTOrder.Queue.Local.compile
+#print axioms TTOrder.Queue.Local.compile
+
+-- TTOrder.Cost.Queue.Gate
+#check TTOrder.Queue.drop_eq
+#print axioms TTOrder.Queue.drop_eq
+#check TTOrder.Queue.key_member
+#print axioms TTOrder.Queue.key_member
+#check TTOrder.Queue.halt_match
+#print axioms TTOrder.Queue.halt_match
+#check TTOrder.Queue.append_match
+#print axioms TTOrder.Queue.append_match
+#check TTOrder.Queue.branch_match
+#print axioms TTOrder.Queue.branch_match
+#check TTOrder.Queue.lasts_iff
+#print axioms TTOrder.Queue.lasts_iff
+#check TTOrder.Queue.gate_spec
+#print axioms TTOrder.Queue.gate_spec
+
+-- TTOrder.Cost.FlatGrow.Witness
+#check TTOrder.FlatGrow.picks_key
+#print axioms TTOrder.FlatGrow.picks_key
+#check TTOrder.FlatGrow.product_key
+#print axioms TTOrder.FlatGrow.product_key
+#check TTOrder.FlatGrow.extensions_key
+#print axioms TTOrder.FlatGrow.extensions_key
+#check TTOrder.FlatGrow.rounds_fixed
+#print axioms TTOrder.FlatGrow.rounds_fixed
+#check TTOrder.FlatGrow.first_key
+#print axioms TTOrder.FlatGrow.first_key
+#check TTOrder.FlatGrow.improving_key
+#print axioms TTOrder.FlatGrow.improving_key
+#check TTOrder.FlatGrow.rounds_key
+#print axioms TTOrder.FlatGrow.rounds_key
+#check TTOrder.FlatGrow.grow_key
+#print axioms TTOrder.FlatGrow.grow_key
+
+-- TTOrder.Cost.FlatGrow
+#check TTOrder.FlatGrow.all_key
+#print axioms TTOrder.FlatGrow.all_key
+#check TTOrder.FlatGrow.reaches_key
+#print axioms TTOrder.FlatGrow.reaches_key
+#check TTOrder.FlatGrow.forced_key
+#print axioms TTOrder.FlatGrow.forced_key
+#check TTOrder.FlatGrow.keep_key
+#print axioms TTOrder.FlatGrow.keep_key
+#check TTOrder.FlatGrow.part_key
+#print axioms TTOrder.FlatGrow.part_key
+#check TTOrder.FlatGrow.family_key
+#print axioms TTOrder.FlatGrow.family_key
+
+-- TTOrder.Cost.Queue.Strategy
+#check TTOrder.Queue.Lists.length
+#print axioms TTOrder.Queue.Lists.length
+#check TTOrder.Queue.Resolves.local_row
+#print axioms TTOrder.Queue.Resolves.local_row

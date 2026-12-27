@@ -17,3 +17,5 @@ public import TTOrderMachine.FlatPivot
 public import TTOrderMachine.WalkTime
 public import TTOrderMachine.FlatBook
 public import TTOrderMachine.EngineTime
+public import TTOrderMachine.FlatChannels
+public import TTOrderMachine.GateTime

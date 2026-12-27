@@ -874,6 +874,94 @@ import TTOrderMachine
 #check TTOrder.Queue.Efficient.solve
 #print axioms TTOrder.Queue.Efficient.solve
 
+-- TTOrderMachine.FlatChannels.Update
+#check TTOrder.FlatChannels.keys_time
+#print axioms TTOrder.FlatChannels.keys_time
+#check TTOrder.FlatChannels.layers_time
+#print axioms TTOrder.FlatChannels.layers_time
+#check TTOrder.FlatChannels.probe_time
+#print axioms TTOrder.FlatChannels.probe_time
+#check TTOrder.FlatChannels.factor_time
+#print axioms TTOrder.FlatChannels.factor_time
+#check TTOrder.FlatChannels.act_time
+#print axioms TTOrder.FlatChannels.act_time
+#check TTOrder.FlatChannels.push_time
+#print axioms TTOrder.FlatChannels.push_time
+#check TTOrder.FlatChannels.generate_time
+#print axioms TTOrder.FlatChannels.generate_time
+#check TTOrder.FlatChannels.step_time
+#print axioms TTOrder.FlatChannels.step_time
+
+-- TTOrderMachine.FlatChannels.Sweep
+#check TTOrder.FlatChannels.sweep_time
+#print axioms TTOrder.FlatChannels.sweep_time
+#check TTOrder.FlatChannels.rows_time
+#print axioms TTOrder.FlatChannels.rows_time
+#check TTOrder.FlatChannels.unpack_time
+#print axioms TTOrder.FlatChannels.unpack_time
+#check TTOrder.FlatChannels.normalized_time
+#print axioms TTOrder.FlatChannels.normalized_time
+#check TTOrder.FlatChannels.coefficients_time
+#print axioms TTOrder.FlatChannels.coefficients_time
+
+-- TTOrderMachine.FlatChannels
+#check TTOrder.FlatChannels.Provider.extended
+#print axioms TTOrder.FlatChannels.Provider.extended
+#check TTOrder.FlatChannels.request_time
+#print axioms TTOrder.FlatChannels.request_time
+#check TTOrder.FlatChannels.rat_safe
+#print axioms TTOrder.FlatChannels.rat_safe
+#check TTOrder.FlatChannels.finite_safe
+#print axioms TTOrder.FlatChannels.finite_safe
+
+-- TTOrderMachine.AssembleTime
+#check TTOrder.Queue.RowTime.efficient
+#print axioms TTOrder.Queue.RowTime.efficient
+#check TTOrder.Queue.RowTime.output
+#print axioms TTOrder.Queue.RowTime.output
+
+-- TTOrderMachine.FlatGrow.Witness
+#check TTOrder.FlatGrow.picks_time
+#print axioms TTOrder.FlatGrow.picks_time
+#check TTOrder.FlatGrow.product_time
+#print axioms TTOrder.FlatGrow.product_time
+#check TTOrder.FlatGrow.extensions_time
+#print axioms TTOrder.FlatGrow.extensions_time
+#check TTOrder.FlatGrow.advance_time
+#print axioms TTOrder.FlatGrow.advance_time
+#check TTOrder.FlatGrow.rounds_time
+#print axioms TTOrder.FlatGrow.rounds_time
+#check TTOrder.FlatGrow.grow_time
+#print axioms TTOrder.FlatGrow.grow_time
+
+-- TTOrderMachine.FlatGrow
+#check TTOrder.FlatGrow.reaches_time
+#print axioms TTOrder.FlatGrow.reaches_time
+#check TTOrder.FlatGrow.forced_time
+#print axioms TTOrder.FlatGrow.forced_time
+#check TTOrder.FlatGrow.keep_time
+#print axioms TTOrder.FlatGrow.keep_time
+#check TTOrder.FlatGrow.part_time
+#print axioms TTOrder.FlatGrow.part_time
+#check TTOrder.FlatGrow.family_time
+#print axioms TTOrder.FlatGrow.family_time
+
+-- TTOrderMachine.GateTime
+#check TTOrder.Queue.eligible_time
+#print axioms TTOrder.Queue.eligible_time
+#check TTOrder.Queue.lasts_time
+#print axioms TTOrder.Queue.lasts_time
+#check TTOrder.Queue.gate_time
+#print axioms TTOrder.Queue.gate_time
+#check TTOrder.Queue.branch_next
+#print axioms TTOrder.Queue.branch_next
+#check TTOrder.Queue.branch_lift
+#print axioms TTOrder.Queue.branch_lift
+#check TTOrder.Queue.strategy_time
+#print axioms TTOrder.Queue.strategy_time
+#check TTOrder.Queue.HeavyTime.row
+#print axioms TTOrder.Queue.HeavyTime.row
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

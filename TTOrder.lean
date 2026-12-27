@@ -71,3 +71,5 @@ public import TTOrder.Cost.Queue.Walk
 public import TTOrder.Cost.Queue.Store
 public import TTOrder.Cost.FlatPivot
 public import TTOrder.Cost.Queue.Engine
+public import TTOrder.Cost.FlatChannels
+public import TTOrder.Cost.Queue.Strategy
