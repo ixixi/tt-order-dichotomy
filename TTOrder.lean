@@ -37,3 +37,4 @@ public import TTOrder.Cost.Encoding.Bounds
 public import TTOrder.Cost.Encoding.Cores
 public import TTOrder.Cost.Encoding.Scalars
 public import TTOrder.Cost.Encoding.Answer
+public import TTOrder.Paper

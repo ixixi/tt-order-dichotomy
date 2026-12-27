@@ -2571,3 +2571,15 @@ import TTOrder
 #print axioms TTOrder.search_tables
 #check TTOrder.Encoding.Input.on_bits
 #print axioms TTOrder.Encoding.Input.on_bits
+
+-- TTOrder.Paper
+#check TTOrder.Within.tableOutput
+#print axioms TTOrder.Within.tableOutput
+#check TTOrder.zero_order
+#print axioms TTOrder.zero_order
+#check TTOrder.Within.answer
+#print axioms TTOrder.Within.answer
+#check TTOrder.search_through_four
+#print axioms TTOrder.search_through_four
+#check TTOrder.uniform_rank_gap
+#print axioms TTOrder.uniform_rank_gap

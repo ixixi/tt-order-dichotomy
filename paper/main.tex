@@ -487,7 +487,7 @@ Fix the two frozen groups at $Q_t$. At every earlier cut $Q_j$ the right group i
 \paragraph{The trial words.}
 There is no need to identify the action at a cut. Try all family indices, all $m+1$ gaps of $w$ and all possible types. The number of index and type pairs is at most $15\cdot3$ for $s=2$ and $36\cdot2$ for $s=3$. Use the empty word for failed tests and keep both slots for $s=3$ even if they represent the same type. Each trial uses part of $w$ and two stored words of length at most $d$ each, giving length at most $3d$.
 
-Check every trial, including duplicates and inapplicable choices. It must have no repetitions, list exactly $S\setminus J$ and give good cuts at every prefix starting from $J$. For the choice established above, any stored successful orders of that type give a valid path.
+Merge identical words. Check each distinct word, even one from an inapplicable combination. It must list $S\setminus J$ without repeating an axis and give good cuts at all prefixes from $J$. For the choice established above, any stored successful orders of that type give a valid path.
 \end{proof}
 
 \clearpage
@@ -516,7 +516,7 @@ Call a nonempty proper side $B$ of rank $k$ \emph{strong} if no cut of rank at m
 Every block requiring a size-two test is a strong side of rank two in the original component. The test agrees at every prefix with an interval in that component.
 \end{lemma}
 \begin{proof}
-Here $s=2$ and each $V_i$ in the family is $\A$. Each block of the family has rank at most two by factorization through $V_i$, hence exactly two since the component is linked at two. For $B=K_i$ choose two other selected blocks $L$ and $R_0$. Set $R=(L\cup B)\compl$, so $R_0$ lies in the right boundary $R$. By one-sided movement using $L$ we have $r(R)=r(L\cup B)\le r(L)=2$.
+Here $s=2$ and each $V_i$ in the family is $\A$. Each block of the family has rank at most two by factorization through $V_i$, hence exactly two since the component is linked at two. For $B=K_i$ choose distinct $j,h\in\mathcal F\setminus\{i\}$ and put $L=K_j$, $R_0=K_h$. Set $R=(L\cup B)\compl$, so $R_0$ lies in the right boundary $R$. By one-sided movement using $L$ we have $r(R)=r(L\cup B)\le r(L)=2$.
 
 At every cut $L\cup A$ with $A\subseteq B$, freeze $L,R_0$ and designate only those two blocks and $B$. Setting $B$ to its base gives the same matrix at every split. Its rank is at most $r(L)=2$ by contraction at $L$. The action is faithful and therefore two-dimensional and regular by Lemma~\ref{lem:orbit}. By \eqref{eq:internal} we have $r(L\cup A)=R_i(E,A)$ for every $A\subseteq B$. This is strictly greater than two for nonempty proper $A$ by \eqref{eq:residual}. The sufficient condition above proves strength.
 \end{proof}
@@ -559,7 +559,7 @@ Write $\mathcal C(S)$ for the children. Form the dependency sets starting at the
 They are increasing. A target reached for the first time at depth $u$ has size at most $|G|-u$, since each step removes at least one axis. Thus $X_{|G|}$ is closed under taking children.
 
 \paragraph{Success and failure.}
-Use one row per target in $X_{|G|}$, filling the rows in order of increasing cardinality. Include the empty word at every row. Add the trials from every child that returned a word. A failed child contributes nothing. Keep any candidate that lists exactly $S\setminus J$ without repetitions and gives good cuts at all prefixes starting from $J$. Record failure if none passes.
+Use one row per target in $X_{|G|}$, filling the rows in order of increasing cardinality. Take the union of the trial sets from all successful children and include the empty word. Identical words count once per row. Keep any candidate that lists exactly $S\setminus J$ without repetitions and gives good cuts at all prefixes starting from $J$. Record failure if none passes.
 
 By induction on $|S|$ every row reports failure exactly when $S$ is unreachable. At $J$ the empty word passes exactly when $J$ is good. For any other reachable target, a successful child exists by the first property and induction. Whatever word was stored for that child, the second property supplies a passing trial. The final check ensures that every returned word is valid.
 

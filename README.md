@@ -11,6 +11,8 @@ The row count excludes the work of constructing the tables and the auxiliary ran
 
 ## Guide to the formal statements
 
+[Paper.lean](TTOrder/Paper.lean) collects the main statements. `TTOrder.search_through_four` proves that tables of the stated size exist and that every admissible table gives a correct answer. `TTOrder.uniform_rank_gap` quantifies the optimal order before the field and uses `b = 5 + t`.
+
 The references below give the main entry points. A theorem name in the table is relative to the namespace of its file.
 
 | Paper | Lean source and scope |
