@@ -21,11 +21,11 @@ variable {I K : Type} [DecidableEq I] [Fintype I] [Field K] {n : I → ℕ}
 def SlotOk (v : View I) (hf : UniformFamily p.V (family T L R S) F A)
     (m : Memo I) (B : Finset I) (τ : Kind K A) (a : Batch) :=
   (!decide (a = [])) = (request hf m B τ).isSome ∧
-  (Viable hf B τ → ∃ w, Internal hf B τ w ∧ (w.map v.name ∈ a ∨ w.reverse.map v.name ∈ a))
+  a.length ≤ 1 ∧ (Viable hf B τ → ∃ w, Internal hf B τ w ∧ (w.map v.name ∈ a ∨ w.reverse.map v.name ∈ a))
 
 theorem SlotOk.into {l : Row} (h : SlotOk v hf m B τ a) (hl : a ∈ l) (hv : Viable hf B τ) :
     ∃ w, Internal hf B τ w ∧ w.map v.name ∈ pool l := by
-  obtain ⟨w,hw,hm⟩ := h.2 hv
+  obtain ⟨w,hw,hm⟩ := h.2.2 hv
   refine ⟨w,hw,List.mem_cons_of_mem _ (List.mem_append.mpr ?_)⟩
   rcases hm with h₁|h₂
   · exact .inl (List.mem_flatten.mpr ⟨a,hl,h₁⟩)
@@ -36,10 +36,11 @@ theorem SlotOk.dual (h : SlotOk v hf m B .regular a) (h₃ : finrank K A = 3) :
   constructor
   · rw [h.1]
     simp [request,h₃,Auxiliary.dualRun]
-  · rintro ⟨_,u,hu⟩
+  · refine ⟨h.2.1,?_⟩
+    rintro ⟨_,u,hu⟩
     have hv : Viable hf B .regular :=
       ⟨trivial,u.reverse,(reverse_regular hf B _).mp (by simpa using hu)⟩
-    obtain ⟨w,hw,he⟩ := h.2 hv
+    obtain ⟨w,hw,he⟩ := h.2.2 hv
     exact ⟨w.reverse,(reverse_regular hf B w).mpr hw,by simpa using he.symm⟩
 
 variable [Infinite K] (ht : T ≠ 0) (single : ∀ i j, SameComponent T i j)
@@ -58,11 +59,11 @@ theorem slot_search (hb : B ∈ F) (hτ : letI : CommRing A := hf.commRing; Lega
   cases o with
   | none =>
     have hn := mt he.mpr (hc.2.mp rfl)
-    exact ⟨Bool.eq_iff_iff.mpr (by simp [word,hq,hn]),fun h => (hn h).elim⟩
+    exact ⟨Bool.eq_iff_iff.mpr (by simp [word,hq,hn]),by simp [word],fun h => (hn h).elim⟩
   | some w =>
     have hh := hc.1 w rfl
     have hv := he.mp ⟨_,hh⟩
-    exact ⟨Bool.eq_iff_iff.mpr (by simp [word,hq,hv]),fun _ =>
+    exact ⟨Bool.eq_iff_iff.mpr (by simp [word,hq,hv]),by simp [word],fun _ =>
       ⟨w,hh,.inl (by simp [word])⟩⟩
 
 theorem slot_read (hb : B ∈ F) (h₂ : finrank K A = 2) :
@@ -85,7 +86,8 @@ theorem slot_read (hb : B ∈ F) (h₂ : finrank K A = 2) :
   rw [hm.2.2 B hr hs]
   constructor
   · rcases hu with h|h <;> rw [h] <;> cases f B <;> simp [word]
-  · intro hv
+  · refine ⟨by cases f B <;> simp [word],?_⟩
+    intro hv
     obtain ⟨w,he⟩ := Option.ne_none_iff_exists'.mp (mt hy.2.mp (not_not.mpr hv))
     refine ⟨w,hy.1 _ he,?_⟩
     rcases hu with h|h

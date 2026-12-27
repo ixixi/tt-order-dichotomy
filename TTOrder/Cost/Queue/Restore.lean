@@ -33,7 +33,7 @@ theorem Rated.short (ha : Rated v hf m a) :
         w.length ≤ Fintype.card I ∧ w.map v.name ∈ pool (a (v.key B)) := by
     by_cases hb : B ∈ F
     · by_cases hv : Viable hf B τ
-      · obtain ⟨w,he,hm⟩ := ha.2 B hb τ hv
+      · obtain ⟨w,he,hm⟩ := ha.2.1 B hb τ hv
         exact ⟨w,fun _ => ⟨fun _ => he,Walk.length_bound he,hm⟩⟩
       · exact ⟨[],fun _ => ⟨fun hv' => (hv hv').elim,Nat.zero_le _,List.mem_cons_self⟩⟩
     exact ⟨[],fun h' => (hb h').elim⟩

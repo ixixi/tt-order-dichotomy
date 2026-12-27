@@ -4971,10 +4971,20 @@ import TTOrder
 #print axioms TTOrder.Queue.slot_read
 
 -- TTOrder.Cost.Queue.Rows
+#check TTOrder.Queue.pool_length
+#print axioms TTOrder.Queue.pool_length
 #check TTOrder.Queue.rated_three
 #print axioms TTOrder.Queue.rated_three
 #check TTOrder.Queue.rated_two
 #print axioms TTOrder.Queue.rated_two
+
+-- TTOrder.Cost.Queue.Budget
+#check TTOrder.Queue.flat_bound
+#print axioms TTOrder.Queue.flat_bound
+#check TTOrder.Queue.fill_bound
+#print axioms TTOrder.Queue.fill_bound
+#check TTOrder.Queue.Rated.proposals
+#print axioms TTOrder.Queue.Rated.proposals
 
 -- TTOrder.Cost.FlatAux.Layer
 #check TTOrder.FlatAux.layer_eq

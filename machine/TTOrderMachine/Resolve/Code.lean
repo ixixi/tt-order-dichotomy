@@ -1,6 +1,6 @@
 module
 
-public import TTOrder.Cost.Queue.Rows
+public import TTOrder.Cost.Queue.Budget
 public import TTOrder.Cost.FlatChars.Perm
 public import TTOrderMachine.Connected
 public import TTOrderMachine.FlatAux

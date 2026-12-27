@@ -35,7 +35,8 @@ theorem Supplies.rated (h : k.Supplies s u l t P)
   · obtain ⟨cs,hcs,hχ⟩ := FlatChars.coeffs_perm ψ k.exactRoots k.closed hs h₂
     obtain ⟨w,hp,he⟩ := FlatChars.perm_map hcs
     simp only [rows,ite_eq_left (decide_eq_true h₂)]
-    apply rated_two h₂ w cs (fun χ => hp.mem_iff.mpr (Characters.mem_chars _ h₂ χ)) he
+    apply rated_two h₂ w cs (hp.length_eq.trans_le (Characters.length_chars _ h₂))
+      (fun χ => hp.mem_iff.mpr (Characters.mem_chars _ h₂ χ)) he
     · intro B hb
       exact slot_read ht single hw hj hm hb h₂
     intro B hb χ

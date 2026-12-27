@@ -47,7 +47,8 @@ def Rated (v : View I) (hf : UniformFamily p.V (family T L R S) F A)
     (m : Memo I) (a : Word → Row) :=
   (∃ u : List (Kind K A), (∀ τ, τ ∈ u ↔ τ ∈ Prepare.labels A) ∧
     ∀ B ∈ F, marks (a (v.key B)) = u.map fun τ => (request hf m B τ).isSome) ∧
-  ∀ B ∈ F, ∀ τ, Viable hf B τ → ∃ w, Internal hf B τ w ∧ w.map v.name ∈ pool (a (v.key B))
+  (∀ B ∈ F, ∀ τ, Viable hf B τ → ∃ w, Internal hf B τ w ∧ w.map v.name ∈ pool (a (v.key B))) ∧
+  ∀ B ∈ F, (pool (a (v.key B))).length ≤ if finrank K A = 2 then 7 else 5
 
 omit [Fintype I] in
 theorem Lists.mem_key (hl : Lists l v F) : v.key B ∈ l ↔ B ∈ F := by
