@@ -797,3 +797,15 @@ import TTOrder
 #print axioms TTOrder.Encode.order_fits
 #check TTOrder.order_of_packing
 #print axioms TTOrder.order_of_packing
+
+-- TTOrder.Clock.Equivalence
+#check TTOrder.reduction_iff
+#print axioms TTOrder.reduction_iff
+#check TTOrder.uniform_order
+#print axioms TTOrder.uniform_order
+#check TTOrder.padded_reduction
+#print axioms TTOrder.padded_reduction
+#check TTOrder.padded_lower
+#print axioms TTOrder.padded_lower
+#check TTOrder.unary_reduction
+#print axioms TTOrder.unary_reduction
