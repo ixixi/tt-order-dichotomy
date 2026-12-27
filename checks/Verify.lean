@@ -3223,3 +3223,155 @@ import TTOrder
 #print axioms TTOrder.Fixed.eligible_iff
 #check TTOrder.Fixed.eligible_exists
 #print axioms TTOrder.Fixed.eligible_exists
+
+-- TTOrder.Cost.Local.Action
+#check TTOrder.Local.point_nil
+#print axioms TTOrder.Local.point_nil
+#check TTOrder.Local.point_cons
+#print axioms TTOrder.Local.point_cons
+#check TTOrder.Local.point_update
+#print axioms TTOrder.Local.point_update
+#check TTOrder.Local.point_readout
+#print axioms TTOrder.Local.point_readout
+#check TTOrder.Local.select
+#print axioms TTOrder.Local.select
+
+-- TTOrder.Cost.Local.Chain
+#check TTOrder.Local.sound
+#print axioms TTOrder.Local.sound
+#check TTOrder.Local.certified_sound
+#print axioms TTOrder.Local.certified_sound
+#check TTOrder.Local.chain_exists
+#print axioms TTOrder.Local.chain_exists
+#check TTOrder.Local.certified_iff
+#print axioms TTOrder.Local.certified_iff
+
+-- TTOrder.Cost.Local.Size
+#check TTOrder.Local.point_size
+#print axioms TTOrder.Local.point_size
+#check TTOrder.Local.short_rational
+#print axioms TTOrder.Local.short_rational
+#check TTOrder.Local.throughout_rational
+#print axioms TTOrder.Local.throughout_rational
+#check TTOrder.Local.throughout_trivial
+#print axioms TTOrder.Local.throughout_trivial
+#check TTOrder.Local.rational_on_bits
+#print axioms TTOrder.Local.rational_on_bits
+#check TTOrder.Local.on_bits
+#print axioms TTOrder.Local.on_bits
+
+-- TTOrder.Cost.Flat.Basic
+#check TTOrder.Flat.length
+#print axioms TTOrder.Flat.length
+#check TTOrder.Flat.dims
+#print axioms TTOrder.Flat.dims
+#check TTOrder.Flat.bonds
+#print axioms TTOrder.Flat.bonds
+#check TTOrder.Flat.values
+#print axioms TTOrder.Flat.values
+#check TTOrder.Flat.write_data
+#print axioms TTOrder.Flat.write_data
+#check TTOrder.Flat.link
+#print axioms TTOrder.Flat.link
+#check TTOrder.Flat.shaped
+#print axioms TTOrder.Flat.shaped
+#check TTOrder.Flat.legal_data
+#print axioms TTOrder.Flat.legal_data
+
+-- TTOrder.Cost.Flat.Decode
+#check TTOrder.Flat.exists_core
+#print axioms TTOrder.Flat.exists_core
+#check TTOrder.Flat.restore
+#print axioms TTOrder.Flat.restore
+#check TTOrder.Flat.from_legal
+#print axioms TTOrder.Flat.from_legal
+#check TTOrder.Flat.decode_iff
+#print axioms TTOrder.Flat.decode_iff
+
+-- TTOrder.Cost.Local.Tuple
+#check TTOrder.Local.key_injective
+#print axioms TTOrder.Local.key_injective
+#check TTOrder.Local.digit
+#print axioms TTOrder.Local.digit
+#check TTOrder.Local.mem_tuples
+#print axioms TTOrder.Local.mem_tuples
+#check TTOrder.Local.nodup_tuples
+#print axioms TTOrder.Local.nodup_tuples
+#check TTOrder.Local.all_tuples
+#print axioms TTOrder.Local.all_tuples
+#check TTOrder.Local.sum_tuples
+#print axioms TTOrder.Local.sum_tuples
+#check TTOrder.Local.all_range
+#print axioms TTOrder.Local.all_range
+#check TTOrder.Local.sum_range
+#print axioms TTOrder.Local.sum_range
+
+-- TTOrder.Cost.Local.Equations
+#check TTOrder.Local.core_value
+#print axioms TTOrder.Local.core_value
+#check TTOrder.Local.product_value
+#print axioms TTOrder.Local.product_value
+#check TTOrder.Local.rhs_value
+#print axioms TTOrder.Local.rhs_value
+#check TTOrder.Local.all_perms
+#print axioms TTOrder.Local.all_perms
+#check TTOrder.Local.key_one
+#print axioms TTOrder.Local.key_one
+#check TTOrder.Local.signed_eq
+#print axioms TTOrder.Local.signed_eq
+#check TTOrder.Local.initial_iff
+#print axioms TTOrder.Local.initial_iff
+#check TTOrder.Local.terminal_iff
+#print axioms TTOrder.Local.terminal_iff
+#check TTOrder.Local.transition_iff
+#print axioms TTOrder.Local.transition_iff
+
+-- TTOrder.Cost.Local.Sound
+#check TTOrder.Local.pass_cons
+#print axioms TTOrder.Local.pass_cons
+#check TTOrder.Local.pass_sound
+#print axioms TTOrder.Local.pass_sound
+#check TTOrder.Local.sweep_iff
+#print axioms TTOrder.Local.sweep_iff
+#check TTOrder.Local.sweep_sound
+#print axioms TTOrder.Local.sweep_sound
+#check TTOrder.Local.check_sound
+#print axioms TTOrder.Local.check_sound
+
+-- TTOrder.Cost.Local.Write
+#check TTOrder.Local.fetch_table
+#print axioms TTOrder.Local.fetch_table
+#check TTOrder.Local.table_length
+#print axioms TTOrder.Local.table_length
+#check TTOrder.Local.mem_table
+#print axioms TTOrder.Local.mem_table
+#check TTOrder.Local.row_inj
+#print axioms TTOrder.Local.row_inj
+#check TTOrder.Local.mix_inj
+#print axioms TTOrder.Local.mix_inj
+#check TTOrder.Local.read_store
+#print axioms TTOrder.Local.read_store
+#check TTOrder.Local.key_digits
+#print axioms TTOrder.Local.key_digits
+#check TTOrder.Local.store_limits
+#print axioms TTOrder.Local.store_limits
+#check TTOrder.Local.mix_limits
+#print axioms TTOrder.Local.mix_limits
+
+-- TTOrder.Cost.Local.Produce
+#check TTOrder.Local.chain_bound
+#print axioms TTOrder.Local.chain_bound
+#check TTOrder.Local.write_link
+#print axioms TTOrder.Local.write_link
+#check TTOrder.Local.produce
+#print axioms TTOrder.Local.produce
+#check TTOrder.Local.produce_cut
+#print axioms TTOrder.Local.produce_cut
+
+-- TTOrder.Cost.Local.Complete
+#check TTOrder.Local.full
+#print axioms TTOrder.Local.full
+#check TTOrder.Local.rational_full
+#print axioms TTOrder.Local.rational_full
+#check TTOrder.Local.field_full
+#print axioms TTOrder.Local.field_full

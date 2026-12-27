@@ -154,6 +154,100 @@ import TTOrderMachine
 #check TTOrder.restricted_npComplete
 #print axioms TTOrder.restricted_npComplete
 
+-- TTOrderMachine.Flat
+#check TTOrder.Flat.sane_time
+#print axioms TTOrder.Flat.sane_time
+#check TTOrder.Flat.legal_time
+#print axioms TTOrder.Flat.legal_time
+#check TTOrder.Flat.write_time
+#print axioms TTOrder.Flat.write_time
+#check TTOrder.Flat.length_bound
+#print axioms TTOrder.Flat.length_bound
+#check TTOrder.Flat.finite_write_time
+#print axioms TTOrder.Flat.finite_write_time
+#check TTOrder.Flat.finite_length_bound
+#print axioms TTOrder.Flat.finite_length_bound
+
+-- TTOrderMachine.Flat.Rational
+#check TTOrder.Flat.binary_natCode_time
+#print axioms TTOrder.Flat.binary_natCode_time
+#check TTOrder.Flat.rational_put_time
+#print axioms TTOrder.Flat.rational_put_time
+#check TTOrder.Flat.rational_write_time
+#print axioms TTOrder.Flat.rational_write_time
+#check TTOrder.Flat.encRat_le_word
+#print axioms TTOrder.Flat.encRat_le_word
+#check TTOrder.Flat.word_le_twice_encRat_add_one
+#print axioms TTOrder.Flat.word_le_twice_encRat_add_one
+#check TTOrder.Flat.rational_length_bound
+#print axioms TTOrder.Flat.rational_length_bound
+
+-- TTOrderMachine.LocalTime.Basic
+#check TTOrder.Local.rational_operations
+#print axioms TTOrder.Local.rational_operations
+#check TTOrder.Local.finite_operations
+#print axioms TTOrder.Local.finite_operations
+
+-- TTOrderMachine.LocalTime.Read
+#check TTOrder.Local.tuples_time
+#print axioms TTOrder.Local.tuples_time
+#check TTOrder.Local.fetch_time
+#print axioms TTOrder.Local.fetch_time
+#check TTOrder.Local.row_time
+#print axioms TTOrder.Local.row_time
+#check TTOrder.Local.coeff_time
+#print axioms TTOrder.Local.coeff_time
+#check TTOrder.Local.coreAt_time
+#print axioms TTOrder.Local.coreAt_time
+
+-- TTOrderMachine.LocalTime.Values
+#check TTOrder.Local.product_time
+#print axioms TTOrder.Local.product_time
+#check TTOrder.Local.lhs_time
+#print axioms TTOrder.Local.lhs_time
+#check TTOrder.Local.rhs_time
+#print axioms TTOrder.Local.rhs_time
+#check TTOrder.Local.signed_time
+#print axioms TTOrder.Local.signed_time
+
+-- TTOrderMachine.LocalTime.Transition
+#check TTOrder.Local.initial_time
+#print axioms TTOrder.Local.initial_time
+#check TTOrder.Local.terminal_time
+#print axioms TTOrder.Local.terminal_time
+#check TTOrder.Local.transition_time
+#print axioms TTOrder.Local.transition_time
+
+-- TTOrderMachine.LocalTime
+#check TTOrder.Local.sweep_time
+#print axioms TTOrder.Local.sweep_time
+#check TTOrder.Local.check_time
+#print axioms TTOrder.Local.check_time
+#check TTOrder.Local.finite_check_time
+#print axioms TTOrder.Local.finite_check_time
+#check TTOrder.Local.rational_check_time
+#print axioms TTOrder.Local.rational_check_time
+
+-- TTOrderMachine.LocalLength
+#check TTOrder.Local.Length.frame_bound
+#print axioms TTOrder.Local.Length.frame_bound
+#check TTOrder.Local.Length.certificate_bound
+#print axioms TTOrder.Local.Length.certificate_bound
+#check TTOrder.Local.finite_length
+#print axioms TTOrder.Local.finite_length
+#check TTOrder.Local.rational_length
+#print axioms TTOrder.Local.rational_length
+
+-- TTOrderMachine.General
+#check TTOrder.rational_mem_NP
+#print axioms TTOrder.rational_mem_NP
+#check TTOrder.rational_npComplete
+#print axioms TTOrder.rational_npComplete
+#check TTOrder.finite_mem_NP
+#print axioms TTOrder.finite_mem_NP
+#check TTOrder.finite_npComplete
+#print axioms TTOrder.finite_npComplete
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

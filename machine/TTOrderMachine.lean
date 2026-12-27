@@ -1,3 +1,3 @@
 module
 
-public import TTOrderMachine.Complete
+public import TTOrderMachine.General
