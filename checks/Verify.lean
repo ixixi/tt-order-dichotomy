@@ -3995,3 +3995,533 @@ import TTOrder
 #print axioms TTOrder.FlatPad.fits
 #check TTOrder.FlatPad.hasOrder
 #print axioms TTOrder.FlatPad.hasOrder
+
+-- TTOrder.Cost.Prepare.Query
+#check TTOrder.Prepare.ask_tests
+#print axioms TTOrder.Prepare.ask_tests
+#check TTOrder.Prepare.side_code
+#print axioms TTOrder.Prepare.side_code
+#check TTOrder.Prepare.ask_run
+#print axioms TTOrder.Prepare.ask_run
+#check TTOrder.Prepare.cut_run
+#print axioms TTOrder.Prepare.cut_run
+#check TTOrder.Prepare.capped_eq
+#print axioms TTOrder.Prepare.capped_eq
+#check TTOrder.Prepare.capped_cost
+#print axioms TTOrder.Prepare.capped_cost
+#check TTOrder.Prepare.answer_eq
+#print axioms TTOrder.Prepare.answer_eq
+#check TTOrder.Prepare.play_eq
+#print axioms TTOrder.Prepare.play_eq
+#check TTOrder.Prepare.play_cost
+#print axioms TTOrder.Prepare.play_cost
+
+-- TTOrder.Cost.Prepare.Last
+#check TTOrder.Prepare.tryLast_tests
+#print axioms TTOrder.Prepare.tryLast_tests
+#check TTOrder.Prepare.tryLast_run
+#print axioms TTOrder.Prepare.tryLast_run
+#check TTOrder.Prepare.single_tests
+#print axioms TTOrder.Prepare.single_tests
+#check TTOrder.Prepare.single_some
+#print axioms TTOrder.Prepare.single_some
+#check TTOrder.Prepare.single_none
+#print axioms TTOrder.Prepare.single_none
+#check TTOrder.Prepare.gate_tests
+#print axioms TTOrder.Prepare.gate_tests
+#check TTOrder.Prepare.gate_some
+#print axioms TTOrder.Prepare.gate_some
+#check TTOrder.Prepare.gate_none
+#print axioms TTOrder.Prepare.gate_none
+
+-- TTOrder.Cost.Prepare.Grow
+#check TTOrder.Prepare.length_extensions
+#print axioms TTOrder.Prepare.length_extensions
+#check TTOrder.Prepare.extension_ok
+#print axioms TTOrder.Prepare.extension_ok
+#check TTOrder.Prepare.extend_tests
+#print axioms TTOrder.Prepare.extend_tests
+#check TTOrder.Prepare.grow_tests
+#print axioms TTOrder.Prepare.grow_tests
+#check TTOrder.Prepare.extend_some
+#print axioms TTOrder.Prepare.extend_some
+#check TTOrder.Prepare.extend_none
+#print axioms TTOrder.Prepare.extend_none
+#check TTOrder.Prepare.grow_spec
+#print axioms TTOrder.Prepare.grow_spec
+
+-- TTOrder.Cost.Prepare.Reach
+#check TTOrder.Prepare.settled
+#print axioms TTOrder.Prepare.settled
+#check TTOrder.Prepare.starts
+#print axioms TTOrder.Prepare.starts
+#check TTOrder.Prepare.visit_path
+#print axioms TTOrder.Prepare.visit_path
+#check TTOrder.Prepare.reach_iff
+#print axioms TTOrder.Prepare.reach_iff
+#check TTOrder.Prepare.visit_cost
+#print axioms TTOrder.Prepare.visit_cost
+#check TTOrder.Prepare.closure_cost
+#print axioms TTOrder.Prepare.closure_cost
+
+-- TTOrder.Cost.Prepare.Blocks
+#check TTOrder.Prepare.request_count
+#print axioms TTOrder.Prepare.request_count
+#check TTOrder.Prepare.blocks_tests
+#print axioms TTOrder.Prepare.blocks_tests
+#check TTOrder.Prepare.answer_at
+#print axioms TTOrder.Prepare.answer_at
+#check TTOrder.Prepare.edge_iff
+#print axioms TTOrder.Prepare.edge_iff
+#check TTOrder.Prepare.seed_iff
+#print axioms TTOrder.Prepare.seed_iff
+#check TTOrder.Prepare.blocks_run
+#print axioms TTOrder.Prepare.blocks_run
+
+-- TTOrder.Cost.Prepare.Minimum
+#check TTOrder.Prepare.least_cost
+#print axioms TTOrder.Prepare.least_cost
+#check TTOrder.Prepare.least_cases
+#print axioms TTOrder.Prepare.least_cases
+#check TTOrder.Prepare.raw_mem
+#print axioms TTOrder.Prepare.raw_mem
+#check TTOrder.Prepare.least_spec
+#print axioms TTOrder.Prepare.least_spec
+
+-- TTOrder.Cost.Prepare.Survey
+#check TTOrder.Prepare.askAll_eq
+#print axioms TTOrder.Prepare.askAll_eq
+#check TTOrder.Prepare.askAll_cost
+#print axioms TTOrder.Prepare.askAll_cost
+#check TTOrder.Prepare.survey_cost
+#print axioms TTOrder.Prepare.survey_cost
+#check TTOrder.Prepare.triples_mem
+#print axioms TTOrder.Prepare.triples_mem
+#check TTOrder.Prepare.survey_eq
+#print axioms TTOrder.Prepare.survey_eq
+#check TTOrder.Prepare.clean_iff
+#print axioms TTOrder.Prepare.clean_iff
+#check TTOrder.Prepare.detects
+#print axioms TTOrder.Prepare.detects
+#check TTOrder.Prepare.recover_side
+#print axioms TTOrder.Prepare.recover_side
+
+-- TTOrder.Cost.Prepare.Boundary
+#check TTOrder.Prepare.boundary_cost
+#print axioms TTOrder.Prepare.boundary_cost
+#check TTOrder.Prepare.boundary_some
+#print axioms TTOrder.Prepare.boundary_some
+#check TTOrder.Prepare.boundary_success
+#print axioms TTOrder.Prepare.boundary_success
+#check TTOrder.Prepare.check_cost
+#print axioms TTOrder.Prepare.check_cost
+#check TTOrder.Prepare.check_some
+#print axioms TTOrder.Prepare.check_some
+#check TTOrder.Prepare.check_success
+#print axioms TTOrder.Prepare.check_success
+
+-- TTOrder.Cost.Prepare.Catalogue
+#check TTOrder.Prepare.catalogue_cost
+#print axioms TTOrder.Prepare.catalogue_cost
+#check TTOrder.Prepare.Book.Valid.mem
+#print axioms TTOrder.Prepare.Book.Valid.mem
+#check TTOrder.Prepare.Book.Valid.size
+#print axioms TTOrder.Prepare.Book.Valid.size
+#check TTOrder.Prepare.candidate_of_strong
+#print axioms TTOrder.Prepare.candidate_of_strong
+#check TTOrder.Prepare.catalogue_spec
+#print axioms TTOrder.Prepare.catalogue_spec
+
+-- TTOrder.Cost.Prepare.Row
+#check TTOrder.Prepare.row_tests
+#print axioms TTOrder.Prepare.row_tests
+#check TTOrder.Prepare.Ready.outer_eq
+#print axioms TTOrder.Prepare.Ready.outer_eq
+#check TTOrder.Prepare.Ready.pivot_size
+#print axioms TTOrder.Prepare.Ready.pivot_size
+#check TTOrder.Prepare.row_spec
+#print axioms TTOrder.Prepare.row_spec
+#check TTOrder.Prepare.row_ops
+#print axioms TTOrder.Prepare.row_ops
+
+-- TTOrder.Cost.Prepare.Pivot
+#check TTOrder.Prepare.Data.Valid.map
+#print axioms TTOrder.Prepare.Data.Valid.map
+#check TTOrder.Prepare.decode_table
+#print axioms TTOrder.Prepare.decode_table
+#check TTOrder.Prepare.pivot_some
+#print axioms TTOrder.Prepare.pivot_some
+#check TTOrder.Prepare.pivot_ready
+#print axioms TTOrder.Prepare.pivot_ready
+#check TTOrder.Prepare.pivot_cost
+#print axioms TTOrder.Prepare.pivot_cost
+
+-- TTOrder.Cost.Prepare.Candidates
+#check TTOrder.Prepare.slots_length
+#print axioms TTOrder.Prepare.slots_length
+#check TTOrder.Prepare.mem_slots
+#print axioms TTOrder.Prepare.mem_slots
+#check TTOrder.Prepare.enumerate_length
+#print axioms TTOrder.Prepare.enumerate_length
+#check TTOrder.Prepare.enumerate_blocks
+#print axioms TTOrder.Prepare.enumerate_blocks
+
+-- TTOrder.Cost.Prepare.Inspect
+#check TTOrder.Prepare.Inspect.options_length
+#print axioms TTOrder.Prepare.Inspect.options_length
+#check TTOrder.Prepare.Inspect.Exact.selected
+#print axioms TTOrder.Prepare.Inspect.Exact.selected
+#check TTOrder.Prepare.Inspect.Exact.option
+#print axioms TTOrder.Prepare.Inspect.Exact.option
+#check TTOrder.Prepare.Inspect.Exact.best_mem
+#print axioms TTOrder.Prepare.Inspect.Exact.best_mem
+
+-- TTOrder.Cost.Prepare.Uniform
+#check TTOrder.Prepare.Inspect.Exact.pool_spec
+#print axioms TTOrder.Prepare.Inspect.Exact.pool_spec
+#check TTOrder.Prepare.Inspect.Exact.uniform
+#print axioms TTOrder.Prepare.Inspect.Exact.uniform
+
+-- TTOrder.Cost.Prepare.Ratings
+#check TTOrder.Prepare.winner_spec
+#print axioms TTOrder.Prepare.winner_spec
+#check TTOrder.Prepare.zipped
+#print axioms TTOrder.Prepare.zipped
+#check TTOrder.Prepare.dominates_iff
+#print axioms TTOrder.Prepare.dominates_iff
+#check TTOrder.Prepare.lower_eq
+#print axioms TTOrder.Prepare.lower_eq
+#check TTOrder.Prepare.splice_eq
+#print axioms TTOrder.Prepare.splice_eq
+#check TTOrder.Prepare.pick_rule
+#print axioms TTOrder.Prepare.pick_rule
+
+-- TTOrder.Cost.Prepare.Read
+#check TTOrder.Prepare.labels_size
+#print axioms TTOrder.Prepare.labels_size
+#check TTOrder.Prepare.labels_full
+#print axioms TTOrder.Prepare.labels_full
+#check TTOrder.Prepare.aux_spec
+#print axioms TTOrder.Prepare.aux_spec
+#check TTOrder.Prepare.read_spec
+#print axioms TTOrder.Prepare.read_spec
+
+-- TTOrder.Cost.Prepare.Batch
+#check TTOrder.Prepare.snapshot_spec
+#print axioms TTOrder.Prepare.snapshot_spec
+#check TTOrder.Prepare.dispatch_spec
+#print axioms TTOrder.Prepare.dispatch_spec
+
+-- TTOrder.Cost.Prepare.Front
+#check TTOrder.Prepare.children_rule
+#print axioms TTOrder.Prepare.children_rule
+#check TTOrder.Prepare.fresh_eq
+#print axioms TTOrder.Prepare.fresh_eq
+#check TTOrder.Prepare.fetch_eq
+#print axioms TTOrder.Prepare.fetch_eq
+#check TTOrder.Prepare.fetch_tests
+#print axioms TTOrder.Prepare.fetch_tests
+#check TTOrder.Prepare.Accurate.next_eq
+#print axioms TTOrder.Prepare.Accurate.next_eq
+#check TTOrder.Prepare.front_spec
+#print axioms TTOrder.Prepare.front_spec
+
+-- TTOrder.Cost.Prepare.Sparse
+#check TTOrder.Prepare.Accurate.reached_eq
+#print axioms TTOrder.Prepare.Accurate.reached_eq
+#check TTOrder.Prepare.fill_agree
+#print axioms TTOrder.Prepare.fill_agree
+#check TTOrder.Prepare.Accurate.stages_eq
+#print axioms TTOrder.Prepare.Accurate.stages_eq
+#check TTOrder.Prepare.Accurate.evaluate_eq
+#print axioms TTOrder.Prepare.Accurate.evaluate_eq
+#check TTOrder.Prepare.relay_run
+#print axioms TTOrder.Prepare.relay_run
+#check TTOrder.Prepare.relay_tests
+#print axioms TTOrder.Prepare.relay_tests
+#check TTOrder.Prepare.solve_spec
+#print axioms TTOrder.Prepare.solve_spec
+
+-- TTOrder.Cost.Prepare.Plan
+#check TTOrder.Prepare.Handles.local_rule
+#print axioms TTOrder.Prepare.Handles.local_rule
+#check TTOrder.Prepare.Handles.program
+#print axioms TTOrder.Prepare.Handles.program
+#check TTOrder.Prepare.Handles.solve
+#print axioms TTOrder.Prepare.Handles.solve
+#check TTOrder.Prepare.Handles.root
+#print axioms TTOrder.Prepare.Handles.root
+
+-- TTOrder.Cost.Prepare.Loaded
+#check TTOrder.Prepare.Loaded.mono
+#print axioms TTOrder.Prepare.Loaded.mono
+#check TTOrder.Prepare.Loaded.lookup
+#print axioms TTOrder.Prepare.Loaded.lookup
+#check TTOrder.Prepare.execute_spec
+#print axioms TTOrder.Prepare.execute_spec
+
+-- TTOrder.Cost.Prepare.Handle
+#check TTOrder.Prepare.process_spec
+#print axioms TTOrder.Prepare.process_spec
+#check TTOrder.Prepare.handles_handler
+#print axioms TTOrder.Prepare.handles_handler
+
+-- TTOrder.Cost.Prepare.Rank
+#check TTOrder.Prepare.mem_residual
+#print axioms TTOrder.Prepare.mem_residual
+#check TTOrder.Prepare.zero_column
+#print axioms TTOrder.Prepare.zero_column
+#check TTOrder.Prepare.clear_rank
+#print axioms TTOrder.Prepare.clear_rank
+#check TTOrder.Prepare.scan_rank
+#print axioms TTOrder.Prepare.scan_rank
+#check TTOrder.Prepare.select_rank
+#print axioms TTOrder.Prepare.select_rank
+
+-- TTOrder.Cost.Prepare.Matrix
+#check TTOrder.Prepare.flatten_injective
+#print axioms TTOrder.Prepare.flatten_injective
+#check TTOrder.Prepare.commute_span
+#print axioms TTOrder.Prepare.commute_span
+#check TTOrder.Prepare.central_iff
+#print axioms TTOrder.Prepare.central_iff
+#check TTOrder.Prepare.dimension_eq
+#print axioms TTOrder.Prepare.dimension_eq
+#check TTOrder.Prepare.contains_iff
+#print axioms TTOrder.Prepare.contains_iff
+
+-- TTOrder.Cost.Prepare.Shrink
+#check TTOrder.Prepare.shrink_spec
+#print axioms TTOrder.Prepare.shrink_spec
+#check TTOrder.Prepare.prune_spec
+#print axioms TTOrder.Prepare.prune_spec
+
+-- TTOrder.Cost.Prepare.Powers
+#check TTOrder.Prepare.powers_size
+#print axioms TTOrder.Prepare.powers_size
+#check TTOrder.Prepare.powers_step
+#print axioms TTOrder.Prepare.powers_step
+#check TTOrder.Prepare.powers_one
+#print axioms TTOrder.Prepare.powers_one
+#check TTOrder.Prepare.powers_le
+#print axioms TTOrder.Prepare.powers_le
+#check TTOrder.Prepare.powers_stable
+#print axioms TTOrder.Prepare.powers_stable
+#check TTOrder.Prepare.powers_progress
+#print axioms TTOrder.Prepare.powers_progress
+#check TTOrder.Prepare.generate_eq
+#print axioms TTOrder.Prepare.generate_eq
+#check TTOrder.Prepare.generate_size
+#print axioms TTOrder.Prepare.generate_size
+
+-- TTOrder.Cost.Prepare.Represent
+#check TTOrder.Prepare.generator_size
+#print axioms TTOrder.Prepare.generator_size
+#check TTOrder.Prepare.reps_eq
+#print axioms TTOrder.Prepare.reps_eq
+#check TTOrder.Prepare.inspect_exact
+#print axioms TTOrder.Prepare.inspect_exact
+
+-- TTOrder.Cost.Prepare.Channels
+#check TTOrder.Prepare.columns_full
+#print axioms TTOrder.Prepare.columns_full
+#check TTOrder.Prepare.columns_size
+#print axioms TTOrder.Prepare.columns_size
+#check TTOrder.Prepare.materialize_eq
+#print axioms TTOrder.Prepare.materialize_eq
+#check TTOrder.Prepare.carry_cons
+#print axioms TTOrder.Prepare.carry_cons
+#check TTOrder.Prepare.carry_congr
+#print axioms TTOrder.Prepare.carry_congr
+#check TTOrder.Prepare.mem_batch
+#print axioms TTOrder.Prepare.mem_batch
+
+-- TTOrder.Cost.Prepare.Carry
+#check TTOrder.Prepare.shrink_batch
+#print axioms TTOrder.Prepare.shrink_batch
+#check TTOrder.Prepare.collect_span
+#print axioms TTOrder.Prepare.collect_span
+#check TTOrder.Prepare.collect_sound
+#print axioms TTOrder.Prepare.collect_sound
+#check TTOrder.Prepare.collect_size
+#print axioms TTOrder.Prepare.collect_size
+#check TTOrder.Prepare.collect_cost
+#print axioms TTOrder.Prepare.collect_cost
+
+-- TTOrder.Cost.Prepare.Minor
+#check TTOrder.Prepare.fixed_eq
+#print axioms TTOrder.Prepare.fixed_eq
+#check TTOrder.Prepare.normalized_eq
+#print axioms TTOrder.Prepare.normalized_eq
+#check TTOrder.Prepare.weights
+#print axioms TTOrder.Prepare.weights
+#check TTOrder.Prepare.carry_eq
+#print axioms TTOrder.Prepare.carry_eq
+#check TTOrder.Prepare.minor_eq
+#print axioms TTOrder.Prepare.minor_eq
+
+-- TTOrder.Cost.Prepare.Classifier
+#check TTOrder.Prepare.coefficients_size
+#print axioms TTOrder.Prepare.coefficients_size
+#check TTOrder.Prepare.scale_eq
+#print axioms TTOrder.Prepare.scale_eq
+#check TTOrder.Prepare.coefficient_space
+#print axioms TTOrder.Prepare.coefficient_space
+#check TTOrder.Prepare.measures_classify
+#print axioms TTOrder.Prepare.measures_classify
+
+-- TTOrder.Cost.Prepare.ColumnCost
+#check TTOrder.Prepare.fixed_cost
+#print axioms TTOrder.Prepare.fixed_cost
+#check TTOrder.Prepare.sum_cost
+#print axioms TTOrder.Prepare.sum_cost
+#check TTOrder.Prepare.normalize_cost
+#print axioms TTOrder.Prepare.normalize_cost
+#check TTOrder.Prepare.block_cost
+#print axioms TTOrder.Prepare.block_cost
+#check TTOrder.Prepare.channel_cost
+#print axioms TTOrder.Prepare.channel_cost
+
+-- TTOrder.Cost.Prepare.InspectCost
+#check TTOrder.Prepare.rounds_cost
+#print axioms TTOrder.Prepare.rounds_cost
+#check TTOrder.Prepare.inspect_cost
+#print axioms TTOrder.Prepare.inspect_cost
+#check TTOrder.Prepare.extraction_cost
+#print axioms TTOrder.Prepare.extraction_cost
+#check TTOrder.Prepare.class_cost
+#print axioms TTOrder.Prepare.class_cost
+
+-- TTOrder.Cost.Prepare.Interval
+#check TTOrder.Prepare.extra_cost
+#print axioms TTOrder.Prepare.extra_cost
+#check TTOrder.Prepare.interval_spec
+#print axioms TTOrder.Prepare.interval_spec
+
+-- TTOrder.Cost.Prepare.Memo
+#check TTOrder.Prepare.store_outside
+#print axioms TTOrder.Prepare.store_outside
+#check TTOrder.Prepare.archive_keep
+#print axioms TTOrder.Prepare.archive_keep
+#check TTOrder.Prepare.archive_new
+#print axioms TTOrder.Prepare.archive_new
+#check TTOrder.Prepare.install_spec
+#print axioms TTOrder.Prepare.install_spec
+#check TTOrder.Prepare.archive_spec
+#print axioms TTOrder.Prepare.archive_spec
+
+-- TTOrder.Cost.Prepare.Small
+#check TTOrder.Prepare.Small.handles
+#print axioms TTOrder.Prepare.Small.handles
+#check TTOrder.Prepare.Ready.axes
+#print axioms TTOrder.Prepare.Ready.axes
+#check TTOrder.Prepare.small_of_card
+#print axioms TTOrder.Prepare.small_of_card
+#check TTOrder.Prepare.Small.solve
+#print axioms TTOrder.Prepare.Small.solve
+#check TTOrder.Prepare.Small.root
+#print axioms TTOrder.Prepare.Small.root
+#check TTOrder.Prepare.Small.on_train
+#print axioms TTOrder.Prepare.Small.on_train
+
+-- TTOrder.Cost.Prepare.Component
+#check TTOrder.Prepare.final_spec
+#print axioms TTOrder.Prepare.final_spec
+#check TTOrder.Prepare.component_spec
+#print axioms TTOrder.Prepare.component_spec
+
+-- TTOrder.Cost.Queue.Keys
+#check TTOrder.Queue.View.mem
+#print axioms TTOrder.Queue.View.mem
+#check TTOrder.Queue.View.inj
+#print axioms TTOrder.Queue.View.inj
+#check TTOrder.Queue.View.length
+#print axioms TTOrder.Queue.View.length
+#check TTOrder.Queue.Lists.mem
+#print axioms TTOrder.Queue.Lists.mem
+#check TTOrder.Queue.Implements.step
+#print axioms TTOrder.Queue.Implements.step
+#check TTOrder.Queue.Implements.space
+#print axioms TTOrder.Queue.Implements.space
+#check TTOrder.Queue.Implements.keys
+#print axioms TTOrder.Queue.Implements.keys
+#check TTOrder.Queue.Implements.all_keys
+#print axioms TTOrder.Queue.Implements.all_keys
+
+-- TTOrder.Cost.Queue.Search
+#check TTOrder.Queue.pick_valid
+#print axioms TTOrder.Queue.pick_valid
+#check TTOrder.Queue.picked
+#print axioms TTOrder.Queue.picked
+#check TTOrder.Queue.round_length
+#print axioms TTOrder.Queue.round_length
+#check TTOrder.Queue.Implements.fits_round
+#print axioms TTOrder.Queue.Implements.fits_round
+#check TTOrder.Queue.Implements.attempt
+#print axioms TTOrder.Queue.Implements.attempt
+#check TTOrder.Queue.Implements.bank
+#print axioms TTOrder.Queue.Implements.bank
+#check TTOrder.Queue.Implements.answer
+#print axioms TTOrder.Queue.Implements.answer
+#check TTOrder.Queue.Implements.complete
+#print axioms TTOrder.Queue.Implements.complete
+
+-- TTOrder.Cost.Queue.Walk
+#check TTOrder.Queue.View.minus_eq
+#print axioms TTOrder.Queue.View.minus_eq
+#check TTOrder.Queue.View.restrict_eq
+#print axioms TTOrder.Queue.View.restrict_eq
+#check TTOrder.Queue.View.prefix
+#print axioms TTOrder.Queue.View.prefix
+#check TTOrder.Queue.View.key_nodup
+#print axioms TTOrder.Queue.View.key_nodup
+#check TTOrder.Queue.pack
+#print axioms TTOrder.Queue.pack
+#check TTOrder.Queue.covers
+#print axioms TTOrder.Queue.covers
+#check TTOrder.Queue.verify_iff
+#print axioms TTOrder.Queue.verify_iff
+
+-- TTOrder.Cost.Queue.Record
+#check TTOrder.Queue.legal
+#print axioms TTOrder.Queue.legal
+#check TTOrder.Queue.available
+#print axioms TTOrder.Queue.available
+#check TTOrder.Queue.recorded
+#print axioms TTOrder.Queue.recorded
+#check TTOrder.Queue.replay_table
+#print axioms TTOrder.Queue.replay_table
+
+-- TTOrder.Cost.Queue.Store
+#check TTOrder.Queue.read_map
+#print axioms TTOrder.Queue.read_map
+#check TTOrder.Queue.Implements.exact_output
+#print axioms TTOrder.Queue.Implements.exact_output
+#check TTOrder.Queue.Implements.out_size
+#print axioms TTOrder.Queue.Implements.out_size
+#check TTOrder.Queue.Stored.mono
+#print axioms TTOrder.Queue.Stored.mono
+#check TTOrder.Queue.Stored.decode
+#print axioms TTOrder.Queue.Stored.decode
+
+-- TTOrder.Cost.FlatPivot.Basic
+#check TTOrder.FlatPivot.subset
+#print axioms TTOrder.FlatPivot.subset
+#check TTOrder.FlatPivot.rows_retain
+#print axioms TTOrder.FlatPivot.rows_retain
+#check TTOrder.FlatPivot.rows_update
+#print axioms TTOrder.FlatPivot.rows_update
+
+-- TTOrder.Cost.FlatPivot.Trace
+#check TTOrder.FlatPivot.advance
+#print axioms TTOrder.FlatPivot.advance
+#check TTOrder.FlatPivot.tracks
+#print axioms TTOrder.FlatPivot.tracks
+
+-- TTOrder.Cost.FlatPivot
+#check TTOrder.FlatPivot.get_label
+#print axioms TTOrder.FlatPivot.get_label
+#check TTOrder.FlatPivot.from_label
+#print axioms TTOrder.FlatPivot.from_label
+#check TTOrder.FlatPivot.witness_spec
+#print axioms TTOrder.FlatPivot.witness_spec
