@@ -34,11 +34,11 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-Given a tensor train over the rationals or a fixed finite field, does some axis order admit an exact train of width at most $b$? This is NP-complete for each fixed $b\ge5$. For each fixed $b\ge1$, local linear identities certify that all minors of size $b+1$ vanish at every prefix cut of a proposed order.
+Given a tensor train over the rationals or a fixed finite field, does some axis order admit an exact train of width at most $b$? The problem is NP-complete for each fixed $b\ge5$. For every fixed $b\ge1$ we can test a proposed order in polynomial time. The permutation alone is a certificate. At width one it suffices to test the supplied order.
 
 Over any field with a coefficient code and reader, it is NP-complete to reduce the width from six to five on a class of deterministic zero-one trains with binary axes. Our reduction from unary \textsc{3-Partition} has at most linear output length. The resulting train has an optimal order common to all fields.
 
-For targets one through four we give search tables over any field. We delete a chosen block and repair \emph{any} successful shorter order by rearranging a second block and restoring the first. With the rules fixed, the tables use polynomially many rows and cut queries. We leave total search time open. At any fixed positive target we turn a successful order into a train with minimal bonds using polynomially many field operations and zero tests.
+For targets one through four we give search tables over any field. We delete a chosen block and repair \emph{any} successful shorter order by rearranging a second block and restoring the first. With the rules fixed, the tables use polynomially many rows and cut queries. We leave total search time open at widths two through four. At any fixed positive target we turn a successful order into a train with minimal bonds using polynomially many field operations and zero tests.
 \end{abstract}
 \section{Which order gives a small tensor train?}
 Let $T$ be a tensor over a field $K$ on a finite set $V$ of $d\ge1$ axes of positive dimensions $n_i$. Write $r(S)$ for its matrix rank with rows indexed by tuples on $S$ and columns by tuples on $S\compl=V\setminus S$. For a permutation $\pi$ let $P_j$ be its first $j$ axes. Define
@@ -48,12 +48,12 @@ Let $T$ be a tensor over a field $K$ on a finite set $V$ of $d\ge1$ axes of posi
 Number the axes $1,\ldots,d$ in the supplied order. An open-boundary tensor train (TT) has positive bond dimensions $w_0,\ldots,w_d$ with $w_0=w_d=1$. Its cores explicitly list every $w_{i-1}\times w_i$ slice $G_i[x_i]$ and give $T(x_1,\ldots,x_d)=G_1[x_1]\cdots G_d[x_d]$.
 The width of this train is $\max_i w_i$. For $b\ge1$ an order admits an exact train of width at most $b$ precisely when all its nontrivial prefix ranks are at most $b$ (Proposition~\ref{prop:verify}). We call such an order successful. Only whole axes may be permuted.
 
-We allow arbitrary input widths. Even for binary axes, a cut in a new order can have exponentially many rows and columns.
+Input widths are arbitrary. A new cut can be exponentially large even for binary axes.
 
 \begin{theorem}[Fixed width bounds]\label{thm:gap}
-Fix $b\ge1$. Over $\mathbb Q$ with the rational code of Section~\ref{sec:encoding}, or over any fixed finite field with a coefficient code and reader as there, the language of bit strings encoding trains with $w(T)\le b$ is in NP. For every fixed $b\ge5$ it is NP-complete.
+Fix $b\ge1$. Work over $\mathbb Q$ with the rational code of Section~\ref{sec:encoding}, or over a fixed finite field with any coefficient code and reader as there. Testing a given permutation for success is in P. The language of bit strings encoding trains with $w(T)\le b$ is in NP, with just the permutation as witness, using $d^2$ bits. It is in P at $b=1$ and NP-complete for each fixed $b\ge5$.
 
-More generally, for $b\ge5$ and any field $K$ with such a code and reader, the language is NP-hard. It is NP-complete under the following restrictions on the \emph{supplied} train. There are $d>14$ axes of dimension $b-3$, hence binary axes at $b=5$. All internal bonds are $b+1$ and the cut after axis $14$ has rank $b+1$. The cores have zero-one entries with at most one $1$ per row of each physical slice. We call such cores deterministic. The new order is judged solely by its cut ranks.
+More generally, for $b\ge5$ and any field $K$ with such a code and reader, the language is NP-hard. It is NP-complete under the following restrictions on the \emph{supplied} train. There are $d>14$ axes of dimension $b-3$, hence binary axes at $b=5$. All internal bonds are $b+1$ and the cut after axis $14$ has rank $b+1$. The supplied cores are deterministic, meaning each slice is zero-one with at most one $1$ per row. Only cut ranks matter in the new order.
 
 For $b\ge5$ one polynomial-time many-one reduction from unary \textnormal{\textsc{3-Partition}} serves both languages. Its output has at most linear length and always meets the restrictions. Any packing gives an order optimal over all fields with width $b$. Without a packing the supplied order is optimal over all fields with width $b+1$.
 \end{theorem}
@@ -77,12 +77,12 @@ For every admissible choice of tables, the search reports failure exactly when $
 \end{theorem}
 
 \paragraph{What the tables count.}
-A row seeks a path between prescribed cuts using a given set of axes, keeping the rank at most four. The bounds include saved intervals and failures. They exclude choosing the rules and the auxiliary tests used to choose them. Section~\ref{sec:work} counts the arithmetic in the cut queries. Proposition~\ref{prop:short} constructs a train minimizing every bond in any successful order, even for larger targets. For a fixed target its length is at most quadratic over the rationals and linear over a fixed finite field.
+A row seeks a path between prescribed cuts using a given set of axes, keeping the rank at most four. The bounds include saved intervals and failures. They exclude choosing the rules and the auxiliary tests used to choose them. Section~\ref{sec:work} counts the arithmetic in the cut queries. Proposition~\ref{prop:short} constructs a train minimizing every bond in any successful order, even for larger targets. For fixed $b$ and the codes in that proposition, the output length is at most quadratic in the input bit length over $\mathbb Q$ and linear over a fixed finite field.
 
 \paragraph{Plan of the proofs.}
 For Theorem~\ref{thm:gap}, read Section~\ref{sec:oracle} on minors and padding, then the bit format in Section~\ref{sec:encoding}. In Section~\ref{sec:hard} the rank bound forces items to occupy disjoint intervals of a clock. Six states suffice to write the binary train. On deterministic inputs of the specified shape, a finite-state test follows several paths at once. Its acceptance table may depend on the field.
 
-For general inputs, Section~\ref{sec:general} gives a second verifier. It checks that certain spaces carried by the bonds contain every vector needed to evaluate a minor. Local equations suffice for this inclusion. Choosing bases of actual suffix evaluations gives short witnesses over $\mathbb Q$ and fixed finite fields.
+For general inputs, Section~\ref{sec:general} shows how to find a nonzero minor of prescribed fixed size whenever one exists. This gives a deterministic test of an order. We also give an independent way to certify success by local linear equations, allowing a verifier to check each layer separately.
 
 For Theorem~\ref{thm:main}, Section~\ref{sec:oracle} finds rank witnesses by sweeping a train of arbitrary width. Section~\ref{sec:paths} groups cuts by small witnesses. Blocks of axes can move freely as units, yet a path must cross their interiors one axis at a time. Sections~\ref{sec:product}--\ref{sec:repair} delete one block and repair any shorter path by rearranging a second block when restoring the first. This lets us save only one successful order per row. Section~\ref{sec:count} counts the rows and proves Theorem~\ref{thm:main}.
 
@@ -90,7 +90,7 @@ For Theorem~\ref{thm:main}, Section~\ref{sec:oracle} finds rank witnesses by swe
 Chen, Lu and Zhang \cite[Assumption~4.7, Theorem~4.8 and Corollary~4.9 in the preprint]{clz} recover an underlying TT order up to reversal from exact entry queries under dimension conditions, with a measure-zero exceptional set of real core parameters. Tichavsk\'y and Straka \cite[Section~V, Algorithm~4]{ts} use a greedy TT-cross method that can query entries of a supplied TT. Their method gives no guarantee of optimality.
 
 \paragraph{Relation to algebraic branching programs.}
-Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies $T$ with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Bhargava, Dutta, Ghosh and Tengse \cite[Theorems~4.2, 4.5 and 6.6]{bdgt} study hardness with the target width as input and randomized search for generic inputs. For dense input of constant degree they also note NP-completeness with the width given as part of the instance \cite[p.~4, before Corollary~1.5]{bdgt}. Ramya and Shastri \cite[Theorem~25]{rs} establish hardness of the variable-width decision problem even for quadratic forms. Their approximation result \cite[Theorem~16]{rs} uses circuit input. In the reduction of Theorem~\ref{thm:gap} both the target and supplied widths are fixed independently of the packing instance. For NP membership only the target needs to be fixed over the rationals and finite fields.
+Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies $T$ with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Bhargava, Dutta, Ghosh and Tengse \cite[Theorems~4.2, 4.5 and 6.6]{bdgt} study hardness with the target width as input and randomized search for generic inputs. For dense input of constant degree they also note NP-completeness with the width given as part of the instance \cite[immediately before Corollary~1.5]{bdgt}. Ramya and Shastri \cite[Theorem~25]{rs} establish hardness of the variable-width decision problem even for quadratic forms. Their approximation result \cite[Theorem~16]{rs} uses circuit input. In the reduction of Theorem~\ref{thm:gap} both the target and supplied widths are fixed independently of the packing instance. For NP membership only the target needs to be fixed over the rationals and finite fields.
 
 Bhargava et al.\ \cite[Section~5, Algorithm~2]{bdgt} search the graph of low-rank subsets by adding one variable per edge. Our tables visit only the subsets reached by the deletion rules.
 
@@ -670,7 +670,7 @@ In a layer with $h$ coefficient bits, clearing by its denominator product gives 
 For a partial dot product, use the product of the core and suffix denominators. After clearing, each summand has magnitude at most $2^{N+2N}$ and there are at most $N\le 2^N$ terms. Both denominator and cleared value therefore fit the exponent $4N$, giving $16N+11$ bits for every operand and result.
 
 \subsection{Arithmetic and intermediate sizes of a sweep}\label{sec:work}
-We count field operations and zero tests in Lemma~\ref{lem:oracle}, including candidate generation and the final readout. Indices, labels, data movement and bit operations are outside this count.
+We count field operations and zero tests in Lemma~\ref{lem:oracle}, including candidate generation and the final readout. Indices, labels, data movement and bit operations are outside this count. Section~\ref{sec:general} gives a separate polynomial-time implementation for complete cuts using ranks of successive row prefixes.
 
 \paragraph{Selecting the rows.}
 Scan the columns of the candidate matrix. In each column $i$ with a nonzero entry choose the first such row $z$, save its \emph{original} row and labels, and replace every current row $y$ by $y-(y_i/z_i)z$, including the pivot row itself. Each residual vanishes on the pivot columns $J$ and differs from its original by an element of the span $P$ of saved rows. Restriction to $J$ is injective on $P$, since each new pivot residual vanishes on the old pivot columns and is nonzero at the new one. All residuals vanish at the end, so the saved rows span.
@@ -740,7 +740,7 @@ Test the empty cut at threshold one. On failure $T=0$, so use zero cores with ev
 \paragraph{Choosing the next minor.}
 At an internal cut $P_t$ test sizes $b,b-1,\ldots,1$ until a minor is found. Its size $r$ is the cut rank, since $\pi$ is successful. The retained labels of Lemma~\ref{lem:oracle} give $r$ row tuples and $r$ column tuples. At axis $h$, the coordinate covector $u_h(a,a)$ gives the label of row $a$ if $h\in P_t$ and of column $a$ otherwise. This uses at most $r\sum_i n_i$ zero tests.
 
-Evaluate and store the $r^2$ entries of this submatrix $A$ from the supplied train. The corresponding full rows give the next basis.
+Evaluate and store the $r^2$ entries of this submatrix $A$ from the supplied train. The corresponding full rows give the next basis. The row and column sets chosen at consecutive cuts need not be nested.
 
 \paragraph{Writing the core.}
 For each previous row and each label $v$ of axis $i$, append $v$ to that row index. Evaluate the resulting row on the same $r$ selected columns and store the values as a column $y$. Solve
@@ -984,12 +984,17 @@ Number the letters in a fixed enumeration. Start both letter numbers and positio
 bits. The lists can be decoded in polynomial time by scans and finite lookups. A decoder may use a default letter for an unrecognized number, since every pair of lists is subject to the same checks. Printing the train, comparing strings, checking the permutation and marking prefixes also take polynomial time. The finite-state test runs $d+2$ times. This proves membership in NP for the restricted language.
 \end{proof}
 
-\section{Certificates for arbitrary input trains}\label{sec:general}
-A successful order may have cuts across many large supplied bonds. To verify one cut we must rule out every nonzero minor of size $j=b+1$. We use the rows of Lemma~\ref{lem:oracle} in a different way. A nonzero determinant needs just one choice of labels. To certify vanishing for \emph{all} choices, we enclose the rows produced by the sweep in a sequence of subspaces.
+\section{Testing a proposed order in polynomial time}\label{sec:general}
+A permutation specifies only $d+1$ cuts, but a single cut can cross many large bonds of the supplied train. We implement the complete-cut sweep of Lemma~\ref{lem:oracle} on a deterministic multitape Turing machine. We keep each row that raises the rank of the preceding rows. This both limits their bit lengths and lets us return the labels of a nonzero minor.
 
-The underlying closure argument is familiar from weighted automata. A basis of the space reached by words suffices to test whether all words have weight zero \cite[Propositions~2.1 and 2.2]{kiefer}. Here the spaces change with the supplied bonds. The witness gives generators and coefficients relating consecutive spaces. The verifier checks each layer independently, without the basis selection of Section~\ref{sec:work}.
+Throughout the machine arguments in this section we use the rational or finite-field setting of the first paragraph of Theorem~\ref{thm:gap}. Parse the input as in Corollary~\ref{cor:bits} and write $N$ for its bit length. Internally use unary lengths and indices. Frame every list item and the first member of each pair with the delimiter $D$ of Section~\ref{sec:machine}. A finite-field element uses its number in a fixed enumeration. A rational is a pair consisting of a signed binary numerator and a positive binary denominator in lowest terms. This pair takes no more bits than the rational input code.
 
-\subsection{Local equations for a prefix cut}
+\subsection{Finding a minor without expanding the cut matrix}
+\begin{proposition}[Complete cuts and point values]\label{prop:machine-cut}
+Fix $j\ge1$. Given the decoded cores, $N$ in unary and a list of axis positions specifying a cut $S$, one can test $r(S)\ge j$ in polynomial time. If the test succeeds, one can return the physical indices of a nonsingular $j$-by-$j$ submatrix in polynomial time. Given a coordinate tuple one can also compute its tensor entry in polynomial time.
+\end{proposition}
+
+\begin{proof}
 Fix a set $S$ of axes. Write $[m]=\{0,\ldots,m-1\}$. At bond $t$ a row $v$ has coordinates $(\sigma,x)$, where $\sigma$ permutes $[j]$ and $x\in[w_t]^j$. At axis $t$ choose $z\in[n_t]^j$ and define the linear map from bond $t$ to bond $t-1$ by
 \[
  (M_{t,z}v)(\sigma,x)=
@@ -1004,8 +1009,55 @@ Start at bond $d$ with the all-ones row. Call the rows obtained at bond $t$ by a
 \]
 For a fixed sequence of choices, block $\sigma$ computes a product of $j$ tensor entries, matching column $a$ with row $\sigma(a)$. Thus the readouts of the reachable rows are the determinants of all $j$-by-$j$ submatrices at $S$, with repetitions allowed.
 
+\paragraph{Which rows to keep.}
+Start with the singleton list at bond $d$. At axis $t$, apply all $M_{t,z}$ to all saved rows. In this candidate list retain row $i$ exactly when the rank of the first $i$ rows exceeds that of the first $i-1$, numbering rows here from one. At each prefix the retained rows span the prefix. Indeed, a discarded row is already in the span of its predecessors. At most $j!w_{t-1}^j$ rows survive. By linearity they span all reachable rows at bond $t-1$ and are themselves reachable. Thus $r(S)\ge j$ precisely when some final retained row has nonzero readout.
+
+To recover the indices, store with each row the list of tuples chosen so far. Prepend $z$ when extending the row. Keep the same indices in the list of pairs as in the list of rows alone. The first nonzero readout now gives a tuple at every axis, in supplied order. On $S$ these tuples specify the rows of the minor, and on $S\compl$ they specify its columns.
+
+\paragraph{Rank comparisons.}
+For an explicit list with a unary column count we use that many entries per row, padding with zeros if needed. Over a fixed finite field, perform the pivot scan of Section~\ref{sec:work}. Each nonzero pivot lowers the dimension of the current row span by one, since the kernel of the update on that span is the line through the pivot row. At the end all rows are zero. Using fixed-length field words within this scan keeps every row length constant, and the pivot count is at most the column count.
+
+Over $\mathbb Q$ we use polynomial-time rational matrix rank \cite{schlesinger}. The routine clears denominators row by row and uses fraction-free Bareiss--Jordan elimination. The integer entries at successive stages are controlled by minors of the cleared matrix. For entries of magnitude at most $B$ a minor of size $k$ has magnitude at most $k!B^k$, so these numbers have polynomial bit length. Computing all prefix ranks thus takes polynomial time in the explicit table size and unary column count.
+
+\paragraph{Controlling the list sizes.}
+Put $u=j!N^j$. On a valid input the retained list has at most $u$ rows of length at most $u$. A rational coordinate of a reachable row is a product of $j$ suffix contractions. By \eqref{eq:point}, clearing by the $j$th power of the suffix denominator product gives magnitude at most $2^{2Nj}$ with denominator at most $2^{Nj}$. Hence $6Nj+11$ bits suffice. For later use allow the larger bound
+\[
+ m=\max\{6Nj+11,\ 4(u^2+2Nju)+11\}
+\]
+over $\mathbb Q$. Over a finite field take $m=|K|$.
+
+A list of at most $k$ words of length at most $h$ uses at most $F(k,h)=k(2h+1)$ bits. The rows alone take at most $F(u,F(u,m))$. With labels, each item pairs a row with at most $N$ tuples of $j$ unary positions bounded by $N$. Thus the list of pairs takes at most
+\[
+ F\big(u,2F(u,m)+1+F(N,F(j,N))\big)
+\]
+bits. After each selection replace a list exceeding its bound by the empty list. This never changes a valid computation and bounds the stored lists even on arbitrary core records with an incorrect length parameter.
+
+\paragraph{Time per layer.}
+For fixed $j$, all tuples and permutations in one step can be listed in polynomial time in the unary dimensions. Each new coordinate is a sum of products with $j+1$ factors. Binary rational multiplication and addition over a list take polynomial time. For a sum, the product of the denominators gives a common denominator of at most the sum of their bit lengths, and summing the scaled numerators adds at most logarithmically many extra bits in the number of terms. Reduction uses the Euclidean algorithm. Finite-field arithmetic uses fixed tables.
+
+Consequently, from a bounded saved list we can form the entire candidate table, select the rows and check the new length in polynomial time. The bound on the saved list is independent of the number of steps already taken. Iterating over the supplied cores and computing the final readouts therefore takes polynomial time.
+
+For a point evaluation, use the suffix vectors of Section~\ref{sec:encoding} with the same length check. A completed vector has at most $N$ entries, each using at most $6N+11$ bits over $\mathbb Q$ or $|K|$ bits over a finite field. Thus the corresponding list bound again preserves every valid step, and the computation has polynomial running time.
+\end{proof}
+
+\subsection{The permutation as the only witness}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:gap}]\label{pr:lower}
+Given a train string and a list of positions, require a valid parse, list length $d$ and the presence of every position from zero to $d-1$. Position $t-1$ denotes axis $t$ for $1\le t\le d$. Apply Proposition~\ref{prop:machine-cut} at $j=b+1$ to each prefix and reject if any test finds a minor. Both endpoint ranks are at most one, so including the endpoints is harmless. This decides success in polynomial time.
+
+The witness for the existence question is the list alone. Each position $i$ occurs once and its framed unary code has length $2i+1$. The total is
+\[
+ \sum_{i=0}^{d-1}(2i+1)=d^2\le N^2.
+\]
+Thus the general problem is in NP. At $b=1$, over any field, success of one order implies $r(S)\le1$ for every $S$. Indeed Proposition~\ref{prop:verify} then represents $T$ by a product of scalar slices, which factors across every cut. The converse is immediate. Testing the supplied order alone therefore decides width one in polynomial time in the present encoding settings.
+
+For $b\ge5$, Section~\ref{sec:machine} supplies hardness for both languages. Section~\ref{sec:np} gives NP membership for the restricted language over every field with a code and reader.
+\end{proof}
+
+\subsection{An alternative certificate with local equations}\label{sec:local}
+One can also verify success without computing any row basis. The idea is to supply a sequence of subspaces containing all reachable rows. This uses the closure argument familiar from weighted automata, where testing a final functional on a basis of the reachable space suffices to establish vanishing on all words \cite[Propositions~2.1 and 2.2]{kiefer}. Here the spaces change with the bonds, but a verifier can check the relations at each core independently.
+
 \begin{lemma}[Certificates for one cut]\label{lem:certify}
-Over any field, $r(S)\le b$ if and only if there are lists of rows $(v_{t,i})_{i\in[r_t]}$ at the bonds with $0\le r_t\le j!w_t^j$ satisfying the following conditions. The last list consists of the all-ones row alone. The functional $\lambda$ vanishes on every row of the first list. At each axis $t$, for each $z\in[n_t]^j$ and $a\in[r_t]$, there are scalars $c_{t,z,a,i}$ such that
+Use $M_{t,z}$ and $\lambda$ from the proof of Proposition~\ref{prop:machine-cut} with $j=b+1$. Over any field, $r(S)\le b$ if and only if there are lists of rows $(v_{t,i})_{i\in[r_t]}$ at the bonds with $0\le r_t\le j!w_t^j$ satisfying the following conditions. The last list consists of the all-ones row alone. The functional $\lambda$ vanishes on every row of the first list. At each axis $t$, for each $z\in[n_t]^j$ and $a\in[r_t]$, there are scalars $c_{t,z,a,i}$ such that
 \begin{equation}\label{eq:local}
  M_{t,z}v_{t,a}=\sum_{i\in[r_{t-1}]}c_{t,z,a,i}v_{t-1,i}.
 \end{equation}
@@ -1016,39 +1068,20 @@ The equations use the same coefficients at every coordinate $(\sigma,x)$. Hence 
 Conversely, at each bond choose a basis from the reachable rows. The ambient dimension bounds its size. Extending a suffix by one more label tuple produces a reachable row at the preceding bond, so it has the required coordinates in that basis. The right boundary gives the prescribed singleton and the rank bound gives vanishing at the left boundary.
 \end{proof}
 
-\subsection{A polynomial witness on bit strings}
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:gap}]\label{pr:lower}
-Fix $b\ge1$ and take the rational code or any code with a reader on a fixed finite field. The witness contains a list of cores, a proposed permutation and one certificate of Lemma~\ref{lem:certify} for each of its $d+1$ prefixes. We include both endpoints, which have rank at most one.
+\paragraph{Encoding and checking the equations.}
+For each of the $d+1$ prefixes supply $d+1$ bond records. Each gives a unary row count and a table of entries keyed by $(i,\sigma,x)$. At the left of core $t$ also give the coefficients in \eqref{eq:local} keyed by $(z,a,i)$. The first matching entry is used and a missing key means zero. Check all counts, the boundary conditions and every coordinate of every equation. Lemma~\ref{lem:certify} proves soundness without any requirement on the order or uniqueness of keys.
 
-\paragraph{Checks.}
-Each core record gives its physical dimension, both bond dimensions and a flat list of entries. Require a nonempty core list, positive dimensions, matching adjacent bonds and exterior bonds one. Check the entry counts against the products of the three dimensions. Print the train in the input format and compare the entire result with the given string. This rules out malformed inputs without expanding any dimension read from the input header.
+The witness also gives the permutation and the core records, including both bonds at each core. Check the permutation, positivity, matching dimensions, unit exterior bonds and the entry counts. Require a nonempty core list whose encoding is exactly the input bit string. These checks hold the verifier to the supplied tensor even for malformed inputs. For a core of $h$ input coefficient bits each dimension and the entry count are at most $h$. Each internal scalar word uses at most $k$ times its input length, where $k=1$ over $\mathbb Q$ and $k=|K|$ over a finite field. Thus the entry list takes at most $(2k+1)h$ bits. Including three framed unary dimensions and framing the whole record gives at most $(21+4k)h$ bits.
 
-Require a list of length $d$ containing every position from zero to $d-1$. Position $t-1$ denotes axis $t$ for $1\le t\le d$. For each prefix mark its positions in the supplied order. Require $d+1$ lists of rows for this prefix, one per bond. At each bond record a row count and two tables. One gives the row entries keyed by $(i,\sigma,x)$. The other, at the left of core $t$, gives the coefficients in \eqref{eq:local} keyed by $(z,a,i)$. The coefficient table at bond $d$ is unused. Each lookup returns the first matching entry, or zero for a missing key. Check the count bounds, both boundary conditions and every coordinate of every equation. Lemma~\ref{lem:certify} proves soundness for all accepted witnesses.
-
-\paragraph{Short witnesses.}
-For a yes instance of $N$ bits take its actual cores, any successful order and the reachable bases in the lemma. Put $u=j!N^j$. By Corollary~\ref{cor:bits}, every list has at most $u$ rows of length at most $u$. At each bond at most $u^2$ entries and $N^j u^2$ transition coefficients suffice, writing each relevant key once. There are at most $(N+1)^2$ lists over all cuts.
-
-Finite-field scalars have bounded size. Over $\mathbb Q$, each reachable coordinate is a product of $j$ suffix contractions on physical coordinates. If $D'$ is the product of the denominators in the suffix, clearing by $(D')^j\le2^{Nj}$ gives integers of magnitude at most $2^{2Nj}$ by \eqref{eq:point}. The row on the left of \eqref{eq:local} is itself reachable at bond $t-1$. Select independent columns of the corresponding basis matrix and clear the same denominator on both sides. Cramer's rule in dimension at most $u$ bounds the absolute numerators and denominators of the coefficients by $2^{u^2+2Nju}$. Thus even the input scalar code uses at most
-\[
- \max\{6Nj+11,\ 4(u^2+2Nju)+11\}
-\]
-bits per value. This size estimate uses the basis choice only in constructing a witness.
-
-\paragraph{Encoding and running time.}
-Use the delimiter $D$ of Section~\ref{sec:machine} for each list item and the first member of each pair. Use unary dimensions, counts and indices, with fixed enumerations for permutations of $[j]$ and finite-field elements. In the witness a rational is a pair consisting of a signed binary numerator and a positive binary denominator in lowest terms. This takes no more bits than its input code. For one core of $h$ input coefficient bits, each of its three dimensions and its entry count are at most $h$. If each witness scalar uses at most $k$ times its input length, the delimited core record uses at most $(21+4k)h$ bits. Indeed the entry list uses at most $(2k+1)h$, each unary dimension contributes at most $2h+1$, and the final delimiter doubles the total and adds one. Take $k=1$ over $\mathbb Q$ and $k=|K|$ over a finite field. The permutation and the tables also have polynomial length by the counts above, since $j$ and the nesting depth are fixed.
-
-The verifier runs in polynomial time in the combined input and witness length. Lists and pairs are decoded by scans. Even if a malformed witness decodes to default values, every decoded record faces the same checks. Reprinting a coefficient uses a fixed table over a finite field, or binary increments and framing over $\mathbb Q$. All loops are over lists, unary ranges, a fixed permutation set or $j$-tuples from unary ranges. Table lookup can use a scan. Each side of a coordinate equation uses sums of products with a fixed number of factors from the records. For rationals the bit lengths of factors add under multiplication up to framing. For a sum, use the product of the denominators as a common denominator. The scaled numerators have polynomial length and adding them costs at most logarithmically many extra bits in the number of terms. Reduction to lowest terms uses the Euclidean algorithm. No computed row becomes the input to a later layer. These checks therefore take polynomial time on a multitape Turing machine, including on witnesses that fail the checks.
-
-We have proved NP membership for the general language. For $b\ge5$ the reduction of Section~\ref{sec:machine} supplies hardness for both languages. Section~\ref{sec:np} gives membership for the restricted language over every field with a code and reader.
-\end{proof}
+For the reachable bases in the lemma, at most $u^2$ entries and $N^j u^2$ coefficients per bond suffice, with $u=j!N^j$. The left side of \eqref{eq:local} is itself reachable at bond $t-1$. Over $\mathbb Q$ choose independent columns of the basis matrix there. Clear the same suffix denominator power on both sides. Cramer's rule bounds the absolute numerators and denominators by $2^{u^2+2Nju}$, so the bound $m$ in the proof of Proposition~\ref{prop:machine-cut} covers the coefficients too. Thus a polynomial-length witness exists. The checks use scans, unary ranges and sums of products as above. They take polynomial time in the combined input and witness length, since each equation uses only the supplied records.
 
 \section{What the bounds establish}
-Over the rationals and fixed finite fields, local certificates handle arbitrary supplied widths. The packing construction makes the problem NP-complete for every fixed bound from five on, even when the supplied order misses the target by just one. Deterministic cores of that shape permit verification over any field with a coefficient code and reader.
+Over the rationals and fixed finite fields we can test an order in polynomial time at every fixed positive width bound. At width one it suffices to test the supplied order. From width five on, deciding whether some order succeeds is NP-complete even when the supplied order misses the target by just one. On the specified deterministic inputs this holds over every field with a coefficient code and reader.
 
-Through width four, block repair permits one order per successful row. Once the rules are supplied, the cut queries of all the tables can be answered on the padded input train. Any successful order, including at higher targets, permits direct reconstruction with every bond minimal. The arithmetic bounds for these tasks leave open the total bit cost of choosing the rules and performing the search.
+At widths two through four we leave the total cost of finding an order open. Block repair bounds the tables once the rules have been chosen. For any successful order, including at higher targets, we bound the arithmetic for reconstructing a train with every bond minimal.
 
 \paragraph{Draft status and assistance.}
-This working text was prepared with substantial AI assistance from research notes and computational checks. The accompanying Lean development covers the search tables, the size and arithmetic bounds, the machine reductions and both verifiers. The repository README identifies the formal statements and their checks. This draft is for independent review and makes no claim of human peer review or priority.
+This working text was prepared with substantial AI assistance from research notes and computational checks. The accompanying Lean development covers the search tables, the size and arithmetic bounds, the reductions and the polynomial-time tests. The repository README identifies the formal statements and their checks. This draft is for independent review and makes no claim of human peer review or priority.
 
 \begin{thebibliography}{99}
 \bibitem{bdgt} V. Bhargava, P. Dutta, S. Ghosh and A. Tengse.
@@ -1092,6 +1125,11 @@ In \emph{FSTTCS 2025}, LIPIcs 360, article 49.
 \href{https://www.cs.tau.ac.il/~shpilka/publications/RazShpilka_PIT.pdf}{Deterministic polynomial identity testing in non-commutative models}.
 \emph{Comput. Complexity} 14 (2005), 1--19.
 \href{https://doi.org/10.1007/s00037-005-0188-8}{doi:10.1007/s00037-005-0188-8}.
+\bibitem{schlesinger} S. Schlesinger.
+\href{https://github.com/cslib-community/cslib-frontier/blob/f0eaf35eb76b91b54f5f62da8358e3f423a724d5/CslibFrontier/Algorithms/LinearAlgebra/BareissElimination.lean}{BareissElimination.lean}
+and \href{https://github.com/cslib-community/cslib-frontier/blob/f0eaf35eb76b91b54f5f62da8358e3f423a724d5/CslibFrontier/Computability/PolyTime/LinearAlgebra/RationalElimination.lean}{RationalElimination.lean}.
+\emph{Cslib Frontier}, revision \texttt{f0eaf35e}, 2026.
+Theorems \texttt{ratRank\_eq} and \texttt{ratRank\_computableInPolyTime}.
 \bibitem{ts} P. Tichavsk\'y and O. Straka. Optimizing the order of modes in tensor train decomposition.
 \emph{IEEE Signal Process. Lett.} 32 (2025), 1361--1365.
 \href{https://doi.org/10.1109/LSP.2025.3552005}{doi:10.1109/LSP.2025.3552005}.

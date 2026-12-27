@@ -7,3 +7,4 @@ public import TTOrderMachine.RowSelect
 public import TTOrderMachine.TestOrder
 public import TTOrderMachine.FlatPoint
 public import TTOrderMachine.TraceTime
+public import TTOrderMachine.Permutation

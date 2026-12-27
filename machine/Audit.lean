@@ -486,6 +486,16 @@ import TTOrderMachine
 #check TTOrder.Labelled.rational_witness_time
 #print axioms TTOrder.Labelled.rational_witness_time
 
+-- TTOrderMachine.Permutation
+#check TTOrder.RawBasis.position_length
+#print axioms TTOrder.RawBasis.position_length
+#check TTOrder.RawBasis.Test.permutation
+#print axioms TTOrder.RawBasis.Test.permutation
+#check TTOrder.RawBasis.rational_permutation
+#print axioms TTOrder.RawBasis.rational_permutation
+#check TTOrder.RawBasis.finite_permutation
+#print axioms TTOrder.RawBasis.finite_permutation
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary
