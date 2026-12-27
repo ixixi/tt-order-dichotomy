@@ -6,5 +6,6 @@ public import TTOrder.Cost.PadTrain
 public import TTOrder.Upper.Threshold
 public import TTOrder.Upper.Implication
 public import TTOrder.Algebra.Extract
-public import TTOrder.Clock.Equivalence
-public import TTOrder.Upper.Crossing
+public import TTOrder.Clock.Gap
+public import TTOrder.Upper.HighTensor
+public import TTOrder.Cost.Oracle.Grid
