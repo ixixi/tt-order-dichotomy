@@ -24,3 +24,4 @@
 *.bbl
 __pycache__/
 .DS_Store
+/machine/.lake

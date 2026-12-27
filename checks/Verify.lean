@@ -2939,3 +2939,67 @@ import TTOrder
 #print axioms TTOrder.Height.rational_output
 #check TTOrder.Height.finite_output_iff
 #print axioms TTOrder.Height.finite_output_iff
+
+-- TTOrder.Cost.Path.Emit.Train
+#check TTOrder.Path.Emit.row
+#print axioms TTOrder.Path.Emit.row
+#check TTOrder.Path.Emit.tail_deterministic
+#print axioms TTOrder.Path.Emit.tail_deterministic
+#check TTOrder.Path.Emit.tail_bond
+#print axioms TTOrder.Path.Emit.tail_bond
+#check TTOrder.Path.Emit.step
+#print axioms TTOrder.Path.Emit.step
+#check TTOrder.Path.Emit.tail_eval
+#print axioms TTOrder.Path.Emit.tail_eval
+#check TTOrder.Path.emit_eval
+#print axioms TTOrder.Path.emit_eval
+#check TTOrder.Path.emit_deterministic
+#print axioms TTOrder.Path.emit_deterministic
+#check TTOrder.Path.emit_bond
+#print axioms TTOrder.Path.emit_bond
+#check TTOrder.Path.emit_bounded
+#print axioms TTOrder.Path.emit_bounded
+#check TTOrder.Path.emit_padded
+#print axioms TTOrder.Path.emit_padded
+
+-- TTOrder.Cost.Path.Emit
+#check TTOrder.Path.Emit.right_tail
+#print axioms TTOrder.Path.Emit.right_tail
+#check TTOrder.Path.Emit.rights
+#print axioms TTOrder.Path.Emit.rights
+#check TTOrder.Path.Emit.header
+#print axioms TTOrder.Path.Emit.header
+#check TTOrder.Path.Emit.body_coefficients
+#print axioms TTOrder.Path.Emit.body_coefficients
+#check TTOrder.Path.Emit.first_coefficients
+#print axioms TTOrder.Path.Emit.first_coefficients
+#check TTOrder.Path.Emit.last_coefficients
+#print axioms TTOrder.Path.Emit.last_coefficients
+#check TTOrder.Path.encode_tail
+#print axioms TTOrder.Path.encode_tail
+#check TTOrder.Path.encode_emit
+#print axioms TTOrder.Path.encode_emit
+
+-- TTOrder.Cost.Path.Concrete
+#check TTOrder.Path.all_inside
+#print axioms TTOrder.Path.all_inside
+#check TTOrder.Path.concrete_axes
+#print axioms TTOrder.Path.concrete_axes
+#check TTOrder.Path.inside_length
+#print axioms TTOrder.Path.inside_length
+#check TTOrder.Path.concrete_eval
+#print axioms TTOrder.Path.concrete_eval
+#check TTOrder.Path.concrete_padded
+#print axioms TTOrder.Path.concrete_padded
+#check TTOrder.Path.concrete_pad_eval
+#print axioms TTOrder.Path.concrete_pad_eval
+#check TTOrder.Path.concrete_accepts
+#print axioms TTOrder.Path.concrete_accepts
+#check TTOrder.Path.encode_concrete
+#print axioms TTOrder.Path.encode_concrete
+#check TTOrder.Path.concrete_gap
+#print axioms TTOrder.Path.concrete_gap
+#check TTOrder.Path.concrete_size
+#print axioms TTOrder.Path.concrete_size
+#check TTOrder.Path.concrete_unary
+#print axioms TTOrder.Path.concrete_unary

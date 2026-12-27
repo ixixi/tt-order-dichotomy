@@ -1,0 +1,117 @@
+module
+
+import TTOrderMachine
+
+/-! Public theorems in the machine development. -/
+
+-- TTOrderMachine.Records
+#check TTOrder.ThreePartitionCompat.representable_iff
+#print axioms TTOrder.ThreePartitionCompat.representable_iff
+#check TTOrder.ThreePartitionCompat.valid_iff
+#print axioms TTOrder.ThreePartitionCompat.valid_iff
+#check TTOrder.ThreePartitionCompat.packing_iff
+#print axioms TTOrder.ThreePartitionCompat.packing_iff
+#check TTOrder.ThreePartitionCompat.mem_iff
+#print axioms TTOrder.ThreePartitionCompat.mem_iff
+#check TTOrder.ThreePartitionCompat.unary_iff
+#print axioms TTOrder.ThreePartitionCompat.unary_iff
+#check TTOrder.ThreePartitionCompat.record_iff
+#print axioms TTOrder.ThreePartitionCompat.record_iff
+#check TTOrder.ThreePartitionCompat.count_matters
+#print axioms TTOrder.ThreePartitionCompat.count_matters
+#check TTOrder.ThreePartitionCompat.frontier_encoding
+#print axioms TTOrder.ThreePartitionCompat.frontier_encoding
+#check TTOrder.ThreePartitionCompat.frontier_length
+#print axioms TTOrder.ThreePartitionCompat.frontier_length
+#check TTOrder.ThreePartitionCompat.length_lt
+#print axioms TTOrder.ThreePartitionCompat.length_lt
+
+-- TTOrderMachine.Unary
+#check TTOrder.ThreePartitionCompat.fields_eq
+#print axioms TTOrder.ThreePartitionCompat.fields_eq
+#check TTOrder.ThreePartitionCompat.fields_time
+#print axioms TTOrder.ThreePartitionCompat.fields_time
+#check TTOrder.ThreePartitionCompat.expand_fields
+#print axioms TTOrder.ThreePartitionCompat.expand_fields
+#check TTOrder.ThreePartitionCompat.expand_time
+#print axioms TTOrder.ThreePartitionCompat.expand_time
+#check TTOrder.ThreePartitionCompat.read_fields
+#print axioms TTOrder.ThreePartitionCompat.read_fields
+#check TTOrder.ThreePartitionCompat.read_time
+#print axioms TTOrder.ThreePartitionCompat.read_time
+#check TTOrder.ThreePartitionCompat.send_time
+#print axioms TTOrder.ThreePartitionCompat.send_time
+#check TTOrder.ThreePartitionCompat.send_iff
+#print axioms TTOrder.ThreePartitionCompat.send_iff
+#check TTOrder.ThreePartitionCompat.receive_time
+#print axioms TTOrder.ThreePartitionCompat.receive_time
+#check TTOrder.ThreePartitionCompat.receive_iff
+#print axioms TTOrder.ThreePartitionCompat.receive_iff
+#check TTOrder.ThreePartitionCompat.unary_npComplete
+#print axioms TTOrder.ThreePartitionCompat.unary_npComplete
+
+-- TTOrderMachine.Normalize
+#check TTOrder.ThreePartitionCompat.good_iff
+#print axioms TTOrder.ThreePartitionCompat.good_iff
+#check TTOrder.ThreePartitionCompat.good_time
+#print axioms TTOrder.ThreePartitionCompat.good_time
+#check TTOrder.ThreePartitionCompat.normalize_time
+#print axioms TTOrder.ThreePartitionCompat.normalize_time
+#check TTOrder.ThreePartitionCompat.receive_encode
+#print axioms TTOrder.ThreePartitionCompat.receive_encode
+#check TTOrder.ThreePartitionCompat.receive_valid
+#print axioms TTOrder.ThreePartitionCompat.receive_valid
+#check TTOrder.ThreePartitionCompat.normalize_eq
+#print axioms TTOrder.ThreePartitionCompat.normalize_eq
+
+-- TTOrderMachine.Header
+#check TTOrder.ThreePartitionCompat.frame_time
+#print axioms TTOrder.ThreePartitionCompat.frame_time
+#check TTOrder.ThreePartitionCompat.natCode_time
+#print axioms TTOrder.ThreePartitionCompat.natCode_time
+#check TTOrder.ThreePartitionCompat.header_time
+#print axioms TTOrder.ThreePartitionCompat.header_time
+
+-- TTOrderMachine.Tokens
+#check TTOrder.ThreePartitionCompat.itemStep_time
+#print axioms TTOrder.ThreePartitionCompat.itemStep_time
+#check TTOrder.ThreePartitionCompat.clockStep_time
+#print axioms TTOrder.ThreePartitionCompat.clockStep_time
+#check TTOrder.ThreePartitionCompat.itemBits_time
+#print axioms TTOrder.ThreePartitionCompat.itemBits_time
+#check TTOrder.ThreePartitionCompat.clockBits_time
+#print axioms TTOrder.ThreePartitionCompat.clockBits_time
+#check TTOrder.ThreePartitionCompat.bodyBits_time
+#print axioms TTOrder.ThreePartitionCompat.bodyBits_time
+#check TTOrder.ThreePartitionCompat.itemBits_eq
+#print axioms TTOrder.ThreePartitionCompat.itemBits_eq
+#check TTOrder.ThreePartitionCompat.clockBits_eq
+#print axioms TTOrder.ThreePartitionCompat.clockBits_eq
+#check TTOrder.ThreePartitionCompat.bodyBits_asFrontier
+#print axioms TTOrder.ThreePartitionCompat.bodyBits_asFrontier
+
+-- TTOrderMachine.Hard
+#check TTOrder.ThreePartitionCompat.printTrain_time
+#print axioms TTOrder.ThreePartitionCompat.printTrain_time
+#check TTOrder.ThreePartitionCompat.printTrain_eq
+#print axioms TTOrder.ThreePartitionCompat.printTrain_eq
+#check TTOrder.hardMap_time
+#print axioms TTOrder.hardMap_time
+#check TTOrder.hardMap_eq
+#print axioms TTOrder.hardMap_eq
+#check TTOrder.hardMap_iff
+#print axioms TTOrder.hardMap_iff
+#check TTOrder.fixed_width_reduction
+#print axioms TTOrder.fixed_width_reduction
+#check TTOrder.hard_of_three_partition
+#print axioms TTOrder.hard_of_three_partition
+
+-- TTOrderMachine.Restricted
+#check TTOrder.decoded_hardMap
+#print axioms TTOrder.decoded_hardMap
+#check TTOrder.restricted_hard
+#print axioms TTOrder.restricted_hard
+
+-- External starting point
+#check Cslib.Complexity.ThreePartition_npComplete_unary
+#print axioms Cslib.Complexity.ThreePartition_npComplete_unary

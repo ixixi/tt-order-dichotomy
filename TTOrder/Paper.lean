@@ -4,7 +4,7 @@ public import TTOrder.Cost.Encoding.Answer
 public import TTOrder.Clock.Uniform
 
 /-! Main statements. The table count includes all components, and
-every allowed table makes the correct decision. For the second theorem
+every allowed table makes the correct decision. For the uniform gap
 the optimal permutation is quantified before the coefficient field. -/
 
 @[expose] public section
@@ -39,7 +39,7 @@ theorem Within.answer {F : Type} [Field F] [Infinite F] {φ : K →+* F}
   · rw [hasOrder_map]
     simpa only [he] using hasOrder_pad T (4-b) b
 
-/-- Theorem 1.1. A correct outcome is independent of choices of tables
+/-- Theorem 1.2. A correct outcome is independent of choices of tables
 and stored paths. The order itself may depend on these choices. -/
 theorem search_through_four [Nonempty I] (T : Tensor K n) (hb : 1 ≤ b) (h₄ : b ≤ 4) :
     let U := fun x => extend K (pad T (4-b) x)
@@ -63,7 +63,7 @@ theorem search_through_four [Nonempty I] (T : Tensor K n) (hb : 1 ≤ b) (h₄ :
   exact ⟨hf,((verify_reconstruct T hb hn).mp hf).2.2⟩
 
 open scoped Classical in
-/-- Theorem 1.2 with b = 5+t. The input cores are specified before,
+/-- Theorem 1.1 with b = 5+t. The input cores are specified before,
 and independently of, any witness for the packing. -/
 theorem uniform_rank_gap {P : Instance} (h : Valid3P P) (t : ℕ) :
     ∃ w : List (Axis P), ∀ (F : Type) [Field F],
