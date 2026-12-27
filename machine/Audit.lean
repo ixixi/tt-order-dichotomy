@@ -316,6 +316,50 @@ import TTOrderMachine
 #check TTOrder.Parsing.rational_parse_time
 #print axioms TTOrder.Parsing.rational_parse_time
 
+-- TTOrderMachine.Basis.Projection
+#check TTOrder.RawBasis.row_image
+#print axioms TTOrder.RawBasis.row_image
+#check TTOrder.RawBasis.rank_span
+#print axioms TTOrder.RawBasis.rank_span
+#check TTOrder.RawBasis.rank_drop
+#print axioms TTOrder.RawBasis.rank_drop
+#check TTOrder.RawBasis.rank_map
+#print axioms TTOrder.RawBasis.rank_map
+
+-- TTOrderMachine.Basis.Scan
+#check TTOrder.RawBasis.vec_resize
+#print axioms TTOrder.RawBasis.vec_resize
+#check TTOrder.RawBasis.rank_resize
+#print axioms TTOrder.RawBasis.rank_resize
+#check TTOrder.RawBasis.cancel_length
+#print axioms TTOrder.RawBasis.cancel_length
+#check TTOrder.RawBasis.cancel_get
+#print axioms TTOrder.RawBasis.cancel_get
+#check TTOrder.RawBasis.vec_cancel
+#print axioms TTOrder.RawBasis.vec_cancel
+#check TTOrder.RawBasis.pivot_mem
+#print axioms TTOrder.RawBasis.pivot_mem
+#check TTOrder.RawBasis.pivot_none
+#print axioms TTOrder.RawBasis.pivot_none
+#check TTOrder.RawBasis.rank_scan
+#print axioms TTOrder.RawBasis.rank_scan
+
+-- TTOrderMachine.Basis.Finite
+#check TTOrder.RawBasis.pivotStep_growth
+#print axioms TTOrder.RawBasis.pivotStep_growth
+#check TTOrder.RawBasis.pivotStep_time
+#print axioms TTOrder.RawBasis.pivotStep_time
+#check TTOrder.RawBasis.finite_rank_time
+#print axioms TTOrder.RawBasis.finite_rank_time
+
+-- TTOrderMachine.Basis.Rational
+#check TTOrder.RawBasis.rational_rank_time
+#print axioms TTOrder.RawBasis.rational_rank_time
+
+-- TTOrderMachine.RowSelect
+#check TTOrder.RawBasis.select_time
+#print axioms TTOrder.RawBasis.select_time
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

@@ -3609,3 +3609,147 @@ import TTOrder
 #print axioms TTOrder.Point.safe
 #check TTOrder.Point.on_bits
 #print axioms TTOrder.Point.on_bits
+
+-- TTOrder.Cost.Recover.Select
+#check TTOrder.Recover.store_mem
+#print axioms TTOrder.Recover.store_mem
+#check TTOrder.Recover.read_delta
+#print axioms TTOrder.Recover.read_delta
+#check TTOrder.Recover.rows_of_table
+#print axioms TTOrder.Recover.rows_of_table
+#check TTOrder.Recover.cols_of_table
+#print axioms TTOrder.Recover.cols_of_table
+#check TTOrder.Recover.matrix_compl
+#print axioms TTOrder.Recover.matrix_compl
+#check TTOrder.Recover.selected
+#print axioms TTOrder.Recover.selected
+
+-- TTOrder.Cost.Recover.Search
+#check TTOrder.Recover.search_spec
+#print axioms TTOrder.Recover.search_spec
+#check TTOrder.Recover.search_cost
+#print axioms TTOrder.Recover.search_cost
+
+-- TTOrder.Cost.Recover.Coordinates
+#check TTOrder.Recover.det_eval
+#print axioms TTOrder.Recover.det_eval
+#check TTOrder.Recover.det_ops
+#print axioms TTOrder.Recover.det_ops
+#check TTOrder.Recover.quotient_ops
+#print axioms TTOrder.Recover.quotient_ops
+#check TTOrder.Recover.quotient_eq
+#print axioms TTOrder.Recover.quotient_eq
+#check TTOrder.Recover.Frame.independent
+#print axioms TTOrder.Recover.Frame.independent
+#check TTOrder.Recover.Frame.span
+#print axioms TTOrder.Recover.Frame.span
+#check TTOrder.Recover.expansion
+#print axioms TTOrder.Recover.expansion
+
+-- TTOrder.Cost.Recover.Core
+#check TTOrder.Recover.cache_eq
+#print axioms TTOrder.Recover.cache_eq
+#check TTOrder.Recover.square_eq
+#print axioms TTOrder.Recover.square_eq
+#check TTOrder.Recover.point_bound
+#print axioms TTOrder.Recover.point_bound
+#check TTOrder.Recover.point_charge
+#print axioms TTOrder.Recover.point_charge
+#check TTOrder.Recover.entryFn_eq
+#print axioms TTOrder.Recover.entryFn_eq
+#check TTOrder.Recover.layer_eq
+#print axioms TTOrder.Recover.layer_eq
+#check TTOrder.Recover.last_eq
+#print axioms TTOrder.Recover.last_eq
+#check TTOrder.Recover.layerOps_mono
+#print axioms TTOrder.Recover.layerOps_mono
+
+-- TTOrder.Cost.Recover.Build
+#check TTOrder.Recover.listed
+#print axioms TTOrder.Recover.listed
+#check TTOrder.Recover.build_spec
+#print axioms TTOrder.Recover.build_spec
+
+-- TTOrder.Cost.Recover.Correct
+#check TTOrder.Recover.zeros
+#print axioms TTOrder.Recover.zeros
+#check TTOrder.Recover.correct
+#print axioms TTOrder.Recover.correct
+#check TTOrder.Recover.recovers
+#print axioms TTOrder.Recover.recovers
+
+-- TTOrder.Cost.Recover.Cost
+#check TTOrder.Recover.build_cost
+#print axioms TTOrder.Recover.build_cost
+#check TTOrder.Recover.recover_cost
+#print axioms TTOrder.Recover.recover_cost
+#check TTOrder.Recover.recovers_cost
+#print axioms TTOrder.Recover.recovers_cost
+
+-- TTOrder.Cost.Recover.Height
+#check TTOrder.Recover.short
+#print axioms TTOrder.Recover.short
+#check TTOrder.Recover.safe_product
+#print axioms TTOrder.Recover.safe_product
+#check TTOrder.Recover.safe_series
+#print axioms TTOrder.Recover.safe_series
+#check TTOrder.Recover.det_safe
+#print axioms TTOrder.Recover.det_safe
+#check TTOrder.Recover.quotient_safe
+#print axioms TTOrder.Recover.quotient_safe
+
+-- TTOrder.Cost.Recover.Output
+#check TTOrder.Recover.sweeps_mono
+#print axioms TTOrder.Recover.sweeps_mono
+#check TTOrder.Recover.cap_mono
+#print axioms TTOrder.Recover.cap_mono
+#check TTOrder.Recover.total_mono
+#print axioms TTOrder.Recover.total_mono
+#check TTOrder.Recover.on_bits
+#print axioms TTOrder.Recover.on_bits
+#check TTOrder.Recover.finite
+#print axioms TTOrder.Recover.finite
+
+-- TTOrder.Cost.Recover.Schedule
+#check TTOrder.Recover.label_tests
+#print axioms TTOrder.Recover.label_tests
+#check TTOrder.Recover.samples_eq
+#print axioms TTOrder.Recover.samples_eq
+#check TTOrder.Recover.layer_charge
+#print axioms TTOrder.Recover.layer_charge
+#check TTOrder.Recover.last_charge
+#print axioms TTOrder.Recover.last_charge
+
+-- TTOrder.Cost.Recover
+#check TTOrder.Recover.safe
+#print axioms TTOrder.Recover.safe
+#check TTOrder.Recover.rational
+#print axioms TTOrder.Recover.rational
+
+-- TTOrder.Cost.RawBasis.Select
+#check TTOrder.RawBasis.dimension
+#print axioms TTOrder.RawBasis.dimension
+#check TTOrder.RawBasis.space_mono
+#print axioms TTOrder.RawBasis.space_mono
+#check TTOrder.RawBasis.mem_space
+#print axioms TTOrder.RawBasis.mem_space
+#check TTOrder.RawBasis.selected
+#print axioms TTOrder.RawBasis.selected
+#check TTOrder.RawBasis.first_spec
+#print axioms TTOrder.RawBasis.first_spec
+#check TTOrder.RawBasis.count
+#print axioms TTOrder.RawBasis.count
+#check TTOrder.RawBasis.spans
+#print axioms TTOrder.RawBasis.spans
+
+-- TTOrder.Cost.RawBasis.Move
+#check TTOrder.RawBasis.keys_mem
+#print axioms TTOrder.RawBasis.keys_mem
+#check TTOrder.RawBasis.keys_size
+#print axioms TTOrder.RawBasis.keys_size
+#check TTOrder.RawBasis.locate_spec
+#print axioms TTOrder.RawBasis.locate_spec
+#check TTOrder.RawBasis.tabulate
+#print axioms TTOrder.RawBasis.tabulate
+#check TTOrder.RawBasis.push_eq
+#print axioms TTOrder.RawBasis.push_eq

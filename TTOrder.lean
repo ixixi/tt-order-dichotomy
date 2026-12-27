@@ -56,3 +56,5 @@ public import TTOrder.Cost.Local.Complete
 public import TTOrder.Cost.SweepWork
 public import TTOrder.Cost.Program.Evaluation
 public import TTOrder.Cost.Point.Size
+public import TTOrder.Cost.Recover
+public import TTOrder.Cost.RawBasis.Scan

@@ -2,3 +2,5 @@ module
 
 public import TTOrderMachine.General
 public import TTOrderMachine.Parsing
+public import TTOrderMachine.Basis
+public import TTOrderMachine.RowSelect
