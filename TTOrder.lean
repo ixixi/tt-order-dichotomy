@@ -54,3 +54,5 @@ public import TTOrder.Cost.Fixed.Codec
 public import TTOrder.Cost.Fixed.Legal
 public import TTOrder.Cost.Local.Complete
 public import TTOrder.Cost.SweepWork
+public import TTOrder.Cost.Program.Evaluation
+public import TTOrder.Cost.Point.Size

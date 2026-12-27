@@ -3539,3 +3539,73 @@ import TTOrder
 #print axioms TTOrder.SweepWork.cut_safe
 #check TTOrder.SweepWork.rational
 #print axioms TTOrder.SweepWork.rational
+
+-- TTOrder.Cost.Program.Row
+#check TTOrder.Program.gather_cost
+#print axioms TTOrder.Program.gather_cost
+#check TTOrder.Program.gather_eq
+#print axioms TTOrder.Program.gather_eq
+#check TTOrder.Program.cuts_card
+#print axioms TTOrder.Program.cuts_card
+#check TTOrder.Program.lookup_of_cuts
+#print axioms TTOrder.Program.lookup_of_cuts
+#check TTOrder.Program.entry_eq
+#print axioms TTOrder.Program.entry_eq
+#check TTOrder.Program.entry_cost
+#print axioms TTOrder.Program.entry_cost
+
+-- TTOrder.Cost.Program.Table
+#check TTOrder.Program.fill_eq
+#print axioms TTOrder.Program.fill_eq
+#check TTOrder.Program.fill_cost
+#print axioms TTOrder.Program.fill_cost
+#check TTOrder.Program.stages_eq
+#print axioms TTOrder.Program.stages_eq
+#check TTOrder.Program.evaluate_eq
+#print axioms TTOrder.Program.evaluate_eq
+#check TTOrder.Program.stages_cost
+#print axioms TTOrder.Program.stages_cost
+#check TTOrder.Program.evaluate_cost
+#print axioms TTOrder.Program.evaluate_cost
+
+-- TTOrder.Cost.Program.Forest
+#check TTOrder.Program.perRow_mono
+#print axioms TTOrder.Program.perRow_mono
+#check TTOrder.Program.calls_bound
+#print axioms TTOrder.Program.calls_bound
+#check TTOrder.Program.all_calls
+#print axioms TTOrder.Program.all_calls
+#check TTOrder.Program.relay_eq
+#print axioms TTOrder.Program.relay_eq
+#check TTOrder.Program.component_eq
+#print axioms TTOrder.Program.component_eq
+
+-- TTOrder.Cost.Program.Evaluation
+#check TTOrder.Program.serve_eq
+#print axioms TTOrder.Program.serve_eq
+#check TTOrder.Program.work_le
+#print axioms TTOrder.Program.work_le
+#check TTOrder.Program.total
+#print axioms TTOrder.Program.total
+
+-- TTOrder.Cost.Point
+#check TTOrder.Point.cell_ops
+#print axioms TTOrder.Point.cell_ops
+#check TTOrder.Point.vec_eq
+#print axioms TTOrder.Point.vec_eq
+#check TTOrder.Point.eval_eq
+#print axioms TTOrder.Point.eval_eq
+#check TTOrder.Point.vec_cost
+#print axioms TTOrder.Point.vec_cost
+#check TTOrder.Point.eval_cost
+#print axioms TTOrder.Point.eval_cost
+
+-- TTOrder.Cost.Point.Size
+#check TTOrder.Point.small_of_sized
+#print axioms TTOrder.Point.small_of_sized
+#check TTOrder.Point.safe_cell
+#print axioms TTOrder.Point.safe_cell
+#check TTOrder.Point.safe
+#print axioms TTOrder.Point.safe
+#check TTOrder.Point.on_bits
+#print axioms TTOrder.Point.on_bits

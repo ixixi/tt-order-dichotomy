@@ -248,6 +248,74 @@ import TTOrderMachine
 #check TTOrder.finite_npComplete
 #print axioms TTOrder.finite_npComplete
 
+-- TTOrderMachine.Parsing.Word
+#check TTOrder.Parsing.Letter.after_words
+#print axioms TTOrder.Parsing.Letter.after_words
+#check TTOrder.Parsing.Letter.many_words
+#print axioms TTOrder.Parsing.Letter.many_words
+#check TTOrder.Parsing.Fast.skip
+#print axioms TTOrder.Parsing.Fast.skip
+#check TTOrder.Parsing.Fast.many
+#print axioms TTOrder.Parsing.Fast.many
+#check TTOrder.Parsing.natural_fast
+#print axioms TTOrder.Parsing.natural_fast
+
+-- TTOrderMachine.Parsing.Header
+#check TTOrder.Parsing.split_time
+#print axioms TTOrder.Parsing.split_time
+#check TTOrder.Parsing.split_words
+#print axioms TTOrder.Parsing.split_words
+#check TTOrder.Parsing.link_shapes
+#print axioms TTOrder.Parsing.link_shapes
+#check TTOrder.Parsing.split_write
+#print axioms TTOrder.Parsing.split_write
+
+-- TTOrderMachine.Parsing.Body
+#check TTOrder.Parsing.slots_time
+#print axioms TTOrder.Parsing.slots_time
+#check TTOrder.Parsing.total_time
+#print axioms TTOrder.Parsing.total_time
+#check TTOrder.Parsing.body_cons
+#print axioms TTOrder.Parsing.body_cons
+#check TTOrder.Parsing.body_write
+#print axioms TTOrder.Parsing.body_write
+#check TTOrder.Parsing.readBlock_time
+#print axioms TTOrder.Parsing.readBlock_time
+#check TTOrder.Parsing.body_time
+#print axioms TTOrder.Parsing.body_time
+
+-- TTOrderMachine.Parsing.Scalar
+#check TTOrder.Parsing.ratPair_word
+#print axioms TTOrder.Parsing.ratPair_word
+#check TTOrder.Parsing.rational_fast
+#print axioms TTOrder.Parsing.rational_fast
+#check TTOrder.Parsing.search_word
+#print axioms TTOrder.Parsing.search_word
+#check TTOrder.Parsing.search_time
+#print axioms TTOrder.Parsing.search_time
+#check TTOrder.Parsing.finite_fast
+#print axioms TTOrder.Parsing.finite_fast
+
+-- TTOrderMachine.Parsing
+#check TTOrder.Parsing.candidate_write
+#print axioms TTOrder.Parsing.candidate_write
+#check TTOrder.Parsing.parse_iff
+#print axioms TTOrder.Parsing.parse_iff
+#check TTOrder.Parsing.parse_eq_decode
+#print axioms TTOrder.Parsing.parse_eq_decode
+#check TTOrder.Parsing.valid_iff
+#print axioms TTOrder.Parsing.valid_iff
+#check TTOrder.Parsing.candidate_time
+#print axioms TTOrder.Parsing.candidate_time
+#check TTOrder.Parsing.valid_time
+#print axioms TTOrder.Parsing.valid_time
+#check TTOrder.Parsing.parse_time
+#print axioms TTOrder.Parsing.parse_time
+#check TTOrder.Parsing.finite_parse_time
+#print axioms TTOrder.Parsing.finite_parse_time
+#check TTOrder.Parsing.rational_parse_time
+#print axioms TTOrder.Parsing.rational_parse_time
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary
