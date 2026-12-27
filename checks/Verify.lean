@@ -3873,3 +3873,99 @@ import TTOrder
 #print axioms TTOrder.FlatBuild.realizes
 #check TTOrder.FlatBuild.writes
 #print axioms TTOrder.FlatBuild.writes
+
+-- TTOrder.Cost.Six
+#check TTOrder.Six.lift_data
+#print axioms TTOrder.Six.lift_data
+#check TTOrder.Six.run
+#print axioms TTOrder.Six.run
+#check TTOrder.Six.eval
+#print axioms TTOrder.Six.eval
+#check TTOrder.Six.bonds
+#print axioms TTOrder.Six.bonds
+#check TTOrder.Six.order
+#print axioms TTOrder.Six.order
+#check TTOrder.Six.finite_grid
+#print axioms TTOrder.Six.finite_grid
+#check TTOrder.Six.rational_grid
+#print axioms TTOrder.Six.rational_grid
+
+-- TTOrder.Cost.Characters
+#check TTOrder.Characters.bound
+#print axioms TTOrder.Characters.bound
+#check TTOrder.Characters.mem_chars
+#print axioms TTOrder.Characters.mem_chars
+#check TTOrder.Characters.length_chars
+#print axioms TTOrder.Characters.length_chars
+#check TTOrder.Characters.nodup_chars
+#print axioms TTOrder.Characters.nodup_chars
+
+-- TTOrder.Cost.Characters.Chart
+#check TTOrder.Characters.coord_apply
+#print axioms TTOrder.Characters.coord_apply
+#check TTOrder.Characters.resolve
+#print axioms TTOrder.Characters.resolve
+#check TTOrder.Characters.value_eq
+#print axioms TTOrder.Characters.value_eq
+#check TTOrder.Characters.isRoot
+#print axioms TTOrder.Characters.isRoot
+#check TTOrder.Characters.of_root
+#print axioms TTOrder.Characters.of_root
+#check TTOrder.Characters.exists_site
+#print axioms TTOrder.Characters.exists_site
+
+-- TTOrder.Cost.Characters.Roots
+#check TTOrder.Characters.Exact.length
+#print axioms TTOrder.Characters.Exact.length
+#check TTOrder.Characters.finite_exact
+#print axioms TTOrder.Characters.finite_exact
+#check TTOrder.Characters.rational_exact
+#print axioms TTOrder.Characters.rational_exact
+
+-- TTOrder.Cost.Characters.Records
+#check TTOrder.Characters.roots_perm
+#print axioms TTOrder.Characters.roots_perm
+#check TTOrder.Characters.sites_iff
+#print axioms TTOrder.Characters.sites_iff
+#check TTOrder.Characters.records_perm
+#print axioms TTOrder.Characters.records_perm
+#check TTOrder.Characters.records_length
+#print axioms TTOrder.Characters.records_length
+
+-- TTOrder.Cost.Partial.Menu
+#check TTOrder.Partial.choice_iff
+#print axioms TTOrder.Partial.choice_iff
+#check TTOrder.Partial.spec_shared
+#print axioms TTOrder.Partial.spec_shared
+#check TTOrder.Partial.merge_onto
+#print axioms TTOrder.Partial.merge_onto
+#check TTOrder.Partial.chosen
+#print axioms TTOrder.Partial.chosen
+
+-- TTOrder.Cost.Partial.Action
+#check TTOrder.Partial.factor_eq
+#print axioms TTOrder.Partial.factor_eq
+#check TTOrder.Partial.product_eq
+#print axioms TTOrder.Partial.product_eq
+#check TTOrder.Partial.push_eq
+#print axioms TTOrder.Partial.push_eq
+
+-- TTOrder.Cost.Partial.Sound
+#check TTOrder.Partial.advance
+#print axioms TTOrder.Partial.advance
+#check TTOrder.Partial.captures
+#print axioms TTOrder.Partial.captures
+
+-- TTOrder.Cost.Partial.Check
+#check TTOrder.Partial.path_length
+#print axioms TTOrder.Partial.path_length
+#check TTOrder.Partial.path_at
+#print axioms TTOrder.Partial.path_at
+#check TTOrder.Partial.layers_eq
+#print axioms TTOrder.Partial.layers_eq
+#check TTOrder.Partial.trivial_size
+#print axioms TTOrder.Partial.trivial_size
+#check TTOrder.Partial.rational_size
+#print axioms TTOrder.Partial.rational_size
+#check TTOrder.Partial.check_iff
+#print axioms TTOrder.Partial.check_iff

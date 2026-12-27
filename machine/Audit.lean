@@ -570,6 +570,100 @@ import TTOrderMachine
 #check TTOrder.FlatBuild.finite_one
 #print axioms TTOrder.FlatBuild.finite_one
 
+-- TTOrderMachine.Characters.Roots
+#check TTOrder.Characters.sqrt_time
+#print axioms TTOrder.Characters.sqrt_time
+#check TTOrder.Characters.candidate_time
+#print axioms TTOrder.Characters.candidate_time
+#check TTOrder.Characters.rationalRoots_time
+#print axioms TTOrder.Characters.rationalRoots_time
+#check TTOrder.Characters.finiteRoots_time
+#print axioms TTOrder.Characters.finiteRoots_time
+#check TTOrder.Characters.rational_arithmetic
+#print axioms TTOrder.Characters.rational_arithmetic
+#check TTOrder.Characters.finite_arithmetic
+#print axioms TTOrder.Characters.finite_arithmetic
+
+-- TTOrderMachine.Characters.Matrix
+#check TTOrder.Characters.entry_time
+#print axioms TTOrder.Characters.entry_time
+#check TTOrder.Characters.mat_time
+#print axioms TTOrder.Characters.mat_time
+#check TTOrder.Characters.site_time
+#print axioms TTOrder.Characters.site_time
+#check TTOrder.Characters.diag_time
+#print axioms TTOrder.Characters.diag_time
+#check TTOrder.Characters.mul_time
+#print axioms TTOrder.Characters.mul_time
+#check TTOrder.Characters.delta_time
+#print axioms TTOrder.Characters.delta_time
+#check TTOrder.Characters.coord_time
+#print axioms TTOrder.Characters.coord_time
+#check TTOrder.Characters.poly_time
+#print axioms TTOrder.Characters.poly_time
+#check TTOrder.Characters.read_time
+#print axioms TTOrder.Characters.read_time
+
+-- TTOrderMachine.Characters
+#check TTOrder.Characters.sites_time
+#print axioms TTOrder.Characters.sites_time
+#check TTOrder.Characters.records_time
+#print axioms TTOrder.Characters.records_time
+#check TTOrder.Characters.rational_records_time
+#print axioms TTOrder.Characters.rational_records_time
+#check TTOrder.Characters.finite_records_time
+#print axioms TTOrder.Characters.finite_records_time
+#check TTOrder.Characters.rational_read_time
+#print axioms TTOrder.Characters.rational_read_time
+#check TTOrder.Characters.finite_read_time
+#print axioms TTOrder.Characters.finite_read_time
+
+-- TTOrderMachine.PartialTime.Product
+#check TTOrder.Partial.choices_time
+#print axioms TTOrder.Partial.choices_time
+#check TTOrder.Partial.probe_time
+#print axioms TTOrder.Partial.probe_time
+#check TTOrder.Partial.factor_time
+#print axioms TTOrder.Partial.factor_time
+#check TTOrder.Partial.productAt_time
+#print axioms TTOrder.Partial.productAt_time
+
+-- TTOrderMachine.PartialTime.Sweep
+#check TTOrder.Partial.layers_time
+#print axioms TTOrder.Partial.layers_time
+#check TTOrder.Partial.act_time
+#print axioms TTOrder.Partial.act_time
+#check TTOrder.Partial.push_time
+#print axioms TTOrder.Partial.push_time
+#check TTOrder.Partial.generate_time
+#print axioms TTOrder.Partial.generate_time
+#check TTOrder.Partial.step_time
+#print axioms TTOrder.Partial.step_time
+#check TTOrder.Partial.sweep_time
+#print axioms TTOrder.Partial.sweep_time
+
+-- TTOrderMachine.PartialTime
+#check TTOrder.Partial.check_time
+#print axioms TTOrder.Partial.check_time
+#check TTOrder.Partial.finite_time
+#print axioms TTOrder.Partial.finite_time
+#check TTOrder.Partial.allowance_time
+#print axioms TTOrder.Partial.allowance_time
+#check TTOrder.Partial.rational_time
+#print axioms TTOrder.Partial.rational_time
+#check TTOrder.Six.mapBlock_time
+#print axioms TTOrder.Six.mapBlock_time
+#check TTOrder.Six.map_time
+#print axioms TTOrder.Six.map_time
+
+-- TTOrderMachine.Partial
+#check TTOrder.Partial.Probe.scan_time
+#print axioms TTOrder.Partial.Probe.scan_time
+#check TTOrder.Partial.Probe.scan_eq
+#print axioms TTOrder.Partial.Probe.scan_eq
+#check TTOrder.Partial.probes_finite
+#print axioms TTOrder.Partial.probes_finite
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

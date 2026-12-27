@@ -62,3 +62,6 @@ public import TTOrder.Cost.RawBasis.Order
 public import TTOrder.Cost.FlatPoint
 public import TTOrder.Cost.Trace.Minor
 public import TTOrder.Cost.FlatBuild
+public import TTOrder.Cost.Six
+public import TTOrder.Cost.Characters.Records
+public import TTOrder.Cost.Partial.Check

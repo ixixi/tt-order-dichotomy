@@ -9,3 +9,5 @@ public import TTOrderMachine.FlatPoint
 public import TTOrderMachine.TraceTime
 public import TTOrderMachine.Permutation
 public import TTOrderMachine.Transducer
+public import TTOrderMachine.Characters
+public import TTOrderMachine.Partial
