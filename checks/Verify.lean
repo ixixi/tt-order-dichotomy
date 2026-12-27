@@ -1323,3 +1323,63 @@ import TTOrder
 #print axioms TTOrder.mem_openBlocks
 #check TTOrder.open_count
 #print axioms TTOrder.open_count
+
+-- TTOrder.Algebra.Product.Blocks
+#check TTOrder.Product.mem_part
+#print axioms TTOrder.Product.mem_part
+#check TTOrder.Product.mem_blocks
+#print axioms TTOrder.Product.mem_blocks
+#check TTOrder.Product.block_nonempty
+#print axioms TTOrder.Product.block_nonempty
+#check TTOrder.Product.block_requires
+#print axioms TTOrder.Product.block_requires
+#check TTOrder.Product.block_eq
+#print axioms TTOrder.Product.block_eq
+#check TTOrder.Product.blocks_disjoint
+#print axioms TTOrder.Product.blocks_disjoint
+#check TTOrder.Product.core_subset
+#print axioms TTOrder.Product.core_subset
+#check TTOrder.Product.core_disjoint
+#print axioms TTOrder.Product.core_disjoint
+#check TTOrder.Product.blocks_cover
+#print axioms TTOrder.Product.blocks_cover
+#check TTOrder.Product.block_subset
+#print axioms TTOrder.Product.block_subset
+#check TTOrder.Product.closed_block
+#print axioms TTOrder.Product.closed_block
+#check TTOrder.Product.cube_follows
+#print axioms TTOrder.Product.cube_follows
+
+-- TTOrder.Algebra.Product.Cube
+#check TTOrder.Product.Witness.follows_iff_rank
+#print axioms TTOrder.Product.Witness.follows_iff_rank
+#check TTOrder.Product.Witness.follows
+#print axioms TTOrder.Product.Witness.follows
+#check TTOrder.Product.Witness.cube
+#print axioms TTOrder.Product.Witness.cube
+#check TTOrder.Product.Witness.bottom
+#print axioms TTOrder.Product.Witness.bottom
+#check TTOrder.Product.Witness.partial_eq
+#print axioms TTOrder.Product.Witness.partial_eq
+#check TTOrder.Product.Witness.pivot
+#print axioms TTOrder.Product.Witness.pivot
+#check TTOrder.Product.Witness.tight
+#print axioms TTOrder.Product.Witness.tight
+#check TTOrder.Product.Witness.strict
+#print axioms TTOrder.Product.Witness.strict
+#check TTOrder.Product.Witness.dimension
+#print axioms TTOrder.Product.Witness.dimension
+#check TTOrder.Product.Witness.representation
+#print axioms TTOrder.Product.Witness.representation
+
+-- TTOrder.Algebra.Open
+#check TTOrder.open_bound
+#print axioms TTOrder.open_bound
+#check TTOrder.open_le_six
+#print axioms TTOrder.open_le_six
+
+-- TTOrder.Algebra.Product
+#check TTOrder.product_residual
+#print axioms TTOrder.product_residual
+#check TTOrder.product_extract
+#print axioms TTOrder.product_extract
