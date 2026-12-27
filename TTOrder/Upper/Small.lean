@@ -1,6 +1,6 @@
 module
 
-public import TTOrder.Upper.Search
+public import TTOrder.Upper.Search.Total
 public import TTOrder.Cost.Padding
 public import TTOrder.TT
 public import Mathlib.RingTheory.Localization.FractionRing
@@ -11,7 +11,7 @@ Padding is undone before reconstruction, including over finite fields. -/
 @[expose] public section
 namespace TTOrder
 
-open Finset
+open Finset Search
 variable {I K F : Type} [Fintype I] [DecidableEq I] [Field K] [Field F]
   {n : I → ℕ} {T : Tensor K n} {b : ℕ} {o : Option (List I)}
 
@@ -19,19 +19,29 @@ variable {I K F : Type} [Fintype I] [DecidableEq I] [Field K] [Field F]
 inductive TableOutput (T : Tensor K n) : Option (List I) → Prop
   | zero (h : T = 0) : TableOutput T (some univ.toList)
   | build (x : Coord n) (hx : T x ≠ 0) (a : Forest I)
-      (ha : ∀ C ∈ components T, BoundedTable (factorOn T x C) ∅ univ 182 (a C)) :
+      (ha : ∀ C ∈ components T, Certified (factorOn T x C) (a C)) :
       TableOutput T (assemble T x a)
 
 theorem table_exists [Infinite K] (T : Tensor K n) : ∃ o, TableOutput T o := by
   by_cases h : T = 0
   · exact ⟨_,.zero h⟩
   obtain ⟨x,hx⟩ := Function.ne_iff.mp h
-  obtain ⟨a,ha,_⟩ := solve_four hx
+  classical
+  have hc (C : Finset I) : ∃ a, C ∈ components T → Certified (factorOn T x C) a := by
+    by_cases he : C ∈ components T
+    · obtain ⟨a,ha⟩ := certified_exists (factorOn_ne_zero hx C) (factorOn_single hx he)
+      exact ⟨a,fun _ => ha⟩
+    exact ⟨fun _ => stop _,fun h => (he h).elim⟩
+  choose a ha using hc
   exact ⟨_,.build x hx a ha⟩
 
 theorem TableOutput.correct [Infinite K] (h : TableOutput T o) : OrderAnswer T 4 o := by
   cases h with
-  | build x hx a ha => exact assemble_correct hx a ha
+  | build x hx a ha =>
+    apply assemble_correct hx
+    intro C hc
+    obtain ⟨_,h,_⟩ := ha C hc
+    exact (h.sound (factorOn_ne_zero hx C) (factorOn_single hx hc)).1
   | zero h =>
     subst T
     have hf : Fits (0 : Tensor K n) 4 univ.toList :=

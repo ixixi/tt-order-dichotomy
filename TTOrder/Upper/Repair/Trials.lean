@@ -20,7 +20,14 @@ variable {I K : Type} [Fintype I] [DecidableEq I] [Field K] {n : I → ℕ}
 def Covers (Y : Finset (Kind K A)) : Prop :=
   F.card * Y.card ≤ 72 ∧ ∀ B ∈ F, ∀ τ, Viable hf B τ → τ ∈ Y
 
-theorem cover_types (ha : finrank K A ≤ 3) : ∃ Y, Covers hf Y := by
+def Full (Y : Finset (Kind K A)) : Prop :=
+  F.card * Y.card ≤ 72 ∧
+  (letI : CommRing A := hf.commRing; ∀ τ : Kind K A, Legal τ → τ ∈ Y)
+
+theorem full_covers {Y : Finset (Kind K A)} (h : Full hf Y) : Covers hf Y :=
+  ⟨h.1,fun _ _ τ hv => h.2 τ hv.1⟩
+
+theorem full_exists (ha : finrank K A ≤ 3) : ∃ Y, Full hf Y := by
   classical
   let : CommRing A := hf.commRing
   have hlo := hf.lower
@@ -33,17 +40,21 @@ theorem cover_types (ha : finrank K A ≤ 3) : ∃ Y, Covers hf Y := by
     · have h := card_insert_le Kind.regular P
       rw [hf.card,he,show familySize 2 = 15 by rfl]
       omega
-    · intro B _ τ h
+    · intro τ h
       cases τ with
       | regular => exact mem_insert_self ..
       | plus χ => exact mem_insert_of_mem (mem_image.mpr ⟨χ,mem_univ _,rfl⟩)
-      | dual => exact (by have h' : finrank K A = 3 := h.1.1; omega)
+      | dual => exact (by have h' : finrank K A = 3 := h.1; omega)
   · refine ⟨{Kind.regular,Kind.dual},?_,?_⟩
     · rw [hf.card,he,show familySize 3 = 36 by rfl,card_pair (by simp)]
-    · intro B _ τ h
+    · intro τ h
       cases τ with
       | regular | dual => simp
-      | plus χ => exact (by have h' : finrank K A = 2 := h.1; omega)
+      | plus χ => exact (by have h' : finrank K A = 2 := h; omega)
+
+theorem cover_types (ha : finrank K A ≤ 3) : ∃ Y, Covers hf Y := by
+  obtain ⟨Y,hY⟩ := full_exists hf ha
+  exact ⟨Y,full_covers hf hY⟩
 
 def Stored (orders : Finset I → Kind K A → List I) : Prop :=
   ∀ B ∈ F, ∀ τ, Viable hf B τ → Internal hf B τ (orders B τ)

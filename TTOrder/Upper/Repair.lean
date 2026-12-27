@@ -18,18 +18,18 @@ variable {I K : Type} [Fintype I] [DecidableEq I] [Field K] [Infinite K]
   {p : Pivot T (outer T L R S) Sᶜ (cutRank T S)}
   {A : Subalgebra K (Matrix (Fin (cutRank T S)) (Fin (cutRank T S)) K)}
 
-/-- The deletion choice depends on the viable-type lists, without
-inspecting a walk or making any choice of the stored orders. -/
-theorem delete_repair (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
+theorem repair_at (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
     (hn : Window.NoSingle T J S)
-    (hf : UniformFamily p.V (family T L R S) F A) (ha : finrank K A ≤ 3) :
-    ∃ Z ∈ F, J ⊆ S \ Z ∧ S \ Z ⊂ S ∧
+    (hf : UniformFamily p.V (family T L R S) F A) (ha : finrank K A ≤ 3)
+    {Z : Finset I} (hz : Z ∈ F) {D : Finset (Finset I)} (hd : D ⊆ F) (hz' : Z ∈ D)
+    (hc : (if finrank K A = 2 then 8 else 36) ≤ D.card)
+    (hm : ∀ B ∈ D, ∀ τ, Viable hf B τ → Viable hf Z τ) :
+    J ⊆ S \ Z ∧ S \ Z ⊂ S ∧
       (Reach (cutRank T) 4 J S ↔ Reach (cutRank T) 4 J (S \ Z)) ∧
       ∀ Y, ∀ hy : Covers hf Y, ∀ orders, Stored hf orders → ∀ w,
         Walk (cutRank T) 4 J (S \ Z) w →
         (trials hf hy orders Z w).card ≤ 72 * (w.length + 1) ∧
         ∃ u ∈ trials hf hy orders Z w, Walk (cutRank T) 4 J S u := by
-  obtain ⟨Z,hz,D,hd,hz',hc,hm⟩ := choose_star hf ha
   have hsize : ∀ B ∈ F, 2 ≤ B.card :=
     fun B hb => Window.block_size hw hj hn B (hf.subset hb)
   have back (Y) (hy : Covers hf Y) (orders) (hs : Stored hf orders)
@@ -40,7 +40,7 @@ theorem delete_repair (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
       usable W ht hw hf ha hd hz' h hc'
     exact success ht hw hj hf hy hs hz hm h W hb ho he he' hbe hze whole hτ hi
   have hZ := hf.subset hz
-  refine ⟨Z,hz,hj.trans (Window.erase_rank hw hZ).1,⟨sdiff_subset,?_⟩,?_,?_⟩
+  refine ⟨hj.trans (Window.erase_rank hw hZ).1,⟨sdiff_subset,?_⟩,?_,?_⟩
   · obtain ⟨i,hi⟩ := block_nonempty hZ
     intro hs
     exact (mem_sdiff.mp (hs (block_subset hw.follows hZ hi))).2 hi
@@ -54,6 +54,20 @@ theorem delete_repair (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
       exact ⟨u,hu⟩
   · exact fun Y hy orders hs w h =>
       ⟨trials_bound hf hy orders Z w,back Y hy orders hs w h⟩
+
+/-- The deletion choice depends on the viable-type lists, without
+inspecting a walk or making any choice of the stored orders. -/
+theorem delete_repair (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
+    (hn : Window.NoSingle T J S)
+    (hf : UniformFamily p.V (family T L R S) F A) (ha : finrank K A ≤ 3) :
+    ∃ Z ∈ F, J ⊆ S \ Z ∧ S \ Z ⊂ S ∧
+      (Reach (cutRank T) 4 J S ↔ Reach (cutRank T) 4 J (S \ Z)) ∧
+      ∀ Y, ∀ hy : Covers hf Y, ∀ orders, Stored hf orders → ∀ w,
+        Walk (cutRank T) 4 J (S \ Z) w →
+        (trials hf hy orders Z w).card ≤ 72 * (w.length + 1) ∧
+        ∃ u ∈ trials hf hy orders Z w, Walk (cutRank T) 4 J S u := by
+  obtain ⟨Z,hz,D,hd,hz',hc,hm⟩ := choose_star hf ha
+  exact ⟨Z,hz,repair_at ht hw hj hn hf ha hz hd hz' hc hm⟩
 
 /-- One alternative for every large family in a component. The rank
 witness suffices to produce the pivot and the selected subalgebra. -/

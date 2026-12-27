@@ -2063,6 +2063,10 @@ import TTOrder
 #print axioms TTOrder.Selection.choose_star
 
 -- TTOrder.Upper.Repair.Trials
+#check TTOrder.Repair.full_covers
+#print axioms TTOrder.Repair.full_covers
+#check TTOrder.Repair.full_exists
+#print axioms TTOrder.Repair.full_exists
 #check TTOrder.Repair.cover_types
 #print axioms TTOrder.Repair.cover_types
 #check TTOrder.Repair.stored_exists
@@ -2111,6 +2115,8 @@ import TTOrder
 #print axioms TTOrder.Repair.trials_length
 
 -- TTOrder.Upper.Repair
+#check TTOrder.repair_at
+#print axioms TTOrder.repair_at
 #check TTOrder.delete_repair
 #print axioms TTOrder.delete_repair
 #check TTOrder.large_family_step
@@ -2303,6 +2309,66 @@ import TTOrder
 #print axioms TTOrder.assemble_correct
 #check TTOrder.solve_four
 #print axioms TTOrder.solve_four
+
+-- TTOrder.Upper.Search.Memo
+#check TTOrder.Search.Saved.read
+#print axioms TTOrder.Search.Saved.read
+#check TTOrder.Search.ready_exists
+#print axioms TTOrder.Search.ready_exists
+#check TTOrder.Search.total_entries
+#print axioms TTOrder.Search.total_entries
+
+-- TTOrder.Upper.Search.Orders
+#check TTOrder.Search.request_regular
+#print axioms TTOrder.Search.request_regular
+#check TTOrder.Search.request_correct
+#print axioms TTOrder.Search.request_correct
+#check TTOrder.Search.lists_short
+#print axioms TTOrder.Search.lists_short
+
+-- TTOrder.Upper.Search.Choose
+#check TTOrder.Search.detected
+#print axioms TTOrder.Search.detected
+#check TTOrder.Search.observed_mono
+#print axioms TTOrder.Search.observed_mono
+#check TTOrder.Search.below_eq
+#print axioms TTOrder.Search.below_eq
+#check TTOrder.Search.delete_largest
+#print axioms TTOrder.Search.delete_largest
+
+-- TTOrder.Upper.Search.Rule
+#check TTOrder.Search.rule_exists
+#print axioms TTOrder.Search.rule_exists
+#check TTOrder.Search.Rule.sound
+#print axioms TTOrder.Search.Rule.sound
+
+-- TTOrder.Upper.Search.Stage
+#check TTOrder.Search.program_exists
+#print axioms TTOrder.Search.program_exists
+#check TTOrder.Search.Program.bounded
+#print axioms TTOrder.Search.Program.bounded
+#check TTOrder.Search.stages_exist
+#print axioms TTOrder.Search.stages_exist
+#check TTOrder.Search.Stage.ready
+#print axioms TTOrder.Search.Stage.ready
+#check TTOrder.Search.root_exists
+#print axioms TTOrder.Search.root_exists
+#check TTOrder.Search.Built.sound
+#print axioms TTOrder.Search.Built.sound
+
+-- TTOrder.Upper.Search.Total
+#check TTOrder.Search.mem_keys
+#print axioms TTOrder.Search.mem_keys
+#check TTOrder.Search.key_card_lt
+#print axioms TTOrder.Search.key_card_lt
+#check TTOrder.Search.keys_bound
+#print axioms TTOrder.Search.keys_bound
+#check TTOrder.Search.Built.saved
+#print axioms TTOrder.Search.Built.saved
+#check TTOrder.Search.Built.totals
+#print axioms TTOrder.Search.Built.totals
+#check TTOrder.Search.certified_exists
+#print axioms TTOrder.Search.certified_exists
 
 -- TTOrder.Upper.Small
 #check TTOrder.table_exists
