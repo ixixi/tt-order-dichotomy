@@ -3375,3 +3375,167 @@ import TTOrder
 #print axioms TTOrder.Local.rational_full
 #check TTOrder.Local.field_full
 #print axioms TTOrder.Local.field_full
+
+-- TTOrder.Cost.SweepWork.Arithmetic
+#check TTOrder.SweepWork.Term.eval_sum
+#print axioms TTOrder.SweepWork.Term.eval_sum
+#check TTOrder.SweepWork.Term.eval_prod
+#print axioms TTOrder.SweepWork.Term.eval_prod
+#check TTOrder.SweepWork.Term.sum_ops
+#print axioms TTOrder.SweepWork.Term.sum_ops
+#check TTOrder.SweepWork.Term.prod_ops
+#print axioms TTOrder.SweepWork.Term.prod_ops
+#check TTOrder.SweepWork.Term.sum_safe
+#print axioms TTOrder.SweepWork.Term.sum_safe
+#check TTOrder.SweepWork.Term.prod_safe
+#print axioms TTOrder.SweepWork.Term.prod_safe
+
+-- TTOrder.Cost.SweepWork.Enumeration
+#check TTOrder.SweepWork.enum_size
+#print axioms TTOrder.SweepWork.enum_size
+#check TTOrder.SweepWork.enum_sum
+#print axioms TTOrder.SweepWork.enum_sum
+#check TTOrder.SweepWork.enum_prod
+#print axioms TTOrder.SweepWork.enum_prod
+#check TTOrder.SweepWork.values_sparse
+#print axioms TTOrder.SweepWork.values_sparse
+#check TTOrder.SweepWork.labels_onto
+#print axioms TTOrder.SweepWork.labels_onto
+#check TTOrder.SweepWork.probes_spec
+#print axioms TTOrder.SweepWork.probes_spec
+#check TTOrder.SweepWork.probes_size
+#print axioms TTOrder.SweepWork.probes_size
+#check TTOrder.SweepWork.probe_ops
+#print axioms TTOrder.SweepWork.probe_ops
+
+-- TTOrder.Cost.SweepWork.Dense
+#check TTOrder.SweepWork.capture_spec
+#print axioms TTOrder.SweepWork.capture_spec
+#check TTOrder.SweepWork.residual_ops
+#print axioms TTOrder.SweepWork.residual_ops
+#check TTOrder.SweepWork.refresh_eq
+#print axioms TTOrder.SweepWork.refresh_eq
+#check TTOrder.SweepWork.pass_eq
+#print axioms TTOrder.SweepWork.pass_eq
+#check TTOrder.SweepWork.pivots_eq
+#print axioms TTOrder.SweepWork.pivots_eq
+#check TTOrder.SweepWork.pivots_spec
+#print axioms TTOrder.SweepWork.pivots_spec
+
+-- TTOrder.Cost.SweepWork.Action
+#check TTOrder.SweepWork.factor_eval
+#print axioms TTOrder.SweepWork.factor_eval
+#check TTOrder.SweepWork.entry_eval
+#print axioms TTOrder.SweepWork.entry_eval
+#check TTOrder.SweepWork.terminal_eval
+#print axioms TTOrder.SweepWork.terminal_eval
+#check TTOrder.SweepWork.terminal_ops
+#print axioms TTOrder.SweepWork.terminal_ops
+#check TTOrder.SweepWork.entry_ops
+#print axioms TTOrder.SweepWork.entry_ops
+#check TTOrder.SweepWork.cellOps_mono
+#print axioms TTOrder.SweepWork.cellOps_mono
+#check TTOrder.SweepWork.jobs_size
+#print axioms TTOrder.SweepWork.jobs_size
+#check TTOrder.SweepWork.candidates_mem
+#print axioms TTOrder.SweepWork.candidates_mem
+
+-- TTOrder.Cost.SweepWork.Run
+#check TTOrder.SweepWork.retained
+#print axioms TTOrder.SweepWork.retained
+#check TTOrder.SweepWork.sound
+#print axioms TTOrder.SweepWork.sound
+#check TTOrder.SweepWork.vanish
+#print axioms TTOrder.SweepWork.vanish
+#check TTOrder.SweepWork.run_size
+#print axioms TTOrder.SweepWork.run_size
+#check TTOrder.SweepWork.decision
+#print axioms TTOrder.SweepWork.decision
+#check TTOrder.SweepWork.extract
+#print axioms TTOrder.SweepWork.extract
+
+-- TTOrder.Cost.SweepWork.Cost
+#check TTOrder.SweepWork.expansion_ops
+#print axioms TTOrder.SweepWork.expansion_ops
+#check TTOrder.SweepWork.final_ops
+#print axioms TTOrder.SweepWork.final_ops
+#check TTOrder.SweepWork.run_cost_of
+#print axioms TTOrder.SweepWork.run_cost_of
+#check TTOrder.SweepWork.run_cost
+#print axioms TTOrder.SweepWork.run_cost
+#check TTOrder.SweepWork.test_cost
+#print axioms TTOrder.SweepWork.test_cost
+#check TTOrder.SweepWork.on_bits
+#print axioms TTOrder.SweepWork.on_bits
+
+-- TTOrder.Cost.SweepWork.Bounds
+#check TTOrder.SweepWork.Sized.unit
+#print axioms TTOrder.SweepWork.Sized.unit
+#check TTOrder.SweepWork.Sized.mul
+#print axioms TTOrder.SweepWork.Sized.mul
+#check TTOrder.SweepWork.Sized.sum
+#print axioms TTOrder.SweepWork.Sized.sum
+#check TTOrder.SweepWork.Sized.prod
+#print axioms TTOrder.SweepWork.Sized.prod
+#check TTOrder.SweepWork.Sized.fits
+#print axioms TTOrder.SweepWork.Sized.fits
+#check TTOrder.SweepWork.Fits.cell
+#print axioms TTOrder.SweepWork.Fits.cell
+#check TTOrder.SweepWork.points_grid
+#print axioms TTOrder.SweepWork.points_grid
+#check TTOrder.SweepWork.probe_value
+#print axioms TTOrder.SweepWork.probe_value
+#check TTOrder.SweepWork.probe_safe
+#print axioms TTOrder.SweepWork.probe_safe
+
+-- TTOrder.Cost.SweepWork.Safe
+#check TTOrder.SweepWork.factor_safe
+#print axioms TTOrder.SweepWork.factor_safe
+#check TTOrder.SweepWork.product_safe
+#print axioms TTOrder.SweepWork.product_safe
+#check TTOrder.SweepWork.entry_safe
+#print axioms TTOrder.SweepWork.entry_safe
+#check TTOrder.SweepWork.signed_safe
+#print axioms TTOrder.SweepWork.signed_safe
+#check TTOrder.SweepWork.terminal_safe
+#print axioms TTOrder.SweepWork.terminal_safe
+
+-- TTOrder.Cost.SweepWork.Trace
+#check TTOrder.SweepWork.pivot_safe
+#print axioms TTOrder.SweepWork.pivot_safe
+#check TTOrder.SweepWork.drop_layer
+#print axioms TTOrder.SweepWork.drop_layer
+#check TTOrder.SweepWork.rows_good
+#print axioms TTOrder.SweepWork.rows_good
+#check TTOrder.SweepWork.all_safe
+#print axioms TTOrder.SweepWork.all_safe
+
+-- TTOrder.Cost.SweepWork.Cut
+#check TTOrder.SweepWork.cut_decision
+#print axioms TTOrder.SweepWork.cut_decision
+#check TTOrder.SweepWork.cut_cost
+#print axioms TTOrder.SweepWork.cut_cost
+#check TTOrder.SweepWork.capped_eq
+#print axioms TTOrder.SweepWork.capped_eq
+#check TTOrder.SweepWork.capped_cost
+#print axioms TTOrder.SweepWork.capped_cost
+#check TTOrder.SweepWork.play_eq
+#print axioms TTOrder.SweepWork.play_eq
+#check TTOrder.SweepWork.play_cost
+#print axioms TTOrder.SweepWork.play_cost
+
+-- TTOrder.Cost.SweepWork.Auxiliary
+#check TTOrder.SweepWork.auxiliary
+#print axioms TTOrder.SweepWork.auxiliary
+
+-- TTOrder.Cost.SweepWork
+#check TTOrder.SweepWork.cut_probes
+#print axioms TTOrder.SweepWork.cut_probes
+#check TTOrder.SweepWork.cut_run
+#print axioms TTOrder.SweepWork.cut_run
+#check TTOrder.SweepWork.cut_trials
+#print axioms TTOrder.SweepWork.cut_trials
+#check TTOrder.SweepWork.cut_safe
+#print axioms TTOrder.SweepWork.cut_safe
+#check TTOrder.SweepWork.rational
+#print axioms TTOrder.SweepWork.rational

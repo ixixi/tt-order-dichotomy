@@ -53,3 +53,4 @@ public import TTOrder.Cost.Fixed.Test
 public import TTOrder.Cost.Fixed.Codec
 public import TTOrder.Cost.Fixed.Legal
 public import TTOrder.Cost.Local.Complete
+public import TTOrder.Cost.SweepWork
