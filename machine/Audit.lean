@@ -428,6 +428,64 @@ import TTOrderMachine
 #check TTOrder.RawBasis.finite_one_mem_P
 #print axioms TTOrder.RawBasis.finite_one_mem_P
 
+-- TTOrderMachine.FlatPoint.Time
+#check TTOrder.FlatPoint.clip_eq
+#print axioms TTOrder.FlatPoint.clip_eq
+#check TTOrder.FlatPoint.clip_bound
+#print axioms TTOrder.FlatPoint.clip_bound
+#check TTOrder.FlatPoint.budget_time
+#print axioms TTOrder.FlatPoint.budget_time
+#check TTOrder.FlatPoint.clip_time
+#print axioms TTOrder.FlatPoint.clip_time
+#check TTOrder.FlatPoint.cell_time
+#print axioms TTOrder.FlatPoint.cell_time
+#check TTOrder.FlatPoint.act_time
+#print axioms TTOrder.FlatPoint.act_time
+#check TTOrder.FlatPoint.sweep_time
+#print axioms TTOrder.FlatPoint.sweep_time
+#check TTOrder.FlatPoint.value_time
+#print axioms TTOrder.FlatPoint.value_time
+
+-- TTOrderMachine.FlatPoint
+#check TTOrder.FlatPoint.finite_time
+#print axioms TTOrder.FlatPoint.finite_time
+#check TTOrder.FlatPoint.rational_time
+#print axioms TTOrder.FlatPoint.rational_time
+#check TTOrder.FlatPoint.finite_eq
+#print axioms TTOrder.FlatPoint.finite_eq
+#check TTOrder.FlatPoint.rational_eq
+#print axioms TTOrder.FlatPoint.rational_eq
+
+-- TTOrderMachine.TraceTime.Guard
+#check TTOrder.Labelled.keep_guard
+#print axioms TTOrder.Labelled.keep_guard
+#check TTOrder.Labelled.finite_guard
+#print axioms TTOrder.Labelled.finite_guard
+#check TTOrder.Labelled.rational_guard
+#print axioms TTOrder.Labelled.rational_guard
+#check TTOrder.Labelled.keep_bound
+#print axioms TTOrder.Labelled.keep_bound
+#check TTOrder.Labelled.allowance_time
+#print axioms TTOrder.Labelled.allowance_time
+#check TTOrder.Labelled.keep_time
+#print axioms TTOrder.Labelled.keep_time
+
+-- TTOrderMachine.TraceTime
+#check TTOrder.Labelled.candidates_time
+#print axioms TTOrder.Labelled.candidates_time
+#check TTOrder.Labelled.retain_time
+#print axioms TTOrder.Labelled.retain_time
+#check TTOrder.Labelled.update_time
+#print axioms TTOrder.Labelled.update_time
+#check TTOrder.Labelled.travel_time
+#print axioms TTOrder.Labelled.travel_time
+#check TTOrder.Labelled.witness_time
+#print axioms TTOrder.Labelled.witness_time
+#check TTOrder.Labelled.finite_witness_time
+#print axioms TTOrder.Labelled.finite_witness_time
+#check TTOrder.Labelled.rational_witness_time
+#print axioms TTOrder.Labelled.rational_witness_time
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

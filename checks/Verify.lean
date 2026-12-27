@@ -3785,3 +3785,41 @@ import TTOrder
 #print axioms TTOrder.RawBasis.order_iff
 #check TTOrder.RawBasis.supplied
 #print axioms TTOrder.RawBasis.supplied
+
+-- TTOrder.Cost.FlatPoint
+#check TTOrder.FlatPoint.component
+#print axioms TTOrder.FlatPoint.component
+#check TTOrder.FlatPoint.act_vector
+#print axioms TTOrder.FlatPoint.act_vector
+#check TTOrder.FlatPoint.sweep_data
+#print axioms TTOrder.FlatPoint.sweep_data
+#check TTOrder.FlatPoint.value_data
+#print axioms TTOrder.FlatPoint.value_data
+#check TTOrder.FlatPoint.stable_of_length
+#print axioms TTOrder.FlatPoint.stable_of_length
+#check TTOrder.FlatPoint.suffix_word
+#print axioms TTOrder.FlatPoint.suffix_word
+#check TTOrder.FlatPoint.stable_rational
+#print axioms TTOrder.FlatPoint.stable_rational
+
+-- TTOrder.Cost.Trace.Basic
+#check TTOrder.Labelled.subset
+#print axioms TTOrder.Labelled.subset
+#check TTOrder.Labelled.rows_retain
+#print axioms TTOrder.Labelled.rows_retain
+#check TTOrder.Labelled.rows_candidates
+#print axioms TTOrder.Labelled.rows_candidates
+#check TTOrder.Labelled.rows_update
+#print axioms TTOrder.Labelled.rows_update
+
+-- TTOrder.Cost.Trace.Sound
+#check TTOrder.Labelled.lift
+#print axioms TTOrder.Labelled.lift
+#check TTOrder.Labelled.stable
+#print axioms TTOrder.Labelled.stable
+#check TTOrder.Labelled.tracks
+#print axioms TTOrder.Labelled.tracks
+
+-- TTOrder.Cost.Trace.Minor
+#check TTOrder.Labelled.witness_eq
+#print axioms TTOrder.Labelled.witness_eq
