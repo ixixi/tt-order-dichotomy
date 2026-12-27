@@ -7,9 +7,9 @@
 \definecolor{jade}{HTML}{087C73}
 \definecolor{ochre}{HTML}{994B13}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\newcommand{\PaperTitle}{Search Tables and Uniform Rank Gaps for Tensor-Train Axis Orders}
+\newcommand{\PaperTitle}{NP-Hardness and Search Tables for Tensor-Train Axis Orders}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Working draft for review}}
-\title{\vspace{-18pt}\bfseries\fontsize{18.5}{22}\selectfont Search Tables and Uniform Rank Gaps\\for Tensor-Train Axis Orders}
+\title{\vspace{-18pt}\bfseries\fontsize{18.5}{22}\selectfont NP-Hardness and Search Tables\\for Tensor-Train Axis Orders}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{\small\textcolor{ink}{Working draft for review \enspace$\cdot$\enspace 27 December 2026}}
 \pagestyle{fancy}
@@ -34,20 +34,25 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-Changing the order of the physical axes of a tensor train can reduce its largest bond. We study exact reordering over arbitrary fields. For target widths one through four we prove that there are search tables whose total number of rows is polynomial in the number of axes. The tables record failures as well as successful orders. A successful order gives an exact train over the original field. The key step deletes a block of axes and restores it to any successful order of the remaining axes, even when the matrix representation seen along that order changes. The row bound excludes the cost of building the tables. For every $b\ge5$ we construct deterministic zero-one trains of width $b+1$. Their optimum is $b$ if a packing exists and $b+1$ otherwise. A single order attains this optimum over every field. At five the axes are binary.
+Can one permute the axes of an exact tensor train to bring its largest bond down from six to five? This problem is NP-hard even for binary axes and deterministic zero-one cores. For every fixed target $b\ge5$ we give a polynomial-time reduction from unary \textsc{3-Partition} with linear output length. Every internal bond is $b+1$, and the optimum is $b$ or $b+1$ according as a packing exists or not. One optimal order works over all fields.
+
+For targets one through four we bound the number of rows in a search over an arbitrary field. The tables store just one order per successful row. The key is to restore a deleted block of axes to \emph{any} successful order of the remaining axes. The row count is polynomial in the number of axes and includes failed searches. It leaves open the time needed to construct the tables.
 \end{abstract}
 \section{Which order gives a small tensor train?}
-Can a change of order bring the largest bond of a given train down from six to five? For binary axes the answer can encode a packing, with an optimal order common to all fields. At smaller widths we bound the size of search tables.
-
 Let $T$ be a tensor over a field $K$ on a finite set $V$ of $d\ge1$ axes of positive dimensions $n_i$. Write $r(S)$ for its matrix rank with rows indexed by tuples on $S$ and columns by tuples on $S\compl=V\setminus S$. For a permutation $\pi$ let $P_j$ be its first $j$ axes. Define
 \[
  w(T)=\min_{\pi}\ \max_{1\le j<d}r(P_j),\qquad \max\varnothing=0.
 \]
-Number the axes $1,\ldots,d$ in the supplied order. An open-boundary tensor train (TT) has positive bond dimensions $w_0,\ldots,w_d$ with $w_0=w_d=1$. Its cores explicitly list every $w_{i-1}\times w_i$ slice $G_i[x_i]$ and give
-\[
- T(x_1,\ldots,x_d)=G_1[x_1]\cdots G_d[x_d] .
-\]
+Number the axes $1,\ldots,d$ in the supplied order. An open-boundary tensor train (TT) has positive bond dimensions $w_0,\ldots,w_d$ with $w_0=w_d=1$. Its cores explicitly list every $w_{i-1}\times w_i$ slice $G_i[x_i]$ and give $T(x_1,\ldots,x_d)=G_1[x_1]\cdots G_d[x_d]$.
 The width of this train is $\max_i w_i$. For $b\ge1$ an order admits an exact train of width at most $b$ precisely when all its nontrivial prefix ranks are at most $b$ (Proposition~\ref{prop:verify}). We call such an order successful. Only whole axes may be permuted.
+
+\begin{theorem}[NP-hardness at every fixed width from five on]\label{thm:gap}
+Fix $b\ge5$ and a field $K$ equipped with a coefficient code and reader as in Section~\ref{sec:encoding}. The language of bit strings encoding trains with $w(T)\le b$ is NP-hard under polynomial-time many-one reductions. The language remains NP-hard if membership also requires $d>14$, physical dimensions $b-3$, deterministic zero-one cores, all internal bonds $b+1$, and rank $b+1$ at the cut after axis $14$. Here deterministic means at most one $1$ in each row of every physical slice. At $b=5$ the axes are binary.
+
+The reduction from unary \textnormal{\textsc{3-Partition}} has at most linear output length and always meets these restrictions. The same cores work over every field. Any packing gives an order optimal over all fields with width $b$. Without a packing the supplied order is optimal over all fields with width $b+1$.
+\end{theorem}
+
+The encoding of an entry may depend on the field. The reduction uses only the two fixed words for zero and one. The items in a packing share a clock. The bound on cut ranks forces each item to use enough consecutive clock positions in one bin.
 
 \begin{theorem}[Search tables through width four]\label{thm:main}
 Let $1\le b\le4$. For every $T$ over any field $K$ there exist search tables as in Section~\ref{sec:count}. Apply the padding of Lemma~\ref{lem:pad} with $4-b$ labels and work over $K(t)$. For $d$ axes the tables across all components together have at most
@@ -59,23 +64,21 @@ Let $1\le b\le4$. For every $T$ over any field $K$ there exist search tables as 
 Each row checks at most $72d(d+1)+1$ words of length at most $3d$. For every admissible choice of tables, the search reports failure exactly when $w(T)>b$. Otherwise it gives an order realizing $T$ by a train over $K$ of width at most $b$. If the padded tensor is zero, any order works without tables.
 \end{theorem}
 
-\begin{theorem}[A uniform rank gap]\label{thm:gap}
-For each $b\ge5$ the construction in Section~\ref{sec:hard} assigns to any unary \textnormal{\textsc{3-Partition}} instance a train of physical dimension $b-3$, without using a packing. The tensor and cores have zero-one entries. The train is deterministic, meaning that each row of every physical slice has at most one $1$. Over every field its supplied order has maximum cut rank and maximum bond dimension $b+1$, both attained at the fourteenth cut.
-
-There is an order that is optimal over every field. If a packing exists, any packing gives such an order of width $b$. Otherwise the supplied order is optimal with width $b+1$. At $b=5$ the input has binary axes and width six.
-\end{theorem}
-
 \paragraph{What the tables count.}
-A row asks whether some order of a specified set of axes gives a path of cuts of rank at most four between two prescribed cuts. It stores one such order or a failure. The choice of a smaller set to try can depend on auxiliary tests. The bound counts the rows reached after these choices are fixed, including rows of the tables saved for reuse. Corollary~\ref{cor:bits} gives the corresponding bound in terms of the input length. The count excludes the cost of finding the choices, the auxiliary rank queries and the arithmetic within a rank test.
+A row asks whether some order of a specified set of axes gives a path of cuts of rank at most four between two prescribed cuts. It stores one such order or a failure. The choice of a smaller set to try can depend on auxiliary tests. The bound counts the rows reached after these choices are fixed, including rows of the tables saved for reuse. Corollary~\ref{cor:bits} gives the corresponding bound in terms of the input length. The count excludes the cost of finding the choices, the auxiliary rank queries and the arithmetic within a rank test. We bound some of these quantities separately. For any successful order, even at larger targets, we also bound the length of a train attaining every minimum bond in that order (Proposition~\ref{prop:short}).
 
 \paragraph{Plan of the proofs.}
-Section~\ref{sec:oracle} shows how a sweep of a supplied train can witness rank by a coordinate minor. The supplied width is unrestricted. Section~\ref{sec:paths} groups cuts by small witnesses. A large family of blocks may move freely as whole units, but a path must cross their interiors one axis at a time. Sections~\ref{sec:product}--\ref{sec:repair} show how one block can be deleted and restored to any path returned for the smaller target. This freedom lets a table retain just one successful order per row. Section~\ref{sec:count} bounds the number of rows and proves Theorem~\ref{thm:main}. For the independent proof of Theorem~\ref{thm:gap}, one can go directly from the padding lemma to Section~\ref{sec:hard}.
+For Theorem~\ref{thm:gap} one can go directly from the padding lemma to the bit format in Section~\ref{sec:encoding} and the packing construction in Section~\ref{sec:hard}. There we first analyze all possible orders, then give a six-state realization and a machine that writes its encoding.
+
+For Theorem~\ref{thm:main}, Section~\ref{sec:oracle} shows how a sweep of a supplied train can witness rank by a coordinate minor. The supplied width is unrestricted. Section~\ref{sec:paths} groups cuts by small witnesses. A large family of blocks may move freely as whole units, but a path must cross their interiors one axis at a time. Sections~\ref{sec:product}--\ref{sec:repair} show how one block can be deleted and restored to any path returned for the smaller target. This freedom lets a table retain just one successful order per row. Section~\ref{sec:count} bounds the number of rows and proves Theorem~\ref{thm:main}.
 
 \paragraph{Order recovery and optimization.}
 Chen, Lu and Zhang \cite[Assumption~4.7, Theorem~4.8 and Corollary~4.9 in the preprint]{clz} recover an underlying TT order up to reversal from exact entry queries under dimension conditions, with a measure-zero exceptional set of real core parameters. Tichavsk\'y and Straka \cite[Section~V, Algorithm~4]{ts} use a greedy TT-cross method that can query entries of a supplied TT. They give no guarantee of optimality. Our question concerns the existence of \emph{any} order meeting an exact width bound for a given tensor.
 
 \paragraph{Relation to algebraic branching programs.}
 Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies $T$ with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Bhargava, Dutta, Ghosh and Tengse \cite[Theorems~4.2, 4.5 and 6.6]{bdgt} study hardness with the target width as input and randomized search for generic inputs. Ramya and Shastri \cite[Theorem~25]{rs} establish hardness of the variable-width decision problem even for quadratic forms. Their approximation result \cite[Theorem~16]{rs} uses circuit input. In Theorem~\ref{thm:gap} both the target and supplied widths are fixed independently of the packing instance.
+
+For the search problem, Bhargava et al.\ \cite[Section~5, Algorithm~2]{bdgt} consider the graph of low-rank subsets, with edges adding one variable. Our tables need only the subsets reached by the deletion rules. When enough blocks occur, the rules can select one block to delete or certify failure.
 
 \section{Rank witnesses on a supplied train}\label{sec:oracle}
 For disjoint $L,R\subseteq V$, let $M_{L,R}(z)$ be the $L$-by-$R$ matrix obtained by contracting every other axis $i$ against a covector $z_i$. For an extension $F$ of $K$, write $h_F(L,R)$ for the maximum rank of this matrix over choices with coordinates in $F$. Fix an infinite extension, for instance the rational function field $K(t)$, and write $h$ for the maximum over this field. Enlarging either group cannot decrease $h$, since contraction on a row or column axis cannot increase rank. Thus
@@ -490,7 +493,6 @@ There is no need to identify the action at a cut. Try all family indices, all $m
 Merge identical words. Check each distinct word, even one from an inapplicable combination. It must list $S\setminus J$ without repeating an axis and give good cuts at all prefixes from $J$. For the choice established above, any stored successful orders of that type give a valid path.
 \end{proof}
 
-\clearpage
 \section{Search tables and their size}\label{sec:count}
 Use $d$ for the size of one component until we combine the bounds. We first account for the orders used in Theorem~\ref{thm:repair}. A test in dimension three is a separate interval problem with a direct query bound. A test in dimension two can use another table on the same component.
 
@@ -501,6 +503,26 @@ For a size-three test of $B=K_i$, give $\rho(F_i)$ two new axes $\ell,r'$ of dim
 \]
 For $A\subseteq B$ the auxiliary cut at $J\cup A$ has rank $R_i(\rho,A)$, since the extra base labels contribute only linear combinations. At all base labels the matrix is $I_3$, so both boundary ranks and $h(J,H)$ are three. Proposition~\ref{prop:high} solves this interval in at most $|B|^4+1$ capped rank queries, including on failure.
 
+\paragraph{Building the auxiliary train.}
+Suppose the tensor under test is supplied by a train over the working field, with width $W$, largest physical dimension $M$ and $S$ scalar entries. Use the pivot $P$ of size $k\le4$ from the product representation. On the algebra of the block, $a\mapsto aP$ is injective. Extend $aP\mapsto\rho(a)$ linearly to a map $L$ from all $k\times k$ matrices to $3\times3$ matrices. We need
+\[
+ \rho(F_i)=L(F_iP)=\sum_{u,v=1}^k (F_iP)_{uv}\,L(E_{uv}),
+\]
+where $E_{uv}$ is a matrix unit. Each scalar $(F_iP)_{uv}$ is one contraction of the supplied train. Use the selected pivot row and column on $C,D$, the specified labels on $B$, and the base covectors elsewhere.
+
+Run the $k^2$ contractions in parallel, using a separate copy of each state for each pair $(u,v)$. The first core starts all copies. Subsequent cores preserve the pair. After the original axes, append a core that reads the row index of $L(E_{uv})$ and a core selecting the column. This gives width at most $\max(3,k^2W)$. Doubling the original label count suffices for the base labels, so the number of entries is at most
+\[
+ 2k^4S+9k^2+9\le512S+153 .
+\]
+Given the pivot, base covectors and endpoint matrices, each contraction entry is a dot product of length at most $M$ with weights from the base covector or a coordinate vector. Thus at most $2M(512S+153)$ additions and multiplications suffice to assemble the train.
+
+If the train \emph{under test} has an encoding of $N$ bits as in Section~\ref{sec:encoding}, the auxiliary width is at most $16N+3$. There are at most $N+2$ axes of dimension at most $N+3$. Each ordinary cut test at threshold $j$ needs only coordinate choices in Lemma~\ref{lem:oracle}, at most $(N+3)^j$ per layer. Trying $j=1,\ldots,5$, the number of candidate rows before basis selection over all queries for this one interval is at most
+\[
+ (N^4+1)\cdot 5(N+2)(N+3)^5\cdot 120(16N+3)^5.
+\]
+This estimate applies after the tensor, block and action have been chosen.
+
+\paragraph{Filling the lists.}
 For $s=3$ a single test of $E$ suffices. Reverse the successful word for the dual slot, or mark both as failures. Use the success flags of the two slots when comparing lists. They always agree, so keeping both preserves every inclusion used to choose $*$ even if the actions are isomorphic. For $s=2$ use the auxiliary test for every $E\oplus K_\chi$ with $\chi$ a character over the working field. There may be no such character. It remains to supply the two-dimensional regular test.
 
 \subsection{Reusable intervals}
@@ -597,7 +619,7 @@ Extension preserves the rank of every ordinary cut. Removing the padding therefo
 
 The order argument holds over any infinite extension of $K$. It also works at $b=0$ with four fresh labels. The train realization uses $b\ge1$ because bond dimensions are positive.
 
-\subsection{The bound on encoded trains}
+\subsection{The input language and short reconstructions}\label{sec:encoding}
 We now use $d$ for the total number of axes. Name the axes by their positions in the supplied order. Write the header $d,n_1,\ldots,n_d,w_1,\ldots,w_{d-1}$, followed by all cores in order, slice by slice and within each slice in row-major order. Encode a natural number $a$ as $1^\ell 0s$, where $s$ is the binary expansion of $a+1$ of length $\ell$, least significant bit first.
 
 Use nonempty coefficient words with a reader that recovers each coefficient and leaves any following bits intact. For a reduced rational $p/q$ with $q>0$, write the sign bit $[p<0]$ and the natural codes of $|p|$ and $q$. Over a fixed finite field, fix a list containing every element and encode $x$ by the bits $[a=x]$ in list order.
@@ -613,8 +635,44 @@ Parse the header and the declared entries, require positive axis count, dimensio
 The $\sum_{i=1}^d n_i w_{i-1}w_i$ entries use at least one bit each. Since all dimensions are positive, this bounds $d$, the physical dimensions and the bonds by $N$. Every coefficient word is a substring of the input. Theorem~\ref{thm:main} gives the result since $R(d)\le R(N)$.
 \end{proof}
 
+\begin{proposition}[Size of a train in a prescribed order]\label{prop:short}
+Let a train be given in $N$ bits over the rationals or a fixed finite field with the codes above. Fix $b\ge1$ and a permutation $\pi$. The order is successful if and only if $T$ admits an exact train in that order with width at most $b$, all bonds simultaneously equal to $\max(1,r(P_j))$, and encoded length at most
+\[
+ N+N(2b+3)+Nb^2M,\qquad
+ M=\begin{cases}
+ 4(b^2+2Nb)+11 &\text{over }\mathbb Q,\\
+ \text{length of the fixed list} &\text{over a finite field}.
+ \end{cases}
+\]
+The length counts the train alone, with its positions identified with the original axes by $\pi$.
+\end{proposition}
+\begin{proof}
+The necessity of the rank bounds follows by cutting the train. For a successful order use Proposition~\ref{prop:verify}. It remains to control the coefficient sizes, which are fixed over the finite field.
+
+Over $\mathbb Q$ let $D$ be the product of the denominators of all input entries, including repetitions. Then $D\le2^N$, and for every coordinate tuple $x$,
+\[
+ DT(x)\in\mathbb Z,\qquad |DT(x)|\le 2^{2N}.
+\]
+Indeed, in a layer with $h$ coefficient bits, multiplying by the product of its denominators gives integer entries of absolute value at most $2^h$. The number of terms summed at that layer for a fixed incoming state is also at most $2^h$, even when summing over physical labels. Multiply these bounds along the train.
+
+For $T\ne0$ use actual rows of each flattening as in Proposition~\ref{prop:verify}. To express a restricted row in a basis of $r\le b$ rows, select $r$ columns where the basis is invertible. Multiply the entire system by $D$. By Cramer's rule each coefficient is a ratio of integer determinants of absolute value at most
+\[
+ r!\,2^{2Nr}\le2^{r^2+2Nr}.
+\]
+The last core stores tensor entries directly. Thus the bound uses the original tensor at every step and incurs no successive growth from changes of basis. A rational with numerator and denominator bounded in absolute value by $2^h$ needs at most $4h+11$ bits, so $M$ suffices, also for the all-zero construction when $T=0$.
+
+The codes of $d$ and the physical dimensions keep their total length, at most $N$. Each new internal bond takes at most $2b+3$ bits, and $\sum_i n_i\le N$ bounds the number of coefficient slots by $Nb^2$. Finally, Corollary~\ref{cor:bits} recovers this train in its new order.
+\end{proof}
+
+\paragraph{Sizes in the rational rank test.}
+The same denominator argument controls the candidate rows of Lemma~\ref{lem:oracle} on an $N$-bit rational train. Use $\Sigma=\{0,\ldots,j\}$ and put
+\[
+ H=j(2N+2jN),\qquad u=j!N^j .
+\]
+A menu weight is a sum of at most $j$ grid values or a coordinate weight, of magnitude at most $2^{2j}$. For a suffix with denominator product $D'$, each row entry is a product of $j$ weighted contractions. Clearing by $(D')^j$ gives integers of magnitude at most $2^H$, since each contraction uses at most $N$ layers. This holds before selecting independent rows. A minor of size $r\le u$ clears by $(D')^{jr}\le2^{Nju}$ and the cleared determinant has magnitude at most $2^{u^2+Hu}$. Its reduced word therefore takes at most $2(u^2+Hu)+2Nju+11$ bits. For the final signed sum of $j!$ entries one obtains $2(j^2+H)+2Nj+11$ bits.
+
 \clearpage
-\section{An exact rank gap from packing}\label{sec:hard}
+\section{NP-hardness from packing}\label{sec:hard}
 For a unary instance of \textsc{3-Partition} \cite[Section~4.2, Theorem~4.4 and problem SP15]{gj}, take $m\ge1$, a positive integer $B$, and positive weights $a_1,\ldots,a_{3m}$ with $\sum_i a_i=mB$ and $B/4<a_i<B/2$. Encode $B,a_1,\ldots,a_{3m}$ in order, writing each $n$ as $1^n0$. The number of weights determines $m$. A packing groups the indices into triples of sum $B$. Equal weights retain distinct indices.
 
 We construct a binary tensor using three matchings, one for each color $0,1,N$. An order of width five will have to allocate disjoint portions of a clock path to the items. A packing will give just such an order.
@@ -723,34 +781,75 @@ The active periods are disjoint in time. By monotonicity of $p$ the half-open in
 Each bin uses exactly $2B$ advances. Between bins, with no item open, read two internal clock vertices to expose the parallel edges and then reach the first zero of the next bin. This accounts for all $2mB+2(m-1)$ internal vertices. Finish with the bits of $t$ in reverse order. Inside either endpoint block the smaller side has at most two bits, giving rank at most four. All other cuts have rank at most five by \eqref{eq:colors}. This order depends only on the packing, so it works over every field.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:gap}]\label{pr:lower}
+\subsection{A train with six states at every internal cut}
 The supplied order reads the bits of $s$, the items in index order, the internal clock vertices in sequence, and the bits of $t$ in forward order. Each item is read consecutively from its first vertex. While we read the items the clock stays at its first zero. At most one item edge crosses, so the rank is at most six by \eqref{eq:colors}. During the clock traversal only the clock contributes crossings, giving rank at most five even at a separator. Inside either endpoint the rank is at most four. The first item's eleventh edge has color zero for every positive weight. Thus after the first $3+11=14$ axes the rank is $2^2+1+1=6$.
 
-Construct the TT without a packing. Store the first two bits of $s$, then use the third to choose the color and, if needed, the endpoint bit. Between the endpoint blocks, store the color and the bit already read on each crossing edge of that color. The edge lists depend only on position, so the number of states is \eqref{eq:colors}. At an unmatched ordinary vertex check its constraint. An opening edge records the observed bit. A closing edge checks equality with the recorded bit for colors $0,1$ and inequality for $N$, then removes the record. Failed tests have no transition.
+We now realize these coefficients with six states at \emph{every} internal bond. This constant shape lets us write each core by a lookup depending only on local data. Number the states $0,\ldots,5$ and use state zero at both boundaries. A transition on a given bit has weight one and all other entries of its row are zero. A failed check gives a zero row. We describe the transitions on reachable states. Complete unused rows by a fixed deterministic rule for each local table.
 
-Just before $t$, the color and the recorded bit, if any, determine $q$. On reading the first bit $u$ of $t$, retain only the required pair
+\paragraph{Left endpoint and items.}
+Read the three bits $(u,v,w)$ of $s$, storing first $u$, then $2u+v$, then the base state for the endpoint label $q$ in the table below.
+\[
+\begin{array}{c|rrrr}
+ q&0&1&2&3\\ \hline
+ \text{base state}&0&1&2&4\\
+ \text{state with a pending one}&3&5&3&5
+\end{array}
+\]
+During the items we must remember $q$ and, if an edge of its color crosses the current cut, the bit read on that edge. Use the base state if no such bit is pending or if it is zero. Use the last row of the table for a pending one. The incoming edge color distinguishes the two uses of state $3$ and of state $5$. For color zero the label is $0$ or $1$, for color one it is $2$, and for $N$ it is $3$.
+
+At each vertex, if the incoming edge has the selected color, compare its stored bit to the current bit, requiring equality for colors $0,1$ and inequality for $N$. If neither incident edge has the selected color, enforce the unmatched-vertex rule. Store the current bit when the outgoing edge has the selected color. Otherwise return to the base state. Thus each completed item leaves the same base state as at its start, provided every check passes.
+
+\paragraph{Clock and right endpoint.}
+Write $c=0,1,2$ for colors $0,1,N$. At a clock step use state $2c+e$, with $e$ the bit on the crossing edge of color $c$ or zero if there is none. There is at most one such edge even at a double step. The first step has color zero, so the base state already has this meaning. Use the same vertex checks and update the bit at each step. At the last step, again of color zero, the state determines the required label $q$ of $t$.
+
+On reading the first bit $u$ of $t$, retain only the required pair
 \[
  \bigl(u\mathbin{\mathrm{xor}}\lfloor q/2\rfloor,\,
        u\mathbin{\mathrm{xor}}(q\bmod 2)\bigr).
 \]
-Check and discard each bit in turn, using $4,2,1$ states after the successive bits of $t$. Give each allowed transition weight one and all others weight zero. Each physical slice has at most one transition from each state. Thus a bit string has exactly one accepting path if it satisfies the constraints and none otherwise, over any field. All bonds have dimension at most six. Since the fourteenth cut has rank six, its bond has dimension six as well.
+Store a pair $(v,w)$ as $2v+w$. Check and discard its bits in turn, ending in state zero. These transitions give exactly one accepting path for each tuple satisfying the constraints and none for any other tuple. They therefore realize the prescribed tensor over every field.
 
-For $b\ge5$ apply Lemma~\ref{lem:pad} with $b-5$ fresh labels. The physical dimension becomes $b-3$, and each internal bond and nontrivial cut rank increases by $b-5$. In particular the fourteenth cut still attains both maxima, now $b+1$. By Proposition~\ref{prop:packing} the optimum is $b$ if a packing exists and $b+1$ otherwise. Padding preserves the deterministic zero-one transitions. Choose the order from any packing if one exists and the supplied order otherwise. This one choice is optimal over every field.
+For $b\ge5$ apply Lemma~\ref{lem:pad} with $b-5$ fresh labels. The physical dimension becomes $b-3$ and all internal bonds become $b+1$. The cut after axis $14$ still attains the full bond dimension. Proposition~\ref{prop:packing} gives the optimum $b$ in the packing case and $b+1$ otherwise. Both choices of optimal order, from a packing or from the supplied order, are independent of the field.
+
+\subsection{Writing the train in polynomial time}\label{sec:machine}
+We use polynomial-time many-one reductions on bit strings, with time measured on deterministic multitape Turing machines. Two issues remain. The reduction must handle malformed strings, and it must write the full train including the header.
+
+\paragraph{The source language.}
+The unary version of \textsc{3-Partition} is NP-complete \cite[Section~4.2 and problem SP15]{gj}. To specify the encoding used in the formal proof, start with the unary records of \cite{cslib}, which store the list of weights, $m$ and $B$. Let $D(s)$ replace each bit $x$ by $1x$ and append a zero. The record for a list of length $k$ has code
+\[
+ D\big(D(1^{a_1})\cdots D(1^{a_k})\big)\,D(1^m)\,1^B.
+\]
+If the list length differs from $3m$, send the record to the empty string. Otherwise write $B$ and the weights using the runs $1^n0$ above. The count check is essential because the string omits $m$. In the reverse direction, doubling every one turns the runs into a list of delimited unary numbers. Read this list, check that printing the runs reproduces the input, and recover $m$ by dividing the number of weights by three, rounding down. A failed parse gives an invalid record. The record validity checks include the exact count $3m$. Each translation preserves both yes and no instances. They use only scans, delimiters and unary counts, all computable in polynomial time.
+
+Check all the instance conditions before constructing the train. On any failure substitute $B=15$ and weights $4,4,4,6,6,6$. This is a valid no instance since the weights are even. We now have a valid instance on every input, and it admits a packing exactly when the original string belongs to the source language.
+
+\paragraph{The output.}
+Compute $d=6mB+56m+4$. Write its natural code, then $d$ copies of the code for $b-3$ and $d-1$ copies of the code for $b+1$. The six endpoint cores have fixed words for the fixed target and coefficient code. For each remaining core the finite table of transitions depends only on the two incident sets of colors and on whether the vertex belongs to an item or to the clock. The table includes missing edges at the ends of items. Padding is fixed. Thus each table entry can store the entire core in the slice and row order of Section~\ref{sec:encoding}.
+
+Number item edges from one. Edge $j$ is neutral for even $j$. For odd $j$ it has color zero if $9\le j\le9+4a$ and $j\equiv3\bmod 4$, and color one otherwise. Number clock steps from zero. Step $j$ is double if $j\bmod(2B+2)=2B+1$ and has the color of its parity otherwise. These tests suffice to look up the core words. Write the three left endpoint cores, the items in index order, the clock interior and the three right endpoint cores.
+
+On an input of length $n$, all counts used by the validity tests and by these loops are polynomially bounded in $n+1$. Unary addition, multiplication, comparisons and remainders take polynomial time by repeated scans. Repeated division by two gives the binary digits for the header. The loops and concatenations have polynomial length, so the entire map runs in polynomial time. No reader or field arithmetic is needed to print the two fixed coefficient words.
+
+For an explicit length bound, write $p=b-3$, $W=b+1$ and let $L$ be the larger of the two coefficient word lengths. A natural code for $h$ has length at most $2h+3$. Each core has at most $pW^2$ entries. Thus the output uses at most
+\[
+ d\big(2p+2W+8+pW^2L\big)+3
+\]
+bits. On a valid input $n=B+mB+3m+1$ and $B\ge3$, giving $d\le13n$. The substitute has $296$ axes. Hence $d\le\max(13n,296)$ on every input.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]\label{pr:lower}
+The words just printed are exactly the encoding of the padded six-state train. By Corollary~\ref{cor:bits}, decoding recovers the same cores and bonds, with axes named by position in the supplied order. Relabeling axes carries each prefix to the corresponding prefix and preserves its rank. In particular the decoded train satisfies every input restriction, and the common optimal order transfers under the same relabeling. The optimum is at most $b$ exactly for yes instances of the source language. The same polynomial-time map therefore reduces the source language to both languages in the theorem.
 \end{proof}
 
-\paragraph{All unary strings.}
-The construction extends to every bit string. Parse the runs $1^n0$, check the instance conditions, and require re-encoding to reproduce the string. On any failure take $B=15$ with three weights four and three weights six. This is a valid instance with no packing, since the weights are even. Thus for every string and every $b\ge5$, the resulting train admits an order of width at most $b$ exactly when the string encodes a valid instance with a packing.
+\clearpage
+\section{What the bounds establish}
+At every fixed target from five on, even saving a single state from a deterministic train is NP-hard. At five this already occurs with binary axes. The rank at the fourteenth cut certifies that the supplied order itself cannot save that state.
 
-\section{Scope of the bounds}
-Through width four, a table can keep just one order per successful row because the repair step accepts any successful order of the smaller target. The row bound covers all components, including failed searches, and also holds with input length in place of axis count. It excludes the construction of the rules, the separate tests in dimension three and the bit cost of rank queries.
-
-From width five on, the packing construction gives deterministic zero-one trains with an order that is optimal over every field. The axes have dimension $b-3$, hence are binary at five. The equivalence on unary strings does not bound the cost of producing encoded cores. Both results leave the analysis of bit costs on explicit trains over the rationals and fixed finite fields for separate work.
+Through width four, block repair lets us store one order per successful row and still account for failures. The bound on rows holds with the input length in place of the number of axes. For any fixed target, a successful permutation also admits a train of linear encoded length over a fixed finite field and at most quadratic length over the rationals. These size bounds leave open the total bit cost of selecting the rules, performing the search and checking a proposed order.
 
 \paragraph{Draft status and assistance.}
-This working text was prepared with substantial AI assistance from research notes and computational checks. The accompanying Lean development formalizes the search tables, reconstruction and uniform gap. See the repository README for a guide to the proofs and their checks. The results give no running time for the full search on encoded inputs. This draft is for independent review and makes no claim of human peer review or priority.
+This working text was prepared with substantial AI assistance from research notes and computational checks. The accompanying Lean development covers the search tables, the size bounds, the uniform rank gap and the machine reductions for both languages. The repository README identifies the formal statements and their checks. This draft is for independent review and makes no claim of human peer review or priority.
 
-\clearpage
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{bdgt} V. Bhargava, P. Dutta, S. Ghosh and A. Tengse.
 The complexity of order-finding for ROABPs.
 \href{https://arxiv.org/abs/2411.18981}{arXiv:2411.18981}, 2024.
@@ -758,6 +857,10 @@ The complexity of order-finding for ROABPs.
 \emph{SIAM J. Matrix Anal. Appl.} 45 (2024), 1217--1244.
 \href{https://doi.org/10.1137/23M159888X}{doi:10.1137/23M159888X}.
 Preprint \href{https://arxiv.org/abs/2207.10665}{arXiv:2207.10665}.
+\bibitem{cslib} E. Lockhart.
+\href{https://github.com/cslib-community/cslib-frontier/blob/f0eaf35eb76b91b54f5f62da8358e3f423a724d5/CslibFrontier/Computability/Complexity/Problems/ThreePartition.lean}{ThreePartition.lean}.
+\emph{Cslib Frontier}, revision \texttt{f0eaf35e}, 2026.
+Theorem \texttt{ThreePartition\_npComplete\_unary}.
 \bibitem{gj} M. R. Garey and D. S. Johnson.
 \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}.
 W. H. Freeman, 1979. Section 4.2 and problem SP15.
