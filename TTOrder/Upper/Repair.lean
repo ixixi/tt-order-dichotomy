@@ -2,6 +2,7 @@ module
 
 public import TTOrder.Upper.Repair.Success
 public import TTOrder.Upper.Selection
+public import TTOrder.Upper.Repair.Length
 
 /-! Choose a block before the shorter walk is known. Each shorter
 walk is repairable using any stored successful orders. -/
@@ -65,7 +66,9 @@ theorem large_family_step (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
        (finrank K A ≤ 3 ∧ ∃ Z ∈ F, J ⊆ S \ Z ∧ S \ Z ⊂ S ∧
          (Reach (cutRank T) 4 J S ↔ Reach (cutRank T) 4 J (S \ Z)) ∧
          ∃ f : List I → Finset (List I), ∀ w, Walk (cutRank T) 4 J (S \ Z) w →
-           (f w).card ≤ 72 * (w.length + 1) ∧ ∃ u ∈ f w, Walk (cutRank T) 4 J S u)) := by
+           (f w).card ≤ 72 * (w.length + 1) ∧
+           (∀ u ∈ f w, u.length ≤ 3 * Fintype.card I) ∧
+           ∃ u ∈ f w, Walk (cutRank T) 4 J S u)) := by
   obtain ⟨p⟩ := hw.pivot
   obtain ⟨F,A,hf⟩ := product_extract hw single many p
   refine ⟨p,F,A,hf,?_⟩
@@ -75,7 +78,10 @@ theorem large_family_step (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
   have hu : finrank K A ≤ 3 := by omega
   obtain ⟨Z,hz,hl,hs,he,hr⟩ := delete_repair ht hw hj hn hf hu
   obtain ⟨Y,hy⟩ := cover_types hf hu
-  obtain ⟨orders,ho⟩ := stored_exists hf
-  exact .inr ⟨hu,Z,hz,hl,hs,he,trials hf hy orders Z,hr Y hy orders ho⟩
+  obtain ⟨orders,ho⟩ := clean_exists hf
+  refine .inr ⟨hu,Z,hz,hl,hs,he,trials hf hy orders Z,?_⟩
+  intro w hw'
+  obtain ⟨hc,hs'⟩ := hr Y hy orders ho.1 w hw'
+  exact ⟨hc,fun _ hv => trials_length hf hy ho hz hw'.length_bound hv,hs'⟩
 
 end TTOrder

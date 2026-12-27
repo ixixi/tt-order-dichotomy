@@ -2096,6 +2096,18 @@ import TTOrder
 #check TTOrder.Selection.usable
 #print axioms TTOrder.Selection.usable
 
+-- TTOrder.Upper.Repair.Length
+#check TTOrder.Walk.length
+#print axioms TTOrder.Walk.length
+#check TTOrder.Walk.length_bound
+#print axioms TTOrder.Walk.length_bound
+#check TTOrder.Repair.clean_exists
+#print axioms TTOrder.Repair.clean_exists
+#check TTOrder.Repair.clean_length
+#print axioms TTOrder.Repair.clean_length
+#check TTOrder.Repair.trials_length
+#print axioms TTOrder.Repair.trials_length
+
 -- TTOrder.Upper.Repair
 #check TTOrder.delete_repair
 #print axioms TTOrder.delete_repair
@@ -2137,3 +2149,95 @@ import TTOrder
 #print axioms TTOrder.Selection.regular_interval
 #check TTOrder.Selection.regular_smaller
 #print axioms TTOrder.Selection.regular_smaller
+
+-- TTOrder.Upper.Auxiliary.Coordinates
+#check TTOrder.Auxiliary.axis_injective
+#print axioms TTOrder.Auxiliary.axis_injective
+#check TTOrder.Auxiliary.labels_pack
+#print axioms TTOrder.Auxiliary.labels_pack
+#check TTOrder.Auxiliary.mem_cut
+#print axioms TTOrder.Auxiliary.mem_cut
+#check TTOrder.Auxiliary.left_mem
+#print axioms TTOrder.Auxiliary.left_mem
+#check TTOrder.Auxiliary.right_notMem
+#print axioms TTOrder.Auxiliary.right_notMem
+#check TTOrder.Auxiliary.start_subset
+#print axioms TTOrder.Auxiliary.start_subset
+#check TTOrder.Auxiliary.diff
+#print axioms TTOrder.Auxiliary.diff
+#check TTOrder.Auxiliary.diff_card
+#print axioms TTOrder.Auxiliary.diff_card
+#check TTOrder.Auxiliary.tensor_rank
+#print axioms TTOrder.Auxiliary.tensor_rank
+
+-- TTOrder.Upper.Auxiliary.Endpoints
+#check TTOrder.Auxiliary.endpoints
+#print axioms TTOrder.Auxiliary.endpoints
+#check TTOrder.Auxiliary.partial_eq
+#print axioms TTOrder.Auxiliary.partial_eq
+
+-- TTOrder.Upper.Auxiliary.Models
+#check TTOrder.Auxiliary.Three.matrix_one
+#print axioms TTOrder.Auxiliary.Three.matrix_one
+#check TTOrder.Auxiliary.Three.legal
+#print axioms TTOrder.Auxiliary.Three.legal
+#check TTOrder.Auxiliary.Three.matrix_rank
+#print axioms TTOrder.Auxiliary.Three.matrix_rank
+
+-- TTOrder.Upper.Auxiliary.Realize
+#check TTOrder.Auxiliary.value_selected
+#print axioms TTOrder.Auxiliary.value_selected
+#check TTOrder.Auxiliary.value_one
+#print axioms TTOrder.Auxiliary.value_one
+#check TTOrder.Auxiliary.block_mix
+#print axioms TTOrder.Auxiliary.block_mix
+#check TTOrder.Auxiliary.value_mix
+#print axioms TTOrder.Auxiliary.value_mix
+#check TTOrder.Auxiliary.cut_test
+#print axioms TTOrder.Auxiliary.cut_test
+#check TTOrder.Auxiliary.selected_endpoints
+#print axioms TTOrder.Auxiliary.selected_endpoints
+#check TTOrder.Auxiliary.target_rank
+#print axioms TTOrder.Auxiliary.target_rank
+
+-- TTOrder.Upper.Auxiliary.Path
+#check TTOrder.Auxiliary.map_decode
+#print axioms TTOrder.Auxiliary.map_decode
+#check TTOrder.Auxiliary.walk_iff
+#print axioms TTOrder.Auxiliary.walk_iff
+#check TTOrder.Auxiliary.solve
+#print axioms TTOrder.Auxiliary.solve
+
+-- TTOrder.Upper.Auxiliary
+#check TTOrder.Auxiliary.solve_three
+#print axioms TTOrder.Auxiliary.solve_three
+#check TTOrder.Auxiliary.reconstruct
+#print axioms TTOrder.Auxiliary.reconstruct
+#check TTOrder.Auxiliary.solve_regular
+#print axioms TTOrder.Auxiliary.solve_regular
+#check TTOrder.Auxiliary.solve_plus
+#print axioms TTOrder.Auxiliary.solve_plus
+#check TTOrder.Auxiliary.solve_dual
+#print axioms TTOrder.Auxiliary.solve_dual
+
+-- TTOrder.Upper.Search.Last
+#check TTOrder.Search.append_last
+#print axioms TTOrder.Search.append_last
+#check TTOrder.Search.last_move
+#print axioms TTOrder.Search.last_move
+#check TTOrder.Search.single
+#print axioms TTOrder.Search.single
+
+-- TTOrder.Upper.Search.Node
+#check TTOrder.Search.stop_valid
+#print axioms TTOrder.Search.stop_valid
+#check TTOrder.Search.step_valid
+#print axioms TTOrder.Search.step_valid
+#check TTOrder.Search.branch_valid
+#print axioms TTOrder.Search.branch_valid
+
+-- TTOrder.Upper.Search.Tensor
+#check TTOrder.Search.local_rule
+#print axioms TTOrder.Search.local_rule
+#check TTOrder.Search.key_bound
+#print axioms TTOrder.Search.key_bound

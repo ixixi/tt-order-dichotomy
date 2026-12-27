@@ -28,3 +28,5 @@ public import TTOrder.Upper.Count.Intervals
 public import TTOrder.Upper.Repair.Bridge
 public import TTOrder.Upper.Repair
 public import TTOrder.Upper.Strong
+public import TTOrder.Upper.Auxiliary
+public import TTOrder.Upper.Search.Tensor
