@@ -360,6 +360,74 @@ import TTOrderMachine
 #check TTOrder.RawBasis.select_time
 #print axioms TTOrder.RawBasis.select_time
 
+-- TTOrderMachine.ScanTime.Guard
+#check TTOrder.RawBasis.clip_eq
+#print axioms TTOrder.RawBasis.clip_eq
+#check TTOrder.RawBasis.finite_clip
+#print axioms TTOrder.RawBasis.finite_clip
+#check TTOrder.RawBasis.rational_clip
+#print axioms TTOrder.RawBasis.rational_clip
+#check TTOrder.RawBasis.clip_bound
+#print axioms TTOrder.RawBasis.clip_bound
+#check TTOrder.RawBasis.maxRank_time
+#print axioms TTOrder.RawBasis.maxRank_time
+#check TTOrder.RawBasis.bits_time
+#print axioms TTOrder.RawBasis.bits_time
+#check TTOrder.RawBasis.budget_time
+#print axioms TTOrder.RawBasis.budget_time
+#check TTOrder.RawBasis.clip_time
+#print axioms TTOrder.RawBasis.clip_time
+
+-- TTOrderMachine.ScanTime.Push
+#check TTOrder.RawBasis.keys_time
+#print axioms TTOrder.RawBasis.keys_time
+#check TTOrder.RawBasis.locate_time
+#print axioms TTOrder.RawBasis.locate_time
+#check TTOrder.RawBasis.read_time
+#print axioms TTOrder.RawBasis.read_time
+#check TTOrder.RawBasis.advance_time
+#print axioms TTOrder.RawBasis.advance_time
+#check TTOrder.RawBasis.push_time
+#print axioms TTOrder.RawBasis.push_time
+#check TTOrder.RawBasis.extend_time
+#print axioms TTOrder.RawBasis.extend_time
+#check TTOrder.RawBasis.step_time
+#print axioms TTOrder.RawBasis.step_time
+
+-- TTOrderMachine.ScanTime
+#check TTOrder.RawBasis.tiles_time
+#print axioms TTOrder.RawBasis.tiles_time
+#check TTOrder.RawBasis.scan_time
+#print axioms TTOrder.RawBasis.scan_time
+#check TTOrder.RawBasis.signSum_time
+#print axioms TTOrder.RawBasis.signSum_time
+#check TTOrder.RawBasis.passes_time
+#print axioms TTOrder.RawBasis.passes_time
+#check TTOrder.RawBasis.finite_passes_time
+#print axioms TTOrder.RawBasis.finite_passes_time
+#check TTOrder.RawBasis.rational_passes_time
+#print axioms TTOrder.RawBasis.rational_passes_time
+
+-- TTOrderMachine.TestOrder
+#check TTOrder.RawBasis.Test.time
+#print axioms TTOrder.RawBasis.Test.time
+#check TTOrder.RawBasis.Test.matches
+#print axioms TTOrder.RawBasis.Test.matches
+#check TTOrder.RawBasis.decoded
+#print axioms TTOrder.RawBasis.decoded
+#check TTOrder.RawBasis.Test.given_mem
+#print axioms TTOrder.RawBasis.Test.given_mem
+#check TTOrder.RawBasis.Test.one_mem
+#print axioms TTOrder.RawBasis.Test.one_mem
+#check TTOrder.RawBasis.rational_given_mem_P
+#print axioms TTOrder.RawBasis.rational_given_mem_P
+#check TTOrder.RawBasis.finite_given_mem_P
+#print axioms TTOrder.RawBasis.finite_given_mem_P
+#check TTOrder.RawBasis.rational_one_mem_P
+#print axioms TTOrder.RawBasis.rational_one_mem_P
+#check TTOrder.RawBasis.finite_one_mem_P
+#print axioms TTOrder.RawBasis.finite_one_mem_P
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

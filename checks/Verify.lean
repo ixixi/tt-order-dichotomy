@@ -3753,3 +3753,35 @@ import TTOrder
 #print axioms TTOrder.RawBasis.tabulate
 #check TTOrder.RawBasis.push_eq
 #print axioms TTOrder.RawBasis.push_eq
+
+-- TTOrder.Cost.RawBasis.Correct
+#check TTOrder.RawBasis.linear
+#print axioms TTOrder.RawBasis.linear
+#check TTOrder.RawBasis.extend_eq
+#print axioms TTOrder.RawBasis.extend_eq
+#check TTOrder.RawBasis.generates_step
+#print axioms TTOrder.RawBasis.generates_step
+#check TTOrder.RawBasis.generates
+#print axioms TTOrder.RawBasis.generates
+
+-- TTOrder.Cost.RawBasis.Passes
+#check TTOrder.RawBasis.score
+#print axioms TTOrder.RawBasis.score
+#check TTOrder.RawBasis.track_length
+#print axioms TTOrder.RawBasis.track_length
+#check TTOrder.RawBasis.track_at
+#print axioms TTOrder.RawBasis.track_at
+#check TTOrder.RawBasis.tiles_eq
+#print axioms TTOrder.RawBasis.tiles_eq
+#check TTOrder.RawBasis.side_map
+#print axioms TTOrder.RawBasis.side_map
+#check TTOrder.RawBasis.passes_iff
+#print axioms TTOrder.RawBasis.passes_iff
+
+-- TTOrder.Cost.RawBasis.Order
+#check TTOrder.RawBasis.width_one
+#print axioms TTOrder.RawBasis.width_one
+#check TTOrder.RawBasis.order_iff
+#print axioms TTOrder.RawBasis.order_iff
+#check TTOrder.RawBasis.supplied
+#print axioms TTOrder.RawBasis.supplied

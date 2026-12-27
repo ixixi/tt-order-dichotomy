@@ -58,3 +58,4 @@ public import TTOrder.Cost.Program.Evaluation
 public import TTOrder.Cost.Point.Size
 public import TTOrder.Cost.Recover
 public import TTOrder.Cost.RawBasis.Scan
+public import TTOrder.Cost.RawBasis.Order
