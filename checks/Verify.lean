@@ -2379,3 +2379,121 @@ import TTOrder
 #print axioms TTOrder.solve_small_over
 #check TTOrder.solve_small
 #print axioms TTOrder.solve_small
+
+-- TTOrder.Cost.Deterministic
+#check TTOrder.Train.Pad.partial_old
+#print axioms TTOrder.Train.Pad.partial_old
+#check TTOrder.Train.Pad.partial_row
+#print axioms TTOrder.Train.Pad.partial_row
+#check TTOrder.Train.Pad.deterministic_suffix
+#print axioms TTOrder.Train.Pad.deterministic_suffix
+#check TTOrder.Train.Deterministic.pad
+#print axioms TTOrder.Train.Deterministic.pad
+#check TTOrder.Train.Deterministic.run_binary
+#print axioms TTOrder.Train.Deterministic.run_binary
+
+-- TTOrder.Clock.Uniform
+#check TTOrder.Input.Deterministic.general
+#print axioms TTOrder.Input.Deterministic.general
+#check TTOrder.deterministic_input
+#print axioms TTOrder.deterministic_input
+#check TTOrder.packing_order_uniform
+#print axioms TTOrder.packing_order_uniform
+#check TTOrder.uniform_gap
+#print axioms TTOrder.uniform_gap
+
+-- TTOrder.Cost.Encoding.Bits
+#check TTOrder.Encoding.count_append
+#print axioms TTOrder.Encoding.count_append
+#check TTOrder.Encoding.read_frame
+#print axioms TTOrder.Encoding.read_frame
+#check TTOrder.Encoding.count_spec
+#print axioms TTOrder.Encoding.count_spec
+#check TTOrder.Encoding.read_frame_iff
+#print axioms TTOrder.Encoding.read_frame_iff
+#check TTOrder.Encoding.value_bits
+#print axioms TTOrder.Encoding.value_bits
+#check TTOrder.Encoding.natCode_length
+#print axioms TTOrder.Encoding.natCode_length
+#check TTOrder.Encoding.natCode_pos
+#print axioms TTOrder.Encoding.natCode_pos
+#check TTOrder.Encoding.read_nat
+#print axioms TTOrder.Encoding.read_nat
+#check TTOrder.Encoding.read_nat_iff
+#print axioms TTOrder.Encoding.read_nat_iff
+
+-- TTOrder.Cost.Encoding.Train
+#check TTOrder.Encoding.entries_length
+#print axioms TTOrder.Encoding.entries_length
+#check TTOrder.Encoding.entry_at
+#print axioms TTOrder.Encoding.entry_at
+#check TTOrder.Encoding.entry_mem
+#print axioms TTOrder.Encoding.entry_mem
+#check TTOrder.Encoding.rights_length
+#print axioms TTOrder.Encoding.rights_length
+#check TTOrder.Encoding.rights_get
+#print axioms TTOrder.Encoding.rights_get
+#check TTOrder.Encoding.final_bond
+#print axioms TTOrder.Encoding.final_bond
+#check TTOrder.Encoding.rights_last
+#print axioms TTOrder.Encoding.rights_last
+#check TTOrder.Encoding.bond_le_width
+#print axioms TTOrder.Encoding.bond_le_width
+
+-- TTOrder.Cost.Encoding.Bounds
+#check TTOrder.Encoding.word_count
+#print axioms TTOrder.Encoding.word_count
+#check TTOrder.Encoding.word_bound
+#print axioms TTOrder.Encoding.word_bound
+#check TTOrder.Encoding.slot_count
+#print axioms TTOrder.Encoding.slot_count
+#check TTOrder.Encoding.shape
+#print axioms TTOrder.Encoding.shape
+#check TTOrder.Encoding.entries_le_bits
+#print axioms TTOrder.Encoding.entries_le_bits
+#check TTOrder.Encoding.coefficient_bits
+#print axioms TTOrder.Encoding.coefficient_bits
+#check TTOrder.Encoding.header_pos
+#print axioms TTOrder.Encoding.header_pos
+#check TTOrder.Encoding.width_le_bits
+#print axioms TTOrder.Encoding.width_le_bits
+#check TTOrder.Encoding.train_bounds
+#print axioms TTOrder.Encoding.train_bounds
+#check TTOrder.Encoding.input_bounds
+#print axioms TTOrder.Encoding.input_bounds
+
+-- TTOrder.Cost.Encoding.Reader
+#check TTOrder.Encoding.injective_of_read
+#print axioms TTOrder.Encoding.injective_of_read
+#check TTOrder.Encoding.Code.framed_has_reader
+#print axioms TTOrder.Encoding.Code.framed_has_reader
+#check TTOrder.Encoding.Reader.collect_append
+#print axioms TTOrder.Encoding.Reader.collect_append
+#check TTOrder.Encoding.Reader.many_append
+#print axioms TTOrder.Encoding.Reader.many_append
+#check TTOrder.Encoding.Reader.many_length
+#print axioms TTOrder.Encoding.Reader.many_length
+
+-- TTOrder.Cost.Encoding.Cores
+#check TTOrder.Encoding.recover_entries
+#print axioms TTOrder.Encoding.recover_entries
+#check TTOrder.Encoding.read_core
+#print axioms TTOrder.Encoding.read_core
+#check TTOrder.Encoding.reject_short_core
+#print axioms TTOrder.Encoding.reject_short_core
+#check TTOrder.Encoding.read_tail
+#print axioms TTOrder.Encoding.read_tail
+
+-- TTOrder.Cost.Encoding.Scalars
+#check TTOrder.Encoding.signed_abs
+#print axioms TTOrder.Encoding.signed_abs
+#check TTOrder.Encoding.read_rat
+#print axioms TTOrder.Encoding.read_rat
+#check TTOrder.Encoding.rational_length
+#print axioms TTOrder.Encoding.rational_length
+#check TTOrder.Encoding.fixed_injective
+#print axioms TTOrder.Encoding.fixed_injective
+#check TTOrder.Encoding.fixed_length
+#print axioms TTOrder.Encoding.fixed_length
+#check TTOrder.Encoding.read_fixed
+#print axioms TTOrder.Encoding.read_fixed

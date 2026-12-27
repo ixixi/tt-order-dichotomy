@@ -32,3 +32,7 @@ public import TTOrder.Upper.Auxiliary
 public import TTOrder.Upper.Search.Tensor
 public import TTOrder.Upper.Search.Table
 public import TTOrder.Upper.Small
+public import TTOrder.Clock.Uniform
+public import TTOrder.Cost.Encoding.Bounds
+public import TTOrder.Cost.Encoding.Cores
+public import TTOrder.Cost.Encoding.Scalars
