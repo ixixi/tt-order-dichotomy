@@ -496,6 +496,80 @@ import TTOrderMachine
 #check TTOrder.RawBasis.finite_permutation
 #print axioms TTOrder.RawBasis.finite_permutation
 
+-- TTOrderMachine.FlatSolve
+#check TTOrder.FlatSolve.determinant_time
+#print axioms TTOrder.FlatSolve.determinant_time
+#check TTOrder.FlatSolve.quotient_time
+#print axioms TTOrder.FlatSolve.quotient_time
+#check TTOrder.FlatSolve.coordinates_time
+#print axioms TTOrder.FlatSolve.coordinates_time
+#check TTOrder.FlatSolve.solve_time
+#print axioms TTOrder.FlatSolve.solve_time
+#check TTOrder.FlatSolve.finite_time
+#print axioms TTOrder.FlatSolve.finite_time
+#check TTOrder.FlatSolve.rational_time
+#print axioms TTOrder.FlatSolve.rational_time
+
+-- TTOrderMachine.BuildTime
+#check TTOrder.FlatBuild.atPos_time
+#print axioms TTOrder.FlatBuild.atPos_time
+#check TTOrder.FlatBuild.cross_time
+#print axioms TTOrder.FlatBuild.cross_time
+#check TTOrder.FlatBuild.joinAt_time
+#print axioms TTOrder.FlatBuild.joinAt_time
+#check TTOrder.FlatBuild.table_time
+#print axioms TTOrder.FlatBuild.table_time
+#check TTOrder.FlatBuild.component_time
+#print axioms TTOrder.FlatBuild.component_time
+#check TTOrder.FlatBuild.make_time
+#print axioms TTOrder.FlatBuild.make_time
+#check TTOrder.FlatBuild.core_time
+#print axioms TTOrder.FlatBuild.core_time
+#check TTOrder.FlatBuild.run_time
+#print axioms TTOrder.FlatBuild.run_time
+
+-- TTOrderMachine.FindTime
+#check TTOrder.FlatBuild.descend_time
+#print axioms TTOrder.FlatBuild.descend_time
+#check TTOrder.FlatBuild.descend_spec
+#print axioms TTOrder.FlatBuild.descend_spec
+#check TTOrder.FlatBuild.rationalFind_time
+#print axioms TTOrder.FlatBuild.rationalFind_time
+#check TTOrder.FlatBuild.rationalFind_spec
+#print axioms TTOrder.FlatBuild.rationalFind_spec
+#check TTOrder.FlatBuild.finiteFind_time
+#print axioms TTOrder.FlatBuild.finiteFind_time
+#check TTOrder.FlatBuild.finiteFind_spec
+#print axioms TTOrder.FlatBuild.finiteFind_spec
+
+-- TTOrderMachine.Reconstruct
+#check TTOrder.FlatBuild.emit_time
+#print axioms TTOrder.FlatBuild.emit_time
+#check TTOrder.FlatBuild.build_time
+#print axioms TTOrder.FlatBuild.build_time
+#check TTOrder.FlatBuild.emit_spec
+#print axioms TTOrder.FlatBuild.emit_spec
+#check TTOrder.FlatBuild.build_none
+#print axioms TTOrder.FlatBuild.build_none
+#check TTOrder.FlatBuild.build_spec
+#print axioms TTOrder.FlatBuild.build_spec
+#check TTOrder.FlatBuild.reconstruction
+#print axioms TTOrder.FlatBuild.reconstruction
+#check TTOrder.FlatBuild.rational_reconstruction
+#print axioms TTOrder.FlatBuild.rational_reconstruction
+#check TTOrder.FlatBuild.finite_reconstruction
+#print axioms TTOrder.FlatBuild.finite_reconstruction
+
+-- TTOrderMachine.Transducer
+#check TTOrder.FlatBuild.solves
+#print axioms TTOrder.FlatBuild.solves
+#check TTOrder.FlatBuild.identity_order
+#print axioms TTOrder.FlatBuild.identity_order
+#check TTOrder.FlatBuild.rational_one
+#print axioms TTOrder.FlatBuild.rational_one
+#check TTOrder.FlatBuild.finite_one
+#print axioms TTOrder.FlatBuild.finite_one
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

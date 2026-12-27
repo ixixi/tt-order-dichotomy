@@ -3823,3 +3823,53 @@ import TTOrder
 -- TTOrder.Cost.Trace.Minor
 #check TTOrder.Labelled.witness_eq
 #print axioms TTOrder.Labelled.witness_eq
+
+-- TTOrder.Cost.FlatSolve
+#check TTOrder.FlatSolve.solve_eq
+#print axioms TTOrder.FlatSolve.solve_eq
+#check TTOrder.FlatSolve.solve_outside
+#print axioms TTOrder.FlatSolve.solve_outside
+
+-- TTOrder.Cost.FlatBuild.Stream
+#check TTOrder.FlatBuild.eq_stream
+#print axioms TTOrder.FlatBuild.eq_stream
+#check TTOrder.FlatBuild.run_eq
+#print axioms TTOrder.FlatBuild.run_eq
+
+-- TTOrder.Cost.FlatBuild.Lookup
+#check TTOrder.FlatBuild.forwards
+#print axioms TTOrder.FlatBuild.forwards
+#check TTOrder.FlatBuild.materialize
+#print axioms TTOrder.FlatBuild.materialize
+#check TTOrder.FlatBuild.xval
+#print axioms TTOrder.FlatBuild.xval
+#check TTOrder.FlatBuild.rightval
+#print axioms TTOrder.FlatBuild.rightval
+#check TTOrder.FlatBuild.make_eq
+#print axioms TTOrder.FlatBuild.make_eq
+
+-- TTOrder.Cost.FlatBuild.Layer
+#check TTOrder.FlatBuild.side_cons
+#print axioms TTOrder.FlatBuild.side_cons
+#check TTOrder.FlatBuild.sample
+#print axioms TTOrder.FlatBuild.sample
+#check TTOrder.FlatBuild.component_layer
+#print axioms TTOrder.FlatBuild.component_layer
+#check TTOrder.FlatBuild.component_last
+#print axioms TTOrder.FlatBuild.component_last
+
+-- TTOrder.Cost.FlatBuild.Assemble
+#check TTOrder.FlatBuild.dim_read
+#print axioms TTOrder.FlatBuild.dim_read
+#check TTOrder.FlatBuild.side_next
+#print axioms TTOrder.FlatBuild.side_next
+#check TTOrder.FlatBuild.empty_stream
+#print axioms TTOrder.FlatBuild.empty_stream
+#check TTOrder.FlatBuild.assemble
+#print axioms TTOrder.FlatBuild.assemble
+
+-- TTOrder.Cost.FlatBuild
+#check TTOrder.FlatBuild.realizes
+#print axioms TTOrder.FlatBuild.realizes
+#check TTOrder.FlatBuild.writes
+#print axioms TTOrder.FlatBuild.writes

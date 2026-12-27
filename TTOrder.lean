@@ -61,3 +61,4 @@ public import TTOrder.Cost.RawBasis.Scan
 public import TTOrder.Cost.RawBasis.Order
 public import TTOrder.Cost.FlatPoint
 public import TTOrder.Cost.Trace.Minor
+public import TTOrder.Cost.FlatBuild
