@@ -3147,3 +3147,79 @@ import TTOrder
 #print axioms TTOrder.Fixed.test_false_iff
 #check TTOrder.Fixed.fits_test
 #print axioms TTOrder.Fixed.fits_test
+
+-- TTOrder.Cost.Fixed.Codec.Words
+#check TTOrder.Fixed.Codec.getD_map
+#print axioms TTOrder.Fixed.Codec.getD_map
+#check TTOrder.Fixed.Codec.flat_range
+#print axioms TTOrder.Fixed.Codec.flat_range
+#check TTOrder.Fixed.Codec.header
+#print axioms TTOrder.Fixed.Codec.header
+#check TTOrder.Fixed.pack_split
+#print axioms TTOrder.Fixed.pack_split
+
+-- TTOrder.Cost.Fixed.Codec.Train
+#check TTOrder.Fixed.Codec.row
+#print axioms TTOrder.Fixed.Codec.row
+#check TTOrder.Fixed.Codec.tail_deterministic
+#print axioms TTOrder.Fixed.Codec.tail_deterministic
+#check TTOrder.Fixed.Codec.deterministic
+#print axioms TTOrder.Fixed.Codec.deterministic
+#check TTOrder.Fixed.Codec.tail_bond
+#print axioms TTOrder.Fixed.Codec.tail_bond
+#check TTOrder.Fixed.Codec.bond
+#print axioms TTOrder.Fixed.Codec.bond
+#check TTOrder.Fixed.Codec.step
+#print axioms TTOrder.Fixed.Codec.step
+#check TTOrder.Fixed.Codec.run_none
+#print axioms TTOrder.Fixed.Codec.run_none
+#check TTOrder.Fixed.Codec.tail_eval
+#print axioms TTOrder.Fixed.Codec.tail_eval
+#check TTOrder.Fixed.Codec.eval
+#print axioms TTOrder.Fixed.Codec.eval
+#check TTOrder.Fixed.Codec.tail_bytes
+#print axioms TTOrder.Fixed.Codec.tail_bytes
+#check TTOrder.Fixed.Codec.encode
+#print axioms TTOrder.Fixed.Codec.encode
+
+-- TTOrder.Cost.Fixed.Codec.Decode
+#check TTOrder.Fixed.Codec.from_tape
+#print axioms TTOrder.Fixed.Codec.from_tape
+#check TTOrder.Fixed.Codec.from_list
+#print axioms TTOrder.Fixed.Codec.from_list
+#check TTOrder.Fixed.decode_pack
+#print axioms TTOrder.Fixed.decode_pack
+#check TTOrder.Fixed.accepts_pack
+#print axioms TTOrder.Fixed.accepts_pack
+
+-- TTOrder.Cost.Fixed.Codec.Reverse
+#check TTOrder.Fixed.Codec.layer_of_rows
+#print axioms TTOrder.Fixed.Codec.layer_of_rows
+#check TTOrder.Fixed.Codec.tail_words
+#print axioms TTOrder.Fixed.Codec.tail_words
+#check TTOrder.Fixed.Codec.from_train
+#print axioms TTOrder.Fixed.Codec.from_train
+#check TTOrder.Fixed.pack_write
+#print axioms TTOrder.Fixed.pack_write
+
+-- TTOrder.Cost.Fixed.Codec
+#check TTOrder.Fixed.pack_image
+#print axioms TTOrder.Fixed.pack_image
+
+-- TTOrder.Cost.Fixed.Legal
+#check TTOrder.Fixed.valid_iff
+#print axioms TTOrder.Fixed.valid_iff
+#check TTOrder.Fixed.valid_decode
+#print axioms TTOrder.Fixed.valid_decode
+#check TTOrder.Fixed.valid_encode
+#print axioms TTOrder.Fixed.valid_encode
+#check TTOrder.Fixed.range_pos
+#print axioms TTOrder.Fixed.range_pos
+#check TTOrder.Fixed.mark_flags
+#print axioms TTOrder.Fixed.mark_flags
+#check TTOrder.Fixed.check_prefixes
+#print axioms TTOrder.Fixed.check_prefixes
+#check TTOrder.Fixed.eligible_iff
+#print axioms TTOrder.Fixed.eligible_iff
+#check TTOrder.Fixed.eligible_exists
+#print axioms TTOrder.Fixed.eligible_exists

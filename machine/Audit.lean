@@ -50,6 +50,40 @@ import TTOrderMachine
 #check TTOrder.ThreePartitionCompat.unary_npComplete
 #print axioms TTOrder.ThreePartitionCompat.unary_npComplete
 
+-- TTOrderMachine.Header
+#check TTOrder.ThreePartitionCompat.frame_time
+#print axioms TTOrder.ThreePartitionCompat.frame_time
+#check TTOrder.ThreePartitionCompat.natCode_time
+#print axioms TTOrder.ThreePartitionCompat.natCode_time
+#check TTOrder.ThreePartitionCompat.header_time
+#print axioms TTOrder.ThreePartitionCompat.header_time
+
+-- TTOrderMachine.Pack
+#check TTOrder.Fixed.pack_time
+#print axioms TTOrder.Fixed.pack_time
+#check TTOrder.Fixed.length_le_pack
+#print axioms TTOrder.Fixed.length_le_pack
+
+-- TTOrderMachine.Length
+#check TTOrder.Fixed.list_length_bound
+#print axioms TTOrder.Fixed.list_length_bound
+#check TTOrder.Fixed.witness_length
+#print axioms TTOrder.Fixed.witness_length
+
+-- TTOrderMachine.Verify
+#check TTOrder.Fixed.lookup_eq
+#print axioms TTOrder.Fixed.lookup_eq
+#check TTOrder.Fixed.lookup_time
+#print axioms TTOrder.Fixed.lookup_time
+#check TTOrder.Fixed.test_time
+#print axioms TTOrder.Fixed.test_time
+#check TTOrder.Fixed.mark_time
+#print axioms TTOrder.Fixed.mark_time
+#check TTOrder.Fixed.valid_time
+#print axioms TTOrder.Fixed.valid_time
+#check TTOrder.Fixed.eligible_time
+#print axioms TTOrder.Fixed.eligible_time
+
 -- TTOrderMachine.Normalize
 #check TTOrder.ThreePartitionCompat.good_iff
 #print axioms TTOrder.ThreePartitionCompat.good_iff
@@ -63,14 +97,6 @@ import TTOrderMachine
 #print axioms TTOrder.ThreePartitionCompat.receive_valid
 #check TTOrder.ThreePartitionCompat.normalize_eq
 #print axioms TTOrder.ThreePartitionCompat.normalize_eq
-
--- TTOrderMachine.Header
-#check TTOrder.ThreePartitionCompat.frame_time
-#print axioms TTOrder.ThreePartitionCompat.frame_time
-#check TTOrder.ThreePartitionCompat.natCode_time
-#print axioms TTOrder.ThreePartitionCompat.natCode_time
-#check TTOrder.ThreePartitionCompat.header_time
-#print axioms TTOrder.ThreePartitionCompat.header_time
 
 -- TTOrderMachine.Tokens
 #check TTOrder.ThreePartitionCompat.itemStep_time
@@ -111,6 +137,22 @@ import TTOrderMachine
 #print axioms TTOrder.decoded_hardMap
 #check TTOrder.restricted_hard
 #print axioms TTOrder.restricted_hard
+
+-- TTOrderMachine.Checked
+#check TTOrder.Fixed.check_time
+#print axioms TTOrder.Fixed.check_time
+#check TTOrder.Fixed.pack_iff
+#print axioms TTOrder.Fixed.pack_iff
+#check TTOrder.Fixed.sound
+#print axioms TTOrder.Fixed.sound
+#check TTOrder.Fixed.length_of_check
+#print axioms TTOrder.Fixed.length_of_check
+
+-- TTOrderMachine.Complete
+#check TTOrder.restricted_mem_NP
+#print axioms TTOrder.restricted_mem_NP
+#check TTOrder.restricted_npComplete
+#print axioms TTOrder.restricted_npComplete
 
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary

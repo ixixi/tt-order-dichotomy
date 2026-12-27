@@ -50,3 +50,5 @@ public import TTOrder.Cost.Path.Emit
 public import TTOrder.Cost.Path.Concrete
 public import TTOrder.Cost.Elimination
 public import TTOrder.Cost.Fixed.Test
+public import TTOrder.Cost.Fixed.Codec
+public import TTOrder.Cost.Fixed.Legal
