@@ -3969,3 +3969,29 @@ import TTOrder
 #print axioms TTOrder.Partial.rational_size
 #check TTOrder.Partial.check_iff
 #print axioms TTOrder.Partial.check_iff
+
+-- TTOrder.Cost.FlatPad.Entry
+#check TTOrder.FlatPad.old
+#print axioms TTOrder.FlatPad.old
+#check TTOrder.FlatPad.fresh
+#print axioms TTOrder.FlatPad.fresh
+#check TTOrder.FlatPad.first_eq
+#print axioms TTOrder.FlatPad.first_eq
+#check TTOrder.FlatPad.later_eq
+#print axioms TTOrder.FlatPad.later_eq
+
+-- TTOrder.Cost.FlatPad
+#check TTOrder.FlatPad.run_cons
+#print axioms TTOrder.FlatPad.run_cons
+#check TTOrder.FlatPad.suffix_eq
+#print axioms TTOrder.FlatPad.suffix_eq
+#check TTOrder.FlatPad.run_eq
+#print axioms TTOrder.FlatPad.run_eq
+#check TTOrder.FlatPad.write_eq
+#print axioms TTOrder.FlatPad.write_eq
+#check TTOrder.FlatPad.eval_eq
+#print axioms TTOrder.FlatPad.eval_eq
+#check TTOrder.FlatPad.fits
+#print axioms TTOrder.FlatPad.fits
+#check TTOrder.FlatPad.hasOrder
+#print axioms TTOrder.FlatPad.hasOrder

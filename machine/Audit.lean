@@ -664,6 +664,64 @@ import TTOrderMachine
 #check TTOrder.Partial.probes_finite
 #print axioms TTOrder.Partial.probes_finite
 
+-- TTOrderMachine.FlatPad.Data
+#check TTOrder.FlatPad.cell_time
+#print axioms TTOrder.FlatPad.cell_time
+#check TTOrder.FlatPad.block_time
+#print axioms TTOrder.FlatPad.block_time
+#check TTOrder.FlatPad.run_time
+#print axioms TTOrder.FlatPad.run_time
+#check TTOrder.FlatPad.data_time
+#print axioms TTOrder.FlatPad.data_time
+
+-- TTOrderMachine.FlatPad
+#check TTOrder.FlatPad.padBits_time
+#print axioms TTOrder.FlatPad.padBits_time
+#check TTOrder.FlatPad.padBits_decode
+#print axioms TTOrder.FlatPad.padBits_decode
+#check TTOrder.FlatPad.language_iff
+#print axioms TTOrder.FlatPad.language_iff
+#check TTOrder.FlatPad.given_iff
+#print axioms TTOrder.FlatPad.given_iff
+#check TTOrder.FlatPad.const_time
+#print axioms TTOrder.FlatPad.const_time
+#check TTOrder.FlatPad.reduction
+#print axioms TTOrder.FlatPad.reduction
+#check TTOrder.FlatPad.transfer
+#print axioms TTOrder.FlatPad.transfer
+#check TTOrder.FlatPad.searchable
+#print axioms TTOrder.FlatPad.searchable
+#check TTOrder.FlatPad.searchable_of_le
+#print axioms TTOrder.FlatPad.searchable_of_le
+#check TTOrder.FlatPad.solvable_of_four
+#print axioms TTOrder.FlatPad.solvable_of_four
+
+-- TTOrderMachine.Components
+#check TTOrder.Grouping.mem_axes
+#print axioms TTOrder.Grouping.mem_axes
+#check TTOrder.Grouping.side_axes
+#print axioms TTOrder.Grouping.side_axes
+#check TTOrder.Grouping.group_time
+#print axioms TTOrder.Grouping.group_time
+#check TTOrder.Grouping.side_one
+#print axioms TTOrder.Grouping.side_one
+#check TTOrder.Grouping.group_eq
+#print axioms TTOrder.Grouping.group_eq
+#check TTOrder.Grouping.partition_time
+#print axioms TTOrder.Grouping.partition_time
+#check TTOrder.Grouping.partition_eq
+#print axioms TTOrder.Grouping.partition_eq
+#check TTOrder.Grouping.least_iff
+#print axioms TTOrder.Grouping.least_iff
+#check TTOrder.Grouping.parts_spec
+#print axioms TTOrder.Grouping.parts_spec
+#check TTOrder.Grouping.zero_iff
+#print axioms TTOrder.Grouping.zero_iff
+#check TTOrder.Grouping.expand
+#print axioms TTOrder.Grouping.expand
+#check TTOrder.Grouping.searchable
+#print axioms TTOrder.Grouping.searchable
+
 -- External starting point
 #check Cslib.Complexity.ThreePartition_npComplete_unary
 #print axioms Cslib.Complexity.ThreePartition_npComplete_unary

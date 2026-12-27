@@ -11,3 +11,5 @@ public import TTOrderMachine.Permutation
 public import TTOrderMachine.Transducer
 public import TTOrderMachine.Characters
 public import TTOrderMachine.Partial
+public import TTOrderMachine.FlatPad
+public import TTOrderMachine.Components

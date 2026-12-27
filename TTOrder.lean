@@ -65,3 +65,4 @@ public import TTOrder.Cost.FlatBuild
 public import TTOrder.Cost.Six
 public import TTOrder.Cost.Characters.Records
 public import TTOrder.Cost.Partial.Check
+public import TTOrder.Cost.FlatPad
