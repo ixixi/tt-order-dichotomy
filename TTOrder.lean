@@ -9,3 +9,5 @@ public import TTOrder.Algebra.Extract
 public import TTOrder.Clock.Gap
 public import TTOrder.Upper.HighTensor
 public import TTOrder.Cost.Oracle.Grid
+public import TTOrder.Upper.Components
+public import TTOrder.Cost.Oracle.Test

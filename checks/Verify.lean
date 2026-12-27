@@ -1065,3 +1065,99 @@ import TTOrder
 #print axioms TTOrder.partialRank_map_le
 #check TTOrder.generic_threshold
 #print axioms TTOrder.generic_threshold
+
+-- TTOrder.Upper.Components.Lines
+#check TTOrder.rank_one_minor
+#print axioms TTOrder.rank_one_minor
+#check TTOrder.common_line
+#print axioms TTOrder.common_line
+
+-- TTOrder.Upper.Components.Clique
+#check TTOrder.partialRank_joint
+#print axioms TTOrder.partialRank_joint
+#check TTOrder.no_common_neighbor
+#print axioms TTOrder.no_common_neighbor
+#check TTOrder.SameComponent.symm
+#print axioms TTOrder.SameComponent.symm
+#check TTOrder.SameComponent.trans
+#print axioms TTOrder.SameComponent.trans
+#check TTOrder.sameComponent_equivalence
+#print axioms TTOrder.sameComponent_equivalence
+
+-- TTOrder.Upper.Components.Partition
+#check TTOrder.mem_component
+#print axioms TTOrder.mem_component
+#check TTOrder.mem_components
+#print axioms TTOrder.mem_components
+#check TTOrder.component_mem
+#print axioms TTOrder.component_mem
+#check TTOrder.component_nonempty
+#print axioms TTOrder.component_nonempty
+#check TTOrder.components_cover
+#print axioms TTOrder.components_cover
+#check TTOrder.component_of_mem
+#print axioms TTOrder.component_of_mem
+#check TTOrder.components_disjoint
+#print axioms TTOrder.components_disjoint
+#check TTOrder.component_disjoint_union
+#print axioms TTOrder.component_disjoint_union
+#check TTOrder.component_partialRank
+#print axioms TTOrder.component_partialRank
+#check TTOrder.component_rank
+#print axioms TTOrder.component_rank
+
+-- TTOrder.Upper.Components.Factor
+#check TTOrder.fullCut_eq
+#print axioms TTOrder.fullCut_eq
+#check TTOrder.fullCut_rank
+#print axioms TTOrder.fullCut_rank
+#check TTOrder.rank_one_exchange
+#print axioms TTOrder.rank_one_exchange
+#check TTOrder.ne_zero_of_entry
+#print axioms TTOrder.ne_zero_of_entry
+#check TTOrder.components_product
+#print axioms TTOrder.components_product
+
+-- TTOrder.Upper.Components.Rank
+#check TTOrder.rank_kronecker
+#print axioms TTOrder.rank_kronecker
+#check TTOrder.axisFactor_rank
+#print axioms TTOrder.axisFactor_rank
+#check TTOrder.rank_one_split
+#print axioms TTOrder.rank_one_split
+#check TTOrder.components_cutRank
+#print axioms TTOrder.components_cutRank
+#check TTOrder.components_factor_rank
+#print axioms TTOrder.components_factor_rank
+
+-- TTOrder.Upper.Components.Paths
+#check TTOrder.rank_one_inter
+#print axioms TTOrder.rank_one_inter
+#check TTOrder.rank_one_union
+#print axioms TTOrder.rank_one_union
+#check TTOrder.rank_one_prepend
+#print axioms TTOrder.rank_one_prepend
+#check TTOrder.axisFactor_walk_iff
+#print axioms TTOrder.axisFactor_walk_iff
+#check TTOrder.axisFactor_hasOrder_iff
+#print axioms TTOrder.axisFactor_hasOrder_iff
+#check TTOrder.component_walk
+#print axioms TTOrder.component_walk
+#check TTOrder.components_concat
+#print axioms TTOrder.components_concat
+#check TTOrder.hasOrder_iff_components
+#print axioms TTOrder.hasOrder_iff_components
+#check TTOrder.hasOrder_iff_factors
+#print axioms TTOrder.hasOrder_iff_factors
+
+-- TTOrder.Upper.Components
+#check TTOrder.axisFactor_partialRank
+#print axioms TTOrder.axisFactor_partialRank
+#check TTOrder.factor_partialRank_ge_two
+#print axioms TTOrder.factor_partialRank_ge_two
+
+-- TTOrder.Cost.Oracle.Test
+#check TTOrder.Oracle.testMatrix_le
+#print axioms TTOrder.Oracle.testMatrix_le
+#check TTOrder.Oracle.testMatrix_iff
+#print axioms TTOrder.Oracle.testMatrix_iff
