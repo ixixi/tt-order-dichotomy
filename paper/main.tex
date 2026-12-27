@@ -643,17 +643,17 @@ Write $\mathcal C(S)$ for the children. Form the dependency sets starting at the
 \[
  X_0=\{G\},\qquad X_{u+1}=\{G\}\cup\bigcup_{S\in X_u}\mathcal C(S).
 \]
-They are increasing. A target reached for the first time at depth $u$ has size at most $|G|-u$, since each step removes at least one axis. Thus $X_{|G|}$ is closed under taking children.
+These sets are increasing. A target first listed at depth $u$ has size at most $|G|-u$, since each step removes at least one axis. Thus $X_{|G|}$ is closed under taking children. Listing a target depends on the rules applied backwards from $G$. Reachability asks for a path forwards from $J$.
 
 \paragraph{Success and failure.}
 Use one row per target in $X_{|G|}$, filling the rows in order of increasing cardinality. Take the union of the trial sets from all successful children and include the empty word. Identical words count once per row. Keep any candidate that lists exactly $S\setminus J$ without repetitions and gives good cuts at all prefixes starting from $J$. Record failure if none passes.
 
-By induction on $|S|$ every row reports failure exactly when $S$ is unreachable. At $J$ the empty word passes exactly when $J$ is good. For any other reachable target, a successful child exists by the first property and induction. Whatever word was stored for that child, the second property supplies a passing trial. The final check ensures that every returned word is valid.
+By induction on $|S|$ every row reports failure exactly when $S$ is unreachable. At $J$ the empty word passes exactly when $J$ is good. For any other reachable target in $X_{|G|}$, a successful child exists by closure, the first property and induction. Whatever word was stored for that child, the second property supplies a passing trial. The final check ensures that every returned word is valid.
 
 A row has at most $d$ children. Each child contributes at most $72(d+1)$ trials, each of length at most $3d$, by Theorem~\ref{thm:repair} or by single-axis extension. Including the empty word gives the bound $72d(d+1)+1$.
 
 \subsection{Counting targets and assembling the order}
-Call a reached target a branch if it has at least two children. Fix an integer $a\ge0$ such that $h(J,H)+a\ge4$. Only the third rule can branch. Encode each branch by recording the axes added to $J,H$ in the witness that produced its blocks, and one representative per selected maximal block. Forced choices and closure under implications recover the target. Each side needs at most $a$ slots and the representatives at most $176$ slots. Allowing blanks, the number $f$ of branches satisfies
+Call a target in $X_{|G|}$ a branch if it has at least two children. Fix an integer $a\ge0$ such that $h(J,H)+a\ge4$. Only the third rule can branch. Encode each branch by recording the axes added to $J,H$ in the witness that produced its blocks, and one representative per selected maximal block. Forced choices and closure under implications recover the target. Each side needs at most $a$ slots and the representatives at most $176$ slots. Allowing blanks, the number $f$ of branches satisfies
 \[
  f\le(d+1)^{2a+176}.
 \]
@@ -662,7 +662,7 @@ The bound also controls the nonbranching rows. Summing the numbers of children o
  |X_{u+1}|\le |X_u|+1+df,\qquad
  |X_{|G|}|\le1+|G|(1+df)\le\tabbound_{2a+176}(d).
 \]
-Grouping the reached targets by cardinality counts each exactly once.
+Grouping the targets in $X_{|G|}$ by cardinality counts each exactly once.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]\label{pr:upper}
 For the full interval, $h(\varnothing,\varnothing)=1$ and we may take $a=3$. Each saved interval has nonempty boundaries, so $h(J,H)\ge2$ and we may take $a=2$. Lemma~\ref{lem:reuse} bounds the number of interiors by $c_d=\max(0,4d-6)$. Counting each interior once, the total numbers of branches and rows in this component are therefore bounded, respectively, by
@@ -679,7 +679,7 @@ Indeed, increase both powers to $(u+v+1)^e$ and expand the right side. A single 
 
 Apply Lemma~\ref{lem:pad} with $4-b$ fresh labels and extend scalars to $K(t)$. If this tensor is zero, any permutation works. Otherwise take a nonzero entry and use the components of Lemma~\ref{lem:components}. A failure in any full component interval rules out an order for the whole tensor. If all of them succeed, concatenate their returned orders. This gives precisely the two alternatives at width four.
 
-To evaluate a row, collect all cuts of its candidates, including those at both endpoints. Query each distinct cut once in this row. The capped answer $\min(r(S),5)$ determines whether $r(S)\le4$, the only rank comparison in the final check. Thus all choices of a passing word remain available. The next layer of rows can use these answers through the saved words and failures. With at most $3d+1$ cuts per candidate, summing over all reached rows gives the stated query bound.
+To evaluate a row, collect all cuts of its candidates, including those at both endpoints. Query each distinct cut once in this row. The capped answer $\min(r(S),5)$ determines whether $r(S)\le4$, the only rank comparison in the final check. Thus all choices of a passing word remain available. The next layer of rows can use these answers through the saved words and failures. With at most $3d+1$ cuts per candidate, summing over all table rows gives the stated query bound.
 
 Each cut within a component has the same rank in the full padded tensor by Lemma~\ref{lem:components}. Extension preserves ordinary cut ranks, so every query can be answered over $K$. Removing the padding gives the same success or failure for the original width bound $b$ and preserves the successful permutation itself. Proposition~\ref{prop:verify} now realizes the unpadded tensor in that order over $K$.
 \end{proof}
@@ -759,7 +759,7 @@ In a single component the graph of implications takes at most $q=1+d+d^2$ partia
 \]
 queries. The first term fills the list indexed by triples. For each candidate in the second term test its rank, check crossings against that list, and try boundary pairs, each costing a least side and two ranks.
 
-For each reached row, testing the target and the possible last axes costs at most $1+2d$ queries. Each of the $a$ rounds allowed for the witness costs at most $1+(d+1)^2$, by trying a gain on neither, one or both sides. Building the graph and reading the pivot size costs at most $q+1$ more. With at least $177$ blocks the remaining operations include a pivot search, the computation of coefficient spaces, algebra selection and auxiliary tests. We describe how to perform these on bit strings in Section~\ref{sec:aux-time}.
+For each table row, testing the target and the possible last axes costs at most $1+2d$ queries. Each of the $a$ rounds allowed for the witness costs at most $1+(d+1)^2$, by trying a gain on neither, one or both sides. Building the graph and reading the pivot size costs at most $q+1$ more. With at least $177$ blocks the remaining operations include a pivot search, the computation of coefficient spaces, algebra selection and auxiliary tests. We describe how to perform these on bit strings in Section~\ref{sec:aux-time}.
 
 \paragraph{Sizes over the rationals.}
 For Lemma~\ref{lem:oracle} on an $N$-bit rational train put $\Sigma=\{0,\ldots,j\}$, $H=j(2N+2jN)$ and $u=j!N^j$. Each menu weight has magnitude at most $2^{2j}$, being a coordinate weight or a sum of at most $j$ grid values. For a suffix with denominator product $D'$, each row entry is a product of $j$ weighted contractions. Clearing by $(D')^j$ gives integers of magnitude at most $2^H$, since each contraction uses at most $N$ layers. This holds before selecting independent rows. A minor of size $r\le u$ clears by $(D')^{jr}\le2^{Nju}$ and the cleared determinant has magnitude at most $2^{u^2+Hu}$. Its reduced word therefore takes at most $2(u^2+Hu)+2Nju+11$ bits. For the final signed sum of $j!$ entries one obtains $2(j^2+H)+2Nj+11$ bits.
@@ -1268,7 +1268,7 @@ Use the four rules of Section~\ref{sec:count}, with these trials for the deletio
 
 Start with an empty list of successful words. In each of $|G|+1$ rounds visit every target $S$ on the fixed list. Try the empty word and the trials for $S$ built from \emph{all} words saved in the previous round. In particular, a word need not have come from a child. Keep the first word that lists $S\setminus J$ exactly once and passes every cut test from $J$, if there is one. The new list consists of these successful words.
 
-After $t$ rounds the list contains a path to every reachable target of size less than $t$. Indeed, the empty word suffices at $J$ if reachable. Any other reachable target has a reachable child of strictly smaller size. By induction that child's word was available, and any such word suffices by the local rules. Every saved word passed the path test at its own target. After the last round apply the test at $G$ to the saved words and return the first success, or report failure.
+After $t$ rounds the list contains a path to every reachable $S\in X_{|G|}$ with $|S|<t$. At $J$ the empty word suffices. Otherwise $S$ has a reachable child of strictly smaller size, also in $X_{|G|}$ by closure. Induction supplies a word for that child in the previous round, and any such word suffices by the local rules. Every saved word passed the path test at its own target. After the last round apply the test at $G$ to the saved words and return the first success, or report failure.
 
 \paragraph{All intervals.}
 List the usable interiors and their boundaries as in Section~\ref{sec:aux-time}. Start with no saved answers. In each of $d$ passes solve every listed interval, reading only the previous pass for its regular slots. Save one answer per interval for the next pass. After $t$ passes all interiors of size less than $t$ have correct answers, including failures. This follows by induction since each request concerns a strictly smaller interior, by Section~\ref{sec:count}. The induction requires no agreement between the particular words found on successive passes. All listed interiors are proper, so after $d$ passes we can solve the full interval once.
@@ -1287,7 +1287,7 @@ For a valid nonzero train, list the components and encode each factor by Section
 \end{proof}
 
 \section{The threshold}
-Over the rationals and fixed finite fields, input width is unrestricted on the polynomial side of the dichotomy. Through width four, one saved order per reachable target suffices. From width five on, even deciding whether one can save a single state is NP-complete.
+Over the rationals and fixed finite fields, input width is unrestricted on the polynomial side of the dichotomy. Through width four, saving at most one order per table row suffices. From width five on, even deciding whether one can save a single state is NP-complete.
 
 Two results extend further. The search tables after rule selection work over any field. For deterministic inputs as in Theorem~\ref{thm:gap}, NP-completeness requires only a coefficient code and reader.
 

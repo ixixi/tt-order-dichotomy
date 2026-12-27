@@ -9,7 +9,7 @@ Given the cores of an exact tensor train, can we permute its axes so that the sa
 * **Outputs.** On success the word is `1y` for a supplied order, or `1D(p)y` when returning the order too. Here `D` is the delimiter of §8.2. Decoding the train code `y` preserves the bonds and recovers the tensor with its axes permuted. Failure, including malformed train strings or invalid permutations, gives the empty word.
 * **Saving one state.** Over any field with a coefficient code and reader the problem is NP-hard for each fixed `b ≥ 5`. It is NP-complete even as a separate language restricted to supplied trains with more than 14 axes, physical dimensions `b−3`, deterministic zero-one cores, all internal bonds `b+1` and rank `b+1` after axis 14. Each supplied slice has at most one 1 per row. The new cores may be arbitrary. A finite-state test whose acceptance table may depend on the field verifies the cuts.
 * **The reduction.** A single polynomial-time map from unary 3-Partition proves both hardness results. Its output length is at most linear. The optimum is `b` for a yes instance and `b+1` otherwise. For each instance the same cores work over every field, and some order is optimal over all fields. The reduction prints only the train, using the chosen coefficient words for zero and one.
-* **Search tables over arbitrary fields.** Over any field the tables return an order exactly when one exists. For `d` axes put `B_e(d) = 1 + d(1 + d(d+1)^e)` and `R(d) = B_182(d) + max(0, 4d−6) B_180(d)`. Once the rules are fixed, all tables together use at most `R(d)` reached rows including failures, and at most `R(d)(72d(d+1)+1)(3d+1)` cut queries on the padded train. This excludes selecting rules and preparing their lists.
+* **Search tables over arbitrary fields.** Over any field the tables return an order exactly when one exists. For `d` axes put `B_e(d) = 1 + d(1 + d(d+1)^e)` and `R(d) = B_182(d) + max(0, 4d−6) B_180(d)`. The rules generate rows backwards from each goal. The tables save at most one order per row. Once the rules are fixed, the total is at most `R(d)` rows including failures and `R(d)(72d(d+1)+1)(3d+1)` cut queries on the padded train. This excludes selecting rules and preparing their lists.
 * **How the search works.** The supplied order suffices at width one. At width two we search one interval, and at width three we try endpoints in each component. At width four a large family of blocks lets us choose one to delete. Any successful shorter order can then be repaired. Over the rationals and fixed finite fields, the machine constructs the component trains, computes the rules and runs the auxiliary tests in polynomial time. It can repeat queries. For a repair the tables try at most 72 candidates per gap of the shorter word, pairing slots of the same type. The machine tries all pairs including duplicates and reversals, at most 735 candidates per gap for a two-dimensional algebra and 900 for a three-dimensional algebra.
 
 The machine computes each core from the two adjacent cuts. It finds the physical indices of a nonsingular minor at a given cut and evaluates tensor entries in polynomial time. Both cores beside the same cut use the identical prefix list to recover their common basis. A separate verifier can check success from local linear identities without computing a basis. It allows arbitrary proposed rows. Choosing bases of reachable rows gives short certificates.
@@ -105,6 +105,14 @@ lake env lean Audit.lean
 ```
 
 Both audits print theorem statements and their transitive axiom dependencies. The accepted set consists of `propext`, `Classical.choice` and `Quot.sound`.
+
+On Linux with Bash, after building both packages, run [the replay script](checks/replay.sh) from the repository root in a trusted checkout.
+
+```sh
+bash checks/replay.sh
+```
+
+The script generates local exports and rechecks the dependencies of the audited project declarations with `con-ron --verified`. It compares the general decision theorem in the challenge and solution using both Comparator with Lean's default kernel and `con-ron --verified --compare`.
 
 The paper is self-contained TeX. To reproduce the PDF with the same TeX installation, run the following in a temporary directory containing a copy of `paper/main.tex`.
 
