@@ -78,7 +78,7 @@ theorem large_family_step (ht : T ≠ 0) (hw : Witness T L R S) (hj : J ⊆ L)
   have hu : finrank K A ≤ 3 := by omega
   obtain ⟨Z,hz,hl,hs,he,hr⟩ := delete_repair ht hw hj hn hf hu
   obtain ⟨Y,hy⟩ := cover_types hf hu
-  obtain ⟨orders,ho⟩ := clean_exists hf
+  obtain ⟨orders,ho⟩ := short_exists hf
   refine .inr ⟨hu,Z,hz,hl,hs,he,trials hf hy orders Z,?_⟩
   intro w hw'
   obtain ⟨hc,hs'⟩ := hr Y hy orders ho.1 w hw'

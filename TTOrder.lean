@@ -30,3 +30,4 @@ public import TTOrder.Upper.Repair
 public import TTOrder.Upper.Strong
 public import TTOrder.Upper.Auxiliary
 public import TTOrder.Upper.Search.Tensor
+public import TTOrder.Upper.Search.Table

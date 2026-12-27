@@ -2101,10 +2101,10 @@ import TTOrder
 #print axioms TTOrder.Walk.length
 #check TTOrder.Walk.length_bound
 #print axioms TTOrder.Walk.length_bound
-#check TTOrder.Repair.clean_exists
-#print axioms TTOrder.Repair.clean_exists
-#check TTOrder.Repair.clean_length
-#print axioms TTOrder.Repair.clean_length
+#check TTOrder.Repair.shorten
+#print axioms TTOrder.Repair.shorten
+#check TTOrder.Repair.short_exists
+#print axioms TTOrder.Repair.short_exists
 #check TTOrder.Repair.trials_length
 #print axioms TTOrder.Repair.trials_length
 
@@ -2241,3 +2241,49 @@ import TTOrder
 #print axioms TTOrder.Search.local_rule
 #check TTOrder.Search.key_bound
 #print axioms TTOrder.Search.key_bound
+
+-- TTOrder.Upper.Search.Lookup
+#check TTOrder.Search.candidate_mem
+#print axioms TTOrder.Search.candidate_mem
+#check TTOrder.Search.candidate_complete
+#print axioms TTOrder.Search.candidate_complete
+#check TTOrder.Search.lookup_correct
+#print axioms TTOrder.Search.lookup_correct
+#check TTOrder.Search.candidates_bound
+#print axioms TTOrder.Search.candidates_bound
+
+-- TTOrder.Upper.Search.Closure
+#check TTOrder.Search.reached_root
+#print axioms TTOrder.Search.reached_root
+#check TTOrder.Search.reached_child
+#print axioms TTOrder.Search.reached_child
+#check TTOrder.Search.reached_mono
+#print axioms TTOrder.Search.reached_mono
+#check TTOrder.Search.Schedule.inside
+#print axioms TTOrder.Search.Schedule.inside
+#check TTOrder.Search.Schedule.valid
+#print axioms TTOrder.Search.Schedule.valid
+#check TTOrder.Search.Schedule.new_size
+#print axioms TTOrder.Search.Schedule.new_size
+#check TTOrder.Search.Schedule.closed
+#print axioms TTOrder.Search.Schedule.closed
+
+-- TTOrder.Upper.Search.Size
+#check TTOrder.Search.Schedule.one_layer
+#print axioms TTOrder.Search.Schedule.one_layer
+#check TTOrder.Search.Schedule.iter_bound
+#print axioms TTOrder.Search.Schedule.iter_bound
+#check TTOrder.Search.Schedule.nodes
+#print axioms TTOrder.Search.Schedule.nodes
+#check TTOrder.Search.tensor_schedule
+#print axioms TTOrder.Search.tensor_schedule
+
+-- TTOrder.Upper.Search.Table
+#check TTOrder.Search.Schedule.entry
+#print axioms TTOrder.Search.Schedule.entry
+#check TTOrder.Search.Schedule.result
+#print axioms TTOrder.Search.Schedule.result
+#check TTOrder.Search.Schedule.tested
+#print axioms TTOrder.Search.Schedule.tested
+#check TTOrder.Search.Schedule.visits
+#print axioms TTOrder.Search.Schedule.visits
