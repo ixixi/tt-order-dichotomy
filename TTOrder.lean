@@ -18,3 +18,6 @@ public import TTOrder.Upper.Sides.Laminar
 public import TTOrder.Upper.Count.Branch
 public import TTOrder.Algebra.Module
 public import TTOrder.Algebra.Example
+public import TTOrder.Algebra.Switch
+public import TTOrder.Cost.Oracle.Sparse
+public import TTOrder.Cost.Oracle.Sweep

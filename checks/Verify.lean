@@ -1665,3 +1665,85 @@ import TTOrder
 #print axioms TTOrder.SwitchExample.switch_fits
 #check TTOrder.switch_example
 #print axioms TTOrder.switch_example
+
+-- TTOrder.Algebra.Switch
+#check TTOrder.no_backward_span
+#print axioms TTOrder.no_backward_span
+#check TTOrder.Frozen.fixMiddle_mem
+#print axioms TTOrder.Frozen.fixMiddle_mem
+#check TTOrder.Frozen.backwards_action
+#print axioms TTOrder.Frozen.backwards_action
+#check TTOrder.Frozen.backwards_span
+#print axioms TTOrder.Frozen.backwards_span
+#check TTOrder.one_switch
+#print axioms TTOrder.one_switch
+#check TTOrder.regular_persists
+#print axioms TTOrder.regular_persists
+#check TTOrder.Frozen.matching_switch
+#print axioms TTOrder.Frozen.matching_switch
+#check TTOrder.Product.Placement.nested_switch
+#print axioms TTOrder.Product.Placement.nested_switch
+#check TTOrder.Product.Placement.nested_regular
+#print axioms TTOrder.Product.Placement.nested_regular
+
+-- TTOrder.Cost.Oracle.Sparse.Determinant
+#check TTOrder.Oracle.Sparse.used_subset
+#print axioms TTOrder.Oracle.Sparse.used_subset
+#check TTOrder.Oracle.Sparse.group_det
+#print axioms TTOrder.Oracle.Sparse.group_det
+#check TTOrder.Oracle.Sparse.small_support
+#print axioms TTOrder.Oracle.Sparse.small_support
+#check TTOrder.Oracle.sparse_det
+#print axioms TTOrder.Oracle.sparse_det
+
+-- TTOrder.Cost.Oracle.Sparse
+#check TTOrder.Oracle.Sparse.prune_univ
+#print axioms TTOrder.Oracle.Sparse.prune_univ
+#check TTOrder.Oracle.Sparse.prune_retained
+#print axioms TTOrder.Oracle.Sparse.prune_retained
+#check TTOrder.Oracle.Sparse.prune_sum
+#print axioms TTOrder.Oracle.Sparse.prune_sum
+#check TTOrder.Oracle.Sparse.prune_axis
+#print axioms TTOrder.Oracle.Sparse.prune_axis
+#check TTOrder.Oracle.sparse_minor
+#print axioms TTOrder.Oracle.sparse_minor
+#check TTOrder.Oracle.sparse_grid_threshold
+#print axioms TTOrder.Oracle.sparse_grid_threshold
+
+-- TTOrder.Cost.Oracle.Lift
+#check TTOrder.Oracle.lift_width
+#print axioms TTOrder.Oracle.lift_width
+#check TTOrder.Oracle.bundle_nil
+#print axioms TTOrder.Oracle.bundle_nil
+#check TTOrder.Oracle.bundle_cons
+#print axioms TTOrder.Oracle.bundle_cons
+#check TTOrder.Oracle.bundle_det
+#print axioms TTOrder.Oracle.bundle_det
+#check TTOrder.Oracle.bundle_test
+#print axioms TTOrder.Oracle.bundle_test
+
+-- TTOrder.Cost.Oracle.Reduce
+#check TTOrder.Oracle.reduce_exists
+#print axioms TTOrder.Oracle.reduce_exists
+#check TTOrder.Oracle.reduce_subset
+#print axioms TTOrder.Oracle.reduce_subset
+#check TTOrder.Oracle.reduce_size
+#print axioms TTOrder.Oracle.reduce_size
+#check TTOrder.Oracle.reduce_vanish
+#print axioms TTOrder.Oracle.reduce_vanish
+
+-- TTOrder.Cost.Oracle.Sweep
+#check TTOrder.Oracle.mem_expand
+#print axioms TTOrder.Oracle.mem_expand
+#check TTOrder.Oracle.sweep_card
+#print axioms TTOrder.Oracle.sweep_card
+#check TTOrder.Oracle.candidates_card
+#print axioms TTOrder.Oracle.candidates_card
+#check TTOrder.Oracle.bundle_agree
+#print axioms TTOrder.Oracle.bundle_agree
+#check TTOrder.Oracle.sweep_sound
+#print axioms TTOrder.Oracle.sweep_sound
+#check TTOrder.Oracle.sweep_vanish
+#print axioms TTOrder.Oracle.sweep_vanish
+#check TTOrder.Oracle.sweep_nonzero
+#print axioms TTOrder.Oracle.sweep_nonzero
