@@ -1162,6 +1162,18 @@ import TTOrder
 #check TTOrder.Oracle.testMatrix_iff
 #print axioms TTOrder.Oracle.testMatrix_iff
 
+-- TTOrder.Cost.Oracle.Contract
+#check TTOrder.Train.weighted_congr
+#print axioms TTOrder.Train.weighted_congr
+#check TTOrder.Train.weighted_delta
+#print axioms TTOrder.Train.weighted_delta
+#check TTOrder.Train.weighted_expand
+#print axioms TTOrder.Train.weighted_expand
+#check TTOrder.Oracle.scalar_expand
+#print axioms TTOrder.Oracle.scalar_expand
+#check TTOrder.Oracle.weighted_eval
+#print axioms TTOrder.Oracle.weighted_eval
+
 -- TTOrder.Cost.Oracle.Capped
 #check TTOrder.capTest_map
 #print axioms TTOrder.capTest_map
@@ -1179,3 +1191,135 @@ import TTOrder
 #print axioms TTOrder.components_map
 #check TTOrder.components_descend
 #print axioms TTOrder.components_descend
+
+-- TTOrder.Algebra.Product.Pivot
+#check TTOrder.Product.splice_self
+#print axioms TTOrder.Product.splice_self
+#check TTOrder.Product.pivot_of_base
+#print axioms TTOrder.Product.pivot_of_base
+#check TTOrder.Product.pivot_of_partial
+#print axioms TTOrder.Product.pivot_of_partial
+#check TTOrder.Product.Pivot.unit_det
+#print axioms TTOrder.Product.Pivot.unit_det
+#check TTOrder.Product.Pivot.normalized
+#print axioms TTOrder.Product.Pivot.normalized
+#check TTOrder.Product.Pivot.factor_base
+#print axioms TTOrder.Product.Pivot.factor_base
+#check TTOrder.Product.Pivot.congr_A
+#print axioms TTOrder.Product.Pivot.congr_A
+#check TTOrder.Product.Pivot.congr_F
+#print axioms TTOrder.Product.Pivot.congr_F
+#check TTOrder.Product.Pivot.congr_factor
+#print axioms TTOrder.Product.Pivot.congr_factor
+#check TTOrder.Product.Pivot.split_eval
+#print axioms TTOrder.Product.Pivot.split_eval
+#check TTOrder.Product.Pivot.split_A
+#print axioms TTOrder.Product.Pivot.split_A
+#check TTOrder.Product.Pivot.split_F
+#print axioms TTOrder.Product.Pivot.split_F
+#check TTOrder.Product.Pivot.restore
+#print axioms TTOrder.Product.Pivot.restore
+#check TTOrder.Product.Pivot.U_pivot
+#print axioms TTOrder.Product.Pivot.U_pivot
+#check TTOrder.Product.Pivot.W_pivot
+#print axioms TTOrder.Product.Pivot.W_pivot
+#check TTOrder.Product.Pivot.rank_U
+#print axioms TTOrder.Product.Pivot.rank_U
+#check TTOrder.Product.Pivot.rank_W
+#print axioms TTOrder.Product.Pivot.rank_W
+#check TTOrder.Product.Pivot.separate
+#print axioms TTOrder.Product.Pivot.separate
+
+-- TTOrder.Algebra.Product.Factors
+#check TTOrder.Product.Pivot.isolate
+#print axioms TTOrder.Product.Pivot.isolate
+#check TTOrder.Product.Pivot.extract
+#print axioms TTOrder.Product.Pivot.extract
+#check TTOrder.Product.Pivot.commute
+#print axioms TTOrder.Product.Pivot.commute
+#check TTOrder.Product.Pivot.factor_mem
+#print axioms TTOrder.Product.Pivot.factor_mem
+#check TTOrder.Product.Pivot.identity_mem
+#print axioms TTOrder.Product.Pivot.identity_mem
+#check TTOrder.Product.Pivot.commute_space
+#print axioms TTOrder.Product.Pivot.commute_space
+#check TTOrder.Product.Pivot.product
+#print axioms TTOrder.Product.Pivot.product
+#check TTOrder.Product.Pivot.representation
+#print axioms TTOrder.Product.Pivot.representation
+
+-- TTOrder.Algebra.Open.Observe
+#check TTOrder.Product.observe_sub
+#print axioms TTOrder.Product.observe_sub
+#check TTOrder.Product.observe_coordinate
+#print axioms TTOrder.Product.observe_coordinate
+#check TTOrder.Product.observe_contract
+#print axioms TTOrder.Product.observe_contract
+#check TTOrder.Product.observe_poly
+#print axioms TTOrder.Product.observe_poly
+#check TTOrder.Product.simultaneous
+#print axioms TTOrder.Product.simultaneous
+
+-- TTOrder.Algebra.Open.Diagonal
+#check TTOrder.shared_pivot_bound
+#print axioms TTOrder.shared_pivot_bound
+#check TTOrder.perturbed_diagonal_bound
+#print axioms TTOrder.perturbed_diagonal_bound
+
+-- TTOrder.Algebra.Open.Compression
+#check TTOrder.Product.splice_rank
+#print axioms TTOrder.Product.splice_rank
+#check TTOrder.Product.Pivot.value_sub
+#print axioms TTOrder.Product.Pivot.value_sub
+#check TTOrder.Product.Pivot.value_family
+#print axioms TTOrder.Product.Pivot.value_family
+#check TTOrder.Product.Pivot.value_rank
+#print axioms TTOrder.Product.Pivot.value_rank
+#check TTOrder.Product.Pivot.background_rank
+#print axioms TTOrder.Product.Pivot.background_rank
+
+-- TTOrder.Algebra.Product.Coefficients
+#check TTOrder.Product.Pivot.expand
+#print axioms TTOrder.Product.Pivot.expand
+#check TTOrder.Product.Pivot.coefficient_span
+#print axioms TTOrder.Product.Pivot.coefficient_span
+
+-- TTOrder.Algebra.Product.Dimension
+#check TTOrder.Product.cut_of_full
+#print axioms TTOrder.Product.cut_of_full
+#check TTOrder.Product.Pivot.tensor_patch
+#print axioms TTOrder.Product.Pivot.tensor_patch
+#check TTOrder.Product.Pivot.block_rank
+#print axioms TTOrder.Product.Pivot.block_rank
+
+-- TTOrder.Algebra.Product.Lift
+#check TTOrder.Product.Pivot.entry_splice
+#print axioms TTOrder.Product.Pivot.entry_splice
+#check TTOrder.Product.Pivot.cut_le_opening
+#print axioms TTOrder.Product.Pivot.cut_le_opening
+#check TTOrder.Product.Pivot.sampled_rank
+#print axioms TTOrder.Product.Pivot.sampled_rank
+#check TTOrder.Product.Pivot.opening_le_cut
+#print axioms TTOrder.Product.Pivot.opening_le_cut
+#check TTOrder.Product.Pivot.opening_rank
+#print axioms TTOrder.Product.Pivot.opening_rank
+
+-- TTOrder.Algebra.Product.Split
+#check TTOrder.Product.Pivot.residual_coordinates
+#print axioms TTOrder.Product.Pivot.residual_coordinates
+#check TTOrder.Product.Pivot.residual
+#print axioms TTOrder.Product.Pivot.residual
+
+-- TTOrder.Algebra.Open.Budget
+#check TTOrder.Product.Pivot.off_diagonal
+#print axioms TTOrder.Product.Pivot.off_diagonal
+#check TTOrder.Product.Pivot.same_block
+#print axioms TTOrder.Product.Pivot.same_block
+#check TTOrder.Product.Pivot.open_budget
+#print axioms TTOrder.Product.Pivot.open_budget
+
+-- TTOrder.Algebra.Open.Count
+#check TTOrder.mem_openBlocks
+#print axioms TTOrder.mem_openBlocks
+#check TTOrder.open_count
+#print axioms TTOrder.open_count
