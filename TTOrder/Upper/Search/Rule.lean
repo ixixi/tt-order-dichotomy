@@ -31,6 +31,14 @@ inductive Rule (T : Tensor K n) (m : Memo I) (J H S : Finset I) (k : ℕ) : Node
       {Y} (hy : Full hf Y) {Z} (hz : Z ∈ F)
       (hmax : ∀ B ∈ F, (below hf m Y B).card ≤ (below hf m Y Z).card) :
       Rule T m J H S k (step (S \ Z) (trials hf (full_covers hf hy) (lists hf m) Z))
+  | restore {L R : Finset I} (hw : Witness T L R S) (hj : J ⊆ L)
+      (hn : Window.NoSingle T J S)
+      {p : Pivot T (outer T L R S) Sᶜ (cutRank T S)} {F A}
+      (hf : UniformFamily p.V (family T L R S) F A) (ha : finrank K A ≤ 3)
+      {Y} (hy : Full hf Y) {Z} (hz : Z ∈ F)
+      (hmax : ∀ B ∈ F, (below hf m Y B).card ≤ (below hf m Y Z).card)
+      {orders} (ho : Short hf orders) :
+      Rule T m J H S k (step (S \ Z) (trials hf (full_covers hf hy) orders Z))
 
 variable [Infinite K]
 
@@ -89,6 +97,9 @@ theorem Rule.sound {a : Node I} (h : Rule T m J H S k a)
       (fun B hb => Window.block_size hw hjl hn B (hf.subset hb)) hf ha)),by simp [stop]⟩
   | remove hw hjl hn hf ha hy hz hmax =>
     exact ⟨delete_largest hf m ht single hw hjl ha hm hn (full_covers hf hy) hz hmax,
+      by simp [step]⟩
+  | restore hw hjl hn hf ha hy hz hmax ho =>
+    exact ⟨delete_with hf m ht single hw hjl ha hm hn (full_covers hf hy) hz hmax _ ho,
       by simp [step]⟩
 
 end TTOrder.Search

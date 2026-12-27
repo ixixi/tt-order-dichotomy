@@ -77,3 +77,8 @@ public import TTOrder.Cost.Queue.Strategy
 public import TTOrder.Cost.Low.Order
 public import TTOrder.Cost.FlatAlgebra
 public import TTOrder.Cost.FlatSelect
+public import TTOrder.Cost.Queue.Rows
+public import TTOrder.Cost.FlatAux
+public import TTOrder.Cost.FlatFactor
+public import TTOrder.Cost.FlatRealize
+public import TTOrder.Cost.FlatChars

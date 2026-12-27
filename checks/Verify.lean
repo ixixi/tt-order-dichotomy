@@ -2333,6 +2333,8 @@ import TTOrder
 #print axioms TTOrder.Search.observed_mono
 #check TTOrder.Search.below_eq
 #print axioms TTOrder.Search.below_eq
+#check TTOrder.Search.delete_with
+#print axioms TTOrder.Search.delete_with
 #check TTOrder.Search.delete_largest
 #print axioms TTOrder.Search.delete_largest
 
@@ -4937,3 +4939,225 @@ import TTOrder
 #print axioms TTOrder.FlatSelect.unkey
 #check TTOrder.FlatSelect.uniform
 #print axioms TTOrder.FlatSelect.uniform
+
+-- TTOrder.Cost.Queue.Rating
+#check TTOrder.Queue.Lists.mem_key
+#print axioms TTOrder.Queue.Lists.mem_key
+#check TTOrder.Queue.Lists.decode
+#print axioms TTOrder.Queue.Lists.decode
+#check TTOrder.Queue.Rated.cmp
+#print axioms TTOrder.Queue.Rated.cmp
+#check TTOrder.Queue.Rated.score_eq
+#print axioms TTOrder.Queue.Rated.score_eq
+#check TTOrder.Queue.Lists.maximizer
+#print axioms TTOrder.Queue.Lists.maximizer
+
+-- TTOrder.Cost.Queue.Restore
+#check TTOrder.Queue.patch_map
+#print axioms TTOrder.Queue.patch_map
+#check TTOrder.Queue.Rated.short
+#print axioms TTOrder.Queue.Rated.short
+#check TTOrder.Queue.Rated.instruction
+#print axioms TTOrder.Queue.Rated.instruction
+
+-- TTOrder.Cost.Queue.Slots
+#check TTOrder.Queue.SlotOk.into
+#print axioms TTOrder.Queue.SlotOk.into
+#check TTOrder.Queue.SlotOk.dual
+#print axioms TTOrder.Queue.SlotOk.dual
+#check TTOrder.Queue.slot_search
+#print axioms TTOrder.Queue.slot_search
+#check TTOrder.Queue.slot_read
+#print axioms TTOrder.Queue.slot_read
+
+-- TTOrder.Cost.Queue.Rows
+#check TTOrder.Queue.rated_three
+#print axioms TTOrder.Queue.rated_three
+#check TTOrder.Queue.rated_two
+#print axioms TTOrder.Queue.rated_two
+
+-- TTOrder.Cost.FlatAux.Layer
+#check TTOrder.FlatAux.layer_eq
+#print axioms TTOrder.FlatAux.layer_eq
+#check TTOrder.FlatAux.ends_eq
+#print axioms TTOrder.FlatAux.ends_eq
+#check TTOrder.FlatAux.close_eq
+#print axioms TTOrder.FlatAux.close_eq
+#check TTOrder.FlatAux.finish_eq
+#print axioms TTOrder.FlatAux.finish_eq
+#check TTOrder.FlatAux.tail_eq
+#print axioms TTOrder.FlatAux.tail_eq
+#check TTOrder.FlatAux.build_eq
+#print axioms TTOrder.FlatAux.build_eq
+
+-- TTOrder.Cost.FlatAux.Transfer
+#check TTOrder.FlatAux.wts_map
+#print axioms TTOrder.FlatAux.wts_map
+#check TTOrder.FlatAux.cov_map
+#print axioms TTOrder.FlatAux.cov_map
+#check TTOrder.FlatAux.value_eq
+#print axioms TTOrder.FlatAux.value_eq
+
+-- TTOrder.Cost.FlatAux.Index
+#check TTOrder.FlatAux.ground
+#print axioms TTOrder.FlatAux.ground
+#check TTOrder.FlatAux.index_name
+#print axioms TTOrder.FlatAux.index_name
+#check TTOrder.FlatAux.goal_eq
+#print axioms TTOrder.FlatAux.goal_eq
+#check TTOrder.FlatAux.start_eq
+#print axioms TTOrder.FlatAux.start_eq
+#check TTOrder.FlatAux.tiles
+#print axioms TTOrder.FlatAux.tiles
+
+-- TTOrder.Cost.FlatAux.Rank
+#check TTOrder.FlatAux.size_pos
+#print axioms TTOrder.FlatAux.size_pos
+#check TTOrder.FlatAux.bounds
+#print axioms TTOrder.FlatAux.bounds
+#check TTOrder.FlatAux.passes_iff
+#print axioms TTOrder.FlatAux.passes_iff
+#check TTOrder.FlatAux.capped_eq
+#print axioms TTOrder.FlatAux.capped_eq
+
+-- TTOrder.Cost.FlatAux
+#check TTOrder.FlatAux.decode_correct
+#print axioms TTOrder.FlatAux.decode_correct
+#check TTOrder.FlatAux.correct_for
+#print axioms TTOrder.FlatAux.correct_for
+#check TTOrder.FlatAux.solve_correct
+#print axioms TTOrder.FlatAux.solve_correct
+
+-- TTOrder.Cost.FlatFactor.Basic
+#check TTOrder.FlatFactor.cell_eq
+#print axioms TTOrder.FlatFactor.cell_eq
+#check TTOrder.FlatFactor.fixed
+#print axioms TTOrder.FlatFactor.fixed
+#check TTOrder.FlatFactor.free
+#print axioms TTOrder.FlatFactor.free
+#check TTOrder.FlatFactor.track_eq
+#print axioms TTOrder.FlatFactor.track_eq
+#check TTOrder.FlatFactor.marked_eq
+#print axioms TTOrder.FlatFactor.marked_eq
+
+-- TTOrder.Cost.FlatFactor.Height
+#check TTOrder.FlatFactor.short_closed
+#print axioms TTOrder.FlatFactor.short_closed
+#check TTOrder.FlatFactor.short_word
+#print axioms TTOrder.FlatFactor.short_word
+#check TTOrder.FlatFactor.closed_trivial
+#print axioms TTOrder.FlatFactor.closed_trivial
+#check TTOrder.FlatFactor.Safe.tail
+#print axioms TTOrder.FlatFactor.Safe.tail
+
+-- TTOrder.Cost.FlatFactor.Sweep
+#check TTOrder.FlatFactor.Positive.cons
+#print axioms TTOrder.FlatFactor.Positive.cons
+#check TTOrder.FlatFactor.Result.train
+#print axioms TTOrder.FlatFactor.Result.train
+#check TTOrder.FlatFactor.advance
+#print axioms TTOrder.FlatFactor.advance
+#check TTOrder.FlatFactor.sweep_spec
+#print axioms TTOrder.FlatFactor.sweep_spec
+
+-- TTOrder.Cost.FlatFactor.Decode
+#check TTOrder.FlatFactor.point_spec
+#print axioms TTOrder.FlatFactor.point_spec
+#check TTOrder.FlatFactor.names_mem
+#print axioms TTOrder.FlatFactor.names_mem
+#check TTOrder.FlatFactor.decode_aux
+#print axioms TTOrder.FlatFactor.decode_aux
+#check TTOrder.FlatFactor.decode_factor
+#print axioms TTOrder.FlatFactor.decode_factor
+#check TTOrder.FlatFactor.run_spec
+#print axioms TTOrder.FlatFactor.run_spec
+
+-- TTOrder.Cost.FlatFactor
+#check TTOrder.FlatFactor.connected_reindex
+#print axioms TTOrder.FlatFactor.connected_reindex
+#check TTOrder.FlatFactor.restore_eq
+#print axioms TTOrder.FlatFactor.restore_eq
+#check TTOrder.FlatFactor.Reencoded.connected
+#print axioms TTOrder.FlatFactor.Reencoded.connected
+
+-- TTOrder.Cost.FlatRealize.Basic
+#check TTOrder.FlatRealize.read_apply
+#print axioms TTOrder.FlatRealize.read_apply
+#check TTOrder.FlatRealize.exists_chart
+#print axioms TTOrder.FlatRealize.exists_chart
+#check TTOrder.FlatRealize.basis_of_list
+#print axioms TTOrder.FlatRealize.basis_of_list
+#check TTOrder.FlatRealize.table_map
+#print axioms TTOrder.FlatRealize.table_map
+#check TTOrder.FlatRealize.inverse_map
+#print axioms TTOrder.FlatRealize.inverse_map
+#check TTOrder.FlatRealize.read_map
+#print axioms TTOrder.FlatRealize.read_map
+#check TTOrder.FlatRealize.read_basis
+#print axioms TTOrder.FlatRealize.read_basis
+
+-- TTOrder.Cost.FlatRealize.Action
+#check TTOrder.FlatRealize.action_eq
+#print axioms TTOrder.FlatRealize.action_eq
+#check TTOrder.FlatRealize.scalar_eq
+#print axioms TTOrder.FlatRealize.scalar_eq
+#check TTOrder.FlatRealize.plus_eq
+#print axioms TTOrder.FlatRealize.plus_eq
+#check TTOrder.FlatRealize.action_map
+#print axioms TTOrder.FlatRealize.action_map
+#check TTOrder.FlatRealize.scalar_map
+#print axioms TTOrder.FlatRealize.scalar_map
+#check TTOrder.FlatRealize.plus_map
+#print axioms TTOrder.FlatRealize.plus_map
+
+-- TTOrder.Cost.FlatRealize.Output
+#check TTOrder.FlatRealize.encode_eq
+#print axioms TTOrder.FlatRealize.encode_eq
+#check TTOrder.FlatRealize.encode_map
+#print axioms TTOrder.FlatRealize.encode_map
+#check TTOrder.FlatRealize.choose_eq
+#print axioms TTOrder.FlatRealize.choose_eq
+#check TTOrder.FlatRealize.choose_basis
+#print axioms TTOrder.FlatRealize.choose_basis
+
+-- TTOrder.Cost.FlatRealize
+#check TTOrder.FlatRealize.regular3_spec
+#print axioms TTOrder.FlatRealize.regular3_spec
+#check TTOrder.FlatRealize.plus2_spec
+#print axioms TTOrder.FlatRealize.plus2_spec
+
+-- TTOrder.Cost.FlatChars.Records
+#check TTOrder.FlatChars.closed_id
+#print axioms TTOrder.FlatChars.closed_id
+#check TTOrder.FlatChars.map_delta
+#print axioms TTOrder.FlatChars.map_delta
+#check TTOrder.FlatChars.map_coord
+#print axioms TTOrder.FlatChars.map_coord
+#check TTOrder.FlatChars.map_poly
+#print axioms TTOrder.FlatChars.map_poly
+#check TTOrder.FlatChars.map_value
+#print axioms TTOrder.FlatChars.map_value
+#check TTOrder.FlatChars.map_root
+#print axioms TTOrder.FlatChars.map_root
+#check TTOrder.FlatChars.eval_perm
+#print axioms TTOrder.FlatChars.eval_perm
+#check TTOrder.FlatChars.records_perm
+#print axioms TTOrder.FlatChars.records_perm
+
+-- TTOrder.Cost.FlatChars.Coeffs
+#check TTOrder.FlatChars.coeffs_eq
+#print axioms TTOrder.FlatChars.coeffs_eq
+#check TTOrder.FlatChars.coeffs_perm
+#print axioms TTOrder.FlatChars.coeffs_perm
+
+-- TTOrder.Cost.FlatChars.Perm
+#check TTOrder.FlatChars.perm_map
+#print axioms TTOrder.FlatChars.perm_map
+
+-- TTOrder.Cost.FlatChars.Polynomial
+#check TTOrder.FlatChars.algebraic
+#print axioms TTOrder.FlatChars.algebraic
+
+-- TTOrder.Cost.FlatChars
+#check TTOrder.FlatChars.closed_ratFunc
+#print axioms TTOrder.FlatChars.closed_ratFunc

@@ -71,9 +71,9 @@ theorem below_eq (hy : Covers hf Y) (hz : Z ∈ F) :
     exact mem_filter.mpr ⟨hτ,observed_mono hf m ht single hw hj ha hm hb hz h τ hr⟩
 
 /-- Any maximizer works, with ties broken before the child is visited. -/
-theorem delete_largest (hn : Window.NoSingle T J S) (hy : Covers hf Y) (hz : Z ∈ F)
+theorem delete_with (hn : Window.NoSingle T J S) (hy : Covers hf Y) (hz : Z ∈ F)
     (hmax : ∀ B ∈ F, (below hf m Y B).card ≤ (below hf m Y Z).card) :
-    Valid (cutRank T) J S (step (S \ Z) (trials hf hy (lists hf m) Z)) := by
+    ∀ orders, Short hf orders → Valid (cutRank T) J S (step (S \ Z) (trials hf hy orders Z)) := by
   have he (B) (hb : B ∈ F) := below_eq hf m ht single hw hj ha hm hy hb
   have hscore := max_score hf ha Z (fun B hb => by
     simpa only [he B hb,he Z hz] using hmax B hb)
@@ -82,10 +82,15 @@ theorem delete_largest (hn : Window.NoSingle T J S) (hy : Covers hf Y) (hz : Z �
     ((dominated_mem ..).mpr ⟨hz,fun _ => id⟩)
     hscore (fun _ h => ((dominated_mem ..).mp h).2)
   obtain ⟨hl,hs,heq,htest⟩ := hr
-  have ho := lists_short hf m ht single hw hj ha hm
+  intro orders ho
   apply step_valid _ hl hs heq.mp
   intro w h
   obtain ⟨hc,hv⟩ := htest Y hy _ ho.1 w h
   exact ⟨hc,fun _ hu => trials_length hf hy ho hz h.length_bound hu,hv⟩
+
+theorem delete_largest (hn : Window.NoSingle T J S) (hy : Covers hf Y) (hz : Z ∈ F)
+    (hmax : ∀ B ∈ F, (below hf m Y B).card ≤ (below hf m Y Z).card) :
+    Valid (cutRank T) J S (step (S \ Z) (trials hf hy (lists hf m) Z)) := by
+  exact delete_with hf m ht single hw hj ha hm hn hy hz hmax _ (lists_short hf m ht single hw hj ha hm)
 
 end TTOrder.Search

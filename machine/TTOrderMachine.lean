@@ -23,3 +23,4 @@ public import TTOrderMachine.GateTime
 public import TTOrderMachine.Low
 public import TTOrderMachine.FlatAlgebra
 public import TTOrderMachine.FlatSelect.Provider
+public import TTOrderMachine.Dichotomy
