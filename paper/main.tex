@@ -37,7 +37,7 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-Given an explicit tensor train, can we permute its physical axes so that every bond has dimension at most a fixed integer $b$? We study exact representations over the rationals and over each fixed finite field. We give a deterministic polynomial-time algorithm for $b\le4$ and an NP-completeness reduction for every fixed $b\ge5$. At five the reduction uses binary axes and deterministic zero-one cores of width six. The algorithm groups cuts by small rank witnesses. Many maximal blocks yield a commutative algebra, and a rank budget of four restricts the faithful representations seen during a block crossing to dimension at most three. We classify these representations over arbitrary fields and use the classification to restore a deleted block even when the representation changes. The lower bound encodes packing constraints by three matchings with two encoded endpoints.
+Given an explicit tensor train, can we permute its physical axes so that every bond in a new representation has dimension at most a fixed integer $b$? We study exact representations over the rationals and over each fixed finite field. We propose a deterministic polynomial-time algorithm for $1\le b\le4$ and an NP-completeness proof for every fixed $b\ge5$. The algorithm groups cuts by small rank witnesses. From a large family of independently movable blocks we extract a subfamily whose actions generate a commutative algebra. A rank budget of four restricts the faithful representations seen during a block crossing to dimension at most three. We classify these representations over arbitrary fields and use the classification to restore a deleted block even when the representation changes. For the lower bound, three matchings encode a packing problem. At $b=5$ the resulting binary train has deterministic zero-one cores of width six. Its optimum is five or six according to whether a packing exists.
 \end{abstract}
 \section{Which order gives a small tensor train?}
 For a finite set $V$ of $d\ge1$ physical axes of positive dimensions $n_i$, write $r(S)$ for the rank over the coefficient field $K$ of the matrix of $T$ with rows indexed by $S$ and columns by $V\setminus S$. For an order $\pi$ let $P_j$ be its first $j$ axes. Put
@@ -50,35 +50,55 @@ Number the axes $1,\ldots,d$ in the supplied order. An open-boundary tensor trai
 \]
 The decision problem $\TT_b$ asks whether $w(T)\le b$. A permutation moves whole axes. All equalities are exact.
 
-Encode $d$ and the dimensions by self-delimiting binary integers, followed by the core entries in order. Use the same integer code for rational numerators and nonzero denominators. Over a fixed finite field use a fixed-length code for each element. With input length $N$ bits and $W=\max_i w_i$, explicit listing gives $d,n_i,W\le N$. Reject malformed inputs. Before allocating or scanning a declared array, check by binary arithmetic that its entry count fits in the remaining bit length.
-
 \begin{theorem}[Fixed thresholds]\label{thm:main}
 For $K=\mathbb Q$ or any fixed finite field and every fixed positive integer $b$, the following hold.
 \begin{enumerate}
 \item If $b\le4$, then $\TT_b\in\PP$. On acceptance one can output an order and a TT of width at most $b$ in that order in deterministic polynomial time.
-\item If $b\ge5$, then $\TT_b$ is $\NP$-complete. At $b=5$ the reduction produces binary trains of maximum bond dimension six with zero-one entries in both the tensor and its cores. Each physical slice has at most one $1$ per row. The input order has exact maximum rank six. The two cases produced have optimum five and six.
+\item If $b\ge5$, then $\TT_b$ is $\NP$-complete. The reduction uses physical dimension $b-3$. In the supplied order the maximum cut rank and maximum bond dimension are both $b+1$, attained at the fourteenth cut. The trains produced have optimum $b$ on yes instances and $b+1$ on no instances. At $b=5$ the axes are binary, the tensor and cores have zero-one entries, and each physical slice has at most one $1$ per row.
 \end{enumerate}
 \end{theorem}
 
 \paragraph{Scope.}
-For a fixed order the ranks give the minimal bond dimensions for nonzero tensors \cite{oseledets}. We recall the algebraic construction below. The zero tensor has a width-one realization. Dense array input changes the complexity measure. After ignoring singleton axes, $2^d$ is at most the number of listed entries, so subset dynamic programming is polynomial in that input size. The lower bound here concerns explicit TT input. For $b>5$ our extension uses physical dimension $b-3$.
+The rank gap in the reduction holds over every field. If the constructed tensor has an order of width $b$ over one field, a packing gives a single order of width $b$ over every field.
+
+\paragraph{Input encoding.}
+Encode $d$ and the dimensions by self-delimiting binary integers, followed by the core entries in order. Use the same integer code for rational numerators and nonzero denominators. Over a fixed finite field use a fixed-length code for each element. With input length $N$ bits and $W=\max_i w_i$, explicit listing gives $d,n_i,W\le N$. Reject malformed inputs. Before allocating or scanning a declared array, check by binary arithmetic that its entry count fits in the remaining bit length.
+
+For a fixed order the ranks give the minimal bond dimensions for nonzero tensors \cite{oseledets}. We recall the algebraic construction below. The zero tensor has a width-one realization. Dense array input changes the complexity measure. After ignoring singleton axes, $2^d$ is at most the number of listed entries, so subset dynamic programming is polynomial in that input size. The lower bound here concerns explicit TT input.
 
 \paragraph{Relation to algebraic branching programs.}
 Giving each physical slice $j$ weight $x_i^j$, starting at $j=0$, identifies the tensor with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. In particular the binary case is multilinear. Bhargava, Dutta, Ghosh and Tengse \cite{bdgt} study order finding with a width parameter and obtain hardness and generic algorithms. Ramya and Shastri \cite{rs} obtain, among other results, hardness for quadratic forms and approximation hardness for circuit input. Fixing the polynomial degree and fixing the target width are different restrictions. The question here fixes the target width and allows arbitrary coefficients subject to the TT encoding.
 
 \paragraph{Road map.}
-A cut of rank at most four has a small witness of its rank as a lower bound. Once it is fixed, all cuts attaining this bound are described by implications. This leaves a problem when many groups of axes can independently move as a whole. A path still has to cross their interiors. Sections~\ref{sec:product}--\ref{sec:repair} explain how to restore an omitted group to an arbitrary path. The lower bound in Section~\ref{sec:hard} is independent of that argument.
+A cut of rank at most four has a small witness certifying a matching lower bound. Once the witness is fixed, implications describe all cuts attaining this bound. A difficulty arises when many groups of axes can independently move as a whole. A path still has to cross their interiors. Sections~\ref{sec:product}--\ref{sec:repair} explain how to restore an omitted group to an arbitrary path. The lower bound in Section~\ref{sec:hard} is independent of that argument.
+
+\paragraph{Verification status.}
+The accompanying Lean development covers the rank witnesses, the search within the intervals of Proposition~\ref{prop:high}, and the rank gap for the trains constructed from unary inputs. Formal verification of Theorem~\ref{thm:main} remains incomplete. The coefficient computations on compressed inputs, the general deletion and repair argument, the full recursive search and the bit complexity bounds still require formal proofs.
 
 \section{Computing ranks on a compressed input}\label{sec:oracle}
-Let $h(L,R)$, for disjoint $L,R$, denote the rank after contracting each other axis against its own vector of independent indeterminates, over the rational function field. The vectors act as covectors on physical indices. We have $h(\varnothing,\varnothing)=1$ for a nonzero tensor. The function is nondecreasing in either argument and $h(L,R)\le r(S)$ whenever $L\subseteq S\subseteq R\compl$. We use generic evaluations on an infinite extension for proofs. Computations require only small extensions.
+For disjoint $L,R\subseteq V$, let $M_{L,R}(z)$ be the $L$-by-$R$ matrix obtained by contracting every other axis $i$ against a covector $z_i$. Use an independent indeterminate for each coordinate of each covector. Define the \emph{generic rank} $h(L,R)$ to be the rank of $M_{L,R}(z)$ over the rational function field $K(z)$. Enlarging either group cannot decrease $h$, since contraction on a row or column axis cannot increase rank. Thus
+\[
+ h(L,R)\le h(S,S\compl)=r(S)\qquad (L\subseteq S\subseteq R\compl).
+\]
+For $T\ne0$ we have $h(\varnothing,\varnothing)=1$.
+
+Over an extension $E$ of $K$, let $h_E(L,R)$ be the maximum rank at evaluations with coordinates in $E$. This equals $h(L,R)$ for infinite $E$, since a nonzero minor polynomial has a nonzero evaluation. Over $\mathbb F_2$, for example, $\operatorname{diag}(u,v,u+v)$ has generic rank three but maximum evaluated rank two. Ordinary cut ranks are unchanged by any field extension.
+
+For a fixed threshold $j\ge1$, any $j+1$ distinct scalars in $E$ suffice to test $h(L,R)\ge j$. If $h(L,R)\ge j$, some $j\times j$ minor is nonzero at a point over an infinite extension of $E$. Vary one scalar coordinate. The matrix is affine in that coordinate, so the minor has degree at most $j$. One of the $j+1$ values preserves nonvanishing. Repeat with the previous choices fixed. The resulting minor is nonzero over $E$. The converse follows by specialization. Thus
+\[
+ \min(h_E(L,R),b+1)=\min(h(L,R),b+1)\qquad (|E|\ge b+2).
+\]
+In particular, six available scalars suffice for the width-four tests below.
 
 \begin{lemma}[Compressed rank tests]\label{lem:oracle}
-For fixed $j$, the test $h(L,R)\ge j$ and the extraction of witnessing evaluations on acceptance take deterministic polynomial time.
+For fixed $j\ge1$, one can test $h(L,R)\ge j$ and, on acceptance, find witnessing product evaluations in deterministic polynomial time.
 \end{lemma}
 \begin{proof}
-Give the left and right groups $j$ separate product evaluations each. Use the same outside variables in all entries of the resulting $j$ by $j$ matrix. Its determinant is formally nonzero exactly when the test succeeds, since coordinate covectors can select any minor. Expand the determinant. Each term uses $j$ copies of the same train in the same order, so taking Kronecker products at each layer and a signed direct sum gives width at most $j!W^j$, where $W$ is the largest input bond. The degree in the whole variable group of a layer is at most $j$. Collect equal commutative monomials within each layer before continuing. Layer $i$ has at most $j n_i$ variables and $O_j((1+n_i)^j)$ monomials.
+Write $M=M_{L,R}(z)$. Form a $j\times j$ matrix $PMQ^\top$, where each row of $P$ is a product of covectors on $L$ and each row of $Q$ a product of covectors on $R$. Give these rows separate variables. All entries share the same outside evaluation $z$. The determinant is formally nonzero exactly when $h(L,R)\ge j$, by the rank bound for a product and the fact that coordinate covectors select any minor.
 
-Starting from the initial row, retain a basis of all coefficient rows of the current prefix. Multiply by each coefficient matrix of the next layer and retain a new basis. This is exact because different layers have disjoint variable groups. The final span is nonzero precisely when the determinant is. Assign one scalar variable at a time, retaining formal nonvanishing. Among $j+1$ distinct values some value works. Use $0,\ldots,j$ over the rationals or a constant degree extension of a small field if needed.
+Each entry uses the input train with layer $i$ replaced by $\sum_v u_i(v)G_i[v]$ for the appropriate covector $u_i$. Each determinant term uses $j$ copies in the same order, so take their Kronecker product at every layer. Combine the $j!$ terms in a direct sum with a common source and sink, starting each term with its sign and summing at the sink. The width is at most $j!W^j$. Layer $i$ has at most $j n_i$ variables and total degree at most $j$. Collect equal commutative monomials there, giving $O_j((1+n_i)^j)$ coefficient matrices.
+
+Starting from the initial row, retain a basis of the coefficient rows of the current prefix. Multiply each basis row by every coefficient matrix of the next layer and select a new basis. Different layers have disjoint variable groups, so these products span precisely the next coefficient rows. The final span is nonzero precisely when the signed sum has a nonzero coefficient after cancellation. To find a witness, specialize at most $j\sum_i n_i$ variables one at a time. Rerun the test for at most $j+1$ values per variable to preserve formal nonvanishing, using the same degree bound as above. Use $0,\ldots,j$ over the rationals or a fixed extension of a finite field with enough elements.
 
 Over the rationals clear denominators per layer. Retain independent original rows, doing elimination on copies. Products have polynomial bit length by summing the bit lengths of layer bounds and the logarithm of the number of paths. Elimination entries can be computed by fraction-free elimination or ratios of minors of polynomial size. For a bounded extension use the multiplication table of a fixed-size basis and clear the denominators of its structure constants as well.
 \end{proof}
@@ -105,30 +125,41 @@ Hence a width-four algorithm suffices for all smaller positive bounds by taking 
 In the upper bound assume $T\ne0$. A good cut has rank at most four. An interval $(J,H)$ has initial left set $J$, final left set $H\compl$, and $J\cap H=\varnothing$. A path adds one axis per step and visits good cuts only. The full problem has $J=H=\varnothing$. We write $S+i$ for $S\cup\{i\}$.
 
 \begin{lemma}[Local detection]\label{lem:local}
-Suppose $h(L,R)=k$. If adding disjoint new sets $I,J'$ on the left and right increases the rank, adding at most one axis from each of them already increases it.
+Suppose $L\subseteq A$, $R\subseteq B$ and $A\cap B=\varnothing$. If $h(A,B)>h(L,R)$, adding at most one axis from $A\setminus L$ on the left and at most one from $B\setminus R$ on the right already increases the rank.
 \end{lemma}
 \begin{proof}
-Contract unused axes formally into the ground field. Suppose no small addition works. Write $F(x,y)$ for the $L$-by-$R$ matrix after product evaluations $x,y$ of $I,J'$. Choose a generically invertible minor $W=F_{a,b}$ of size $k$. Over an infinite extension choose a basis of covectors on every added axis such that $W$ is invertible on the entire grid of basis choices. This is possible because the product of the basis determinants and the finitely many pivot determinants is a nonzero polynomial. Every small opening has rank at most $k$ at every specialization.
+Work over an infinite extension. Put $k=h(L,R)$ and suppose that every such small enlargement has rank at most $k$. Choose product evaluations $z,w$ attaining $h(L,R),h(A,B)$, respectively. For each pair of coordinate tuples $x$ on $A$ and $y$ on $B$, replace $w_i$ on $A$ and $B$ by the coordinate covectors selecting $x_i$ and $y_i$, respectively. Denote the resulting family by $w^{xy}$. With a single scalar parameter $t$, set
+\[
+ F_t(x,y)=M_{L,R}\bigl((1-t)z+t w^{xy}\bigr),\qquad
+ M_t(x,y)=F_t(x,y)_{x|_L,\,y|_R}.
+\]
+The interpolation acts on each covector separately, including those outside $A\cup B$. At $t=0$ all blocks $F_0(x,y)$ have a common invertible pivot of size $k$, with row and column lists $a,b$. At $t=1$ the matrix $M_1$ equals $M_{A,B}(w)$. Multiply the pivot determinants for all blocks by a minor of $M_t$ attaining the rank of $M_1$ at $t=1$. Each factor is a nonzero polynomial in $t$. Choose a value where the product is nonzero. Then $\rk M_t\ge h(A,B)$ and every $W(x,y)=F_t(x,y)_{a,b}$ is invertible. Only the proof uses this simultaneous choice. The algorithm never constructs the grid.
 
-On this grid $F=U W Z$ with $U=F_{:,b}W^{-1}$ and $Z=W^{-1}F_{a,:}$. Changing one right coordinate leaves the column space unchanged, since the matrix opening that coordinate has rank $k$. The normalization on $a$ makes $U$ independent of $y$. Likewise $Z$ is independent of $x$. When $x,x'$ and $y,y'$ each differ at one coordinate, the four pivots form a two-by-two block matrix of rank $k$ by the two-axis test. Eliminating one pivot gives
+Write $F=F_t$. Call $x,x'$ adjacent if they differ on at most one axis of $A\setminus L$, allowing arbitrary changes on $L$. Define adjacency for $y,y'$ likewise. For adjacent pairs, the four blocks
 \[
- W(x',y)W(x,y)^{-1}=W(x',y')W(x,y')^{-1}.
+ \begin{pmatrix} F(x,y)&F(x,y')\\ F(x',y)&F(x',y') \end{pmatrix}
 \]
-Thus the ratio on the left is independent of all of $y$. Multiplying along a grid path starting at $x^0$ gives, for a fixed $y^0$,
+together have rank at most $k$. Indeed, leave the changed axes outside $L,R$ open on their respective sides. All other contracted covectors agree, so each block comes from the same small enlargement by a left map depending only on the row tuple and a right map depending only on the column tuple. Eliminating the pivot in the first block gives
 \[
- F(x,y)=F_{:,b}(x,y^0)\, W(x^0,y^0)^{-1}\, F_{a,:}(x^0,y).
+ F(x',y')=F(x',y)_{:,b}\,W(x,y)^{-1}\,F(x,y')_{a,:}.
 \]
-The same formula holds with a singleton grid on one side. The full matrix on product bases therefore has rank at most $k$, proving the contrapositive.
+This identity extends to arbitrary pairs. First iterate along a path from $y$ to $y'$ with $x,x'$ adjacent, restricting to columns $b$ at intermediate steps to cancel the pivots. Then iterate from $x$ to $x'$ using rows $a$. Both grids are connected by single-coordinate changes, and a point is adjacent to itself. Fixing $x,y$ and selecting row $x'|_L$ and column $y'|_R$ now factors $M_t$ through dimension $k$. Hence $h(A,B)\le k$, as required.
 \end{proof}
 
 \begin{lemma}[Components]\label{lem:components}
-The graph joining $i,j$ when $h(\{i\},\{j\})\ge2$ is a disjoint union of cliques. Its components give independent tensor factors.
+The graph joining distinct $i,j$ when $h(\{i\},\{j\})\ge2$ is a disjoint union of cliques. Its components give independent tensor factors.
 \end{lemma}
 \begin{proof}
-If $i,j$ are not joined, leave a third axis $\ell$ open and contract all other axes generically. Varying the covector on $\ell$ gives a space of matrices of rank at most one. Such a space has a common column line or a common row line. Fix a nonzero $uv^\top$. Every other rank-one matrix must share its column or row line, since otherwise their sum has rank two. Two matrices departing on opposite sides would again have sum of rank two. A common column line implies $h(\{i\},\{\ell\})=1$ upon contracting $j$, and a common row line gives the corresponding assertion for $j$. This proves transitivity. Apply Lemma~\ref{lem:local} from empty sides across a component and its complement to get cut rank one. Splitting off a rank-one cut gives a product, and generic contraction of the other factor multiplies by a nonzero scalar. Repeat on the remainder.
+Suppose $i,j$ are distinct and not joined. Leave a third axis $\ell$ open with them and contract all other axes over an infinite extension so as to attain both $h(\{i\},\{j,\ell\})$ and $h(\{j\},\{i,\ell\})$. This is possible by taking the product of two nonzero minor polynomials. Varying the covector on $\ell$ gives a space of matrices of rank at most one. Fix a nonzero $uv^\top$ in this space. Every other rank-one matrix must share its column or row line, since otherwise their sum has rank two. If one matrix shared only the column line and another only the row line, their sum would have rank two. A common column line gives $h(\{i\},\{j,\ell\})=1$, and a common row line gives the corresponding equality for $j$. Thus $i,j$ have no common neighbor, proving the clique assertion.
+
+Across a component $C$ and its complement, Lemma~\ref{lem:local} applied from empty groups gives $r(C)=1$. Indeed, each two-axis test across the partition has rank one, as does each one-sided test. At any entry $T(a)\ne0$ the rank-one identity splits off $C$. Repeating for all components and taking ranks of Kronecker products gives
+\[
+ T(x)=T(a)\prod_C\frac{T(x_C,a_{C\compl})}{T(a)},\qquad
+ r(P)=\prod_C r(P\cap C).
+\]
 \end{proof}
 
-Use the coordinates of one nonzero entry outside each component to extract it up to scaling. Recover this entry by retaining original paths in a coefficient-span computation. Cut ranks multiply across factors. Restricting a path to each factor is necessary and concatenating their paths suffices. Henceforth work in one component, where $h(B,D)\ge2$ for nonempty disjoint groups.
+To find $a$, sweep the input train with all physical values allowed, retaining with each independent row the sequence of physical values producing it. A nonzero final row gives a nonzero tensor entry, including the sum over all internal states. Pinning the axes outside $C$ to $a_{C\compl}$ gives a factor over $K$. Its generic ranks for groups inside $C$ agree with those of $T$, since the other factors contract generically to nonzero scalars. The graph itself requires only the threshold $j=2$, so three distinct evaluation scalars suffice. For any positive width bound, a successful order restricts to one on each factor, and successful factor orders can be concatenated in any order. Henceforth work in one component. For nonempty disjoint groups $L,R$ in it, $h(L,R)\ge2$ by the clique property and monotonicity.
 
 \begin{lemma}[Projection]\label{lem:proj}
 For $Y\subseteq X$, if $h(Y,X\compl)=r(Y)$, then $r(P\cap Y)\le r(P)$ for every $P\subseteq X$.
@@ -137,35 +168,56 @@ For $Y\subseteq X$, if $h(Y,X\compl)=r(Y)$, then $r(P\cap Y)\le r(P)$ for every 
 Contract $X\setminus Y$ generically. The support on $Y$, namely the column space with $Y$ as row side, can only shrink and has unchanged dimension. The support on any subset of $Y$ is obtained by taking the span of all further contractions of this same space. Consequently its rank is unchanged. Contracting on both sides of $P$ yields the assertion.
 \end{proof}
 
-For a good target $S$, if $i\in S\setminus J$, $Y=S\setminus\{i\}$ is good and satisfies the lemma with $X=S$, reachability of $S$ and $Y$ is equivalent. Delete $i$ from a path in one direction and append it in the other.
+Let $S$ be a good target and $i\in S\setminus J$. If $Y=S\setminus\{i\}$ is good and $h(Y,S\compl)=r(Y)$, then $S$ and $Y$ have equivalent reachability from $J$. Delete $i$ from a path in one direction and append it in the other.
 
 \paragraph{Implications.}\label{par:imp}
-Starting from $J,H$, use Lemma~\ref{lem:local} to find $L\subseteq S,R\subseteq S\compl$ with $h(L,R)=r(S)=k$. Each gain costs at most one new axis per side, hence at most three extras per side. Set $B=V\setminus(L\cup R)$. For $i\in B$, force $i$ right if $h(L+i,R)>k$ and left if $h(L,R+i)>k$. On \emph{all} ordered pairs of distinct axes in $B$, including those already forced, draw the arrows
+Fix a target $J\subseteq S\subseteq H\compl$ with $r(S)=k\le4$. Starting from $J,H$, apply Lemma~\ref{lem:local} toward $S,S\compl$ until we obtain $J\subseteq L\subseteq S$ and $H\subseteq R\subseteq S\compl$ with $h(L,R)=k$. Each gain costs at most one axis per side. Since $h(J,H)\ge1$, we add at most three per side. Set $B=V\setminus(L\cup R)$. For $i\in B$, force $i$ right if $h(L+i,R)>k$ and left if $h(L,R+i)>k$. On \emph{all} ordered pairs of distinct axes in $B$, including those already forced, draw the arrows
 \[
  i\longrightarrow j\quad\text{if}\quad h(L+i,R+j)>k .
 \]
 An arrow requires $j$ on the left whenever $i$ is on the left. Among cuts between $L$ and $R\compl$, these rules characterize rank $k$ by monotonicity and Lemma~\ref{lem:local}.
 
-Propagate forced left choices along arrows and forced right choices against arrows until stable. Restrict to the free axes and collapse the strongly connected components into blocks. Among the blocks placed left call one maximal if no other selected block requires it. These maximal blocks determine the entire selection by closure. Any subcollection of them may be removed together while preserving the witness and rank. If no single-axis projection applies, all these blocks have at least two axes.
+Propagate forced left choices along arrows and forced right choices against arrows until stable. Restrict to the free axes and collapse strongly connected components into blocks. Among blocks placed left, call one maximal if no other selected block requires it. The forced left axes and the closure of the selected maximal blocks recover the selection in $B$. Removing any subcollection of these maximal blocks from $S$ preserves all implications. The resulting set $Y$ satisfies
+\[
+ k=h(L,R)\le h(Y,S\compl)\le r(Y)=k.
+\]
+Thus Lemma~\ref{lem:proj} projects any path to $S$ onto one to $Y$. For a single deleted axis, appending it reverses the reduction. If no such single-axis projection applies, every selected maximal block has at least two axes.
 
-\subsection{An interval of minimum rank three}
-The next result also applies to auxiliary tensors which need not be single components.
+\subsection{Intervals with a rank lower bound of three}
+The next lemma applies over any field and also covers auxiliary tensors with several components. A single product evaluation suffices.
+
 \begin{lemma}[Crossing]\label{lem:high}
-Suppose $h(J,H)\ge3$. For good sets $X,Y$ in this interval put $p=r(X),q=r(Y),b'=r(X\cap Y),e=r(X\cup Y)$. If $p=3$, then $e\le q$ with equality only if $b'=3$. If $b'\ge4$, then $e\le4$.
+For cuts $X,Y$, put $B=X\cap Y$, $A=X\setminus Y$, $C=Y\setminus X$, $D=(X\cup Y)\compl$ and write
+\[
+ p=r(X),\qquad q=r(Y),\qquad b'=r(B),\qquad e=r(X\cup Y).
+\]
+Let $k\ge0$ be an integer. Suppose some product covectors $\alpha,\gamma$ on $A,C$ give a $B$-by-$D$ matrix $\alpha\gamma T$ of rank at least $k$, possibly over an extension field.
+\begin{enumerate}
+\item If $p\le k$, then $e\le q$, with equality only if $b'=k$. There is no upper bound on $q$ in this hypothesis.
+\item If $p,q\le k+1$ and $b'>k$, then $e\le k+1$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-The nested cases are immediate. Write $B=X\cap Y$, $A=X\setminus Y$, $C=Y\setminus X$, $D=(X\cup Y)\compl$. Write $U,W$ for the supports on $AB,BC$, identifying letters with coordinate spaces when convenient. Let $\alpha,\gamma$ be generic product covectors on $A,C$. The $B$-by-$D$ rank of $\alpha\gamma T$ is at least three. When $p=3$, $\alpha$ acts injectively on $U$. The $D$ support of $\alpha T$ still has dimension $e$ and its opposite support lies in $W$. Equality $e=q$ implies $W\subseteq\alpha(U)\otimes C$, so $b'=3$.
+Work over the field of the evaluation. Write $U,W$ for the supports on $AB,BC$, identifying groups of axes with their coordinate spaces. The images $\alpha(U),\gamma(W)$ in $B$ have dimension at least $k$ since each contains the $B$ support of $\alpha\gamma T$. If $p\le k$, then $\alpha$ is injective on $U$. Thus $\alpha T$ retains the full $D$ support of dimension $e$. Its opposite support on $BC$ lies in $W$, giving $e\le q$. Equality forces that support to be $W$, so $W\subseteq\alpha(U)\otimes C$. The original $B$ support then has dimension at most $k$, and the common evaluation gives $b'\ge k$.
 
-Suppose now $b'\ge4,e\ge5$. By symmetry $p=q=4$. Neither contraction on $U,W$ can be injective, so both images have dimension three. The $BC$ support of $\alpha T$ lies in $W\cap(\alpha(U)\otimes C)$, a proper subspace of $W$ since $b'\ge4$. Its dimension is at most three. The symmetric statement holds for $\gamma T$. Both $D$ supports thus coincide with the same three-dimensional support $D_0$ of $\alpha\gamma T$. Quotient $D$ by $D_0$. The new tensor has last support dimension $e-3\ge2$, yet both $AB$ and $BC$ supports lie in the respective one-dimensional kernels. Splitting off the rank-one $AB$ cut writes it as $u_{AB}\otimes v_{C,D/D_0}$. Its $BC$ rank is the product of the $B$ rank of $u$ and the last rank of $v$, at least two, a contradiction.
+For the second assertion suppose $e\ge k+2$. Neither contraction on $U,W$ can be injective, since either would preserve the $D$ support and give $e\le k+1$. Hence $p=q=k+1$ and both images have dimension $k$. The $BC$ support of $\alpha T$ lies in $W\cap(\alpha(U)\otimes C)$, a proper subspace of $W$ since $b'>k$. Its dimension is at most $k$. The symmetric statement holds for $\gamma T$. Both $D$ supports contain the $D$ support $D_0$ of $\alpha\gamma T$, so all three coincide and have dimension $k$.
+
+Quotient $D$ by $D_0$. The new tensor has last support dimension $e-k\ge2$, yet its $AB$ and $BC$ supports lie in the respective one-dimensional kernels. Splitting off the rank-one $AB$ cut writes it as $u_{AB}\otimes v_{C,D/D_0}$. Its $BC$ rank is the product of the $B$ rank of $u$ and the last rank of $v$, at least two, a contradiction.
 \end{proof}
 
 \begin{proposition}[High intervals]\label{prop:high}
-With good endpoints and $h(J,H)\ge3$, the interval can be solved in $O(d^4)$ rank tests.
+Suppose $h(J,H)\ge3$. Put $G=H\compl$ and $m=|G\setminus J|$. A deterministic search returns a good path from $J$ to $G$ or reports that none exists, using at most $m^4+1$ queries of the form $\min(r(P),5)$.
 \end{proposition}
 \begin{proof}
-From any reachable rank-three set, union with every set of an existing solution gives a continuation by Lemma~\ref{lem:high}, after deleting repetitions. At a rank-four set $P$ having a continuation, any good step $P+z$ works. If it has rank four, add $z$ to successive sets of the continuation. Before $z$ occurs and while $r(Q)=4$, the intersection of $Q+z$ and the next set $Q+y$ is $Q$, so the union is good. If a rank-three set $X$ occurs before $z$, then $r(X+z)=3$ by applying the equality clause to $X,P+z$, whose intersection is $P$. Thus one can continue from there.
+For any two cuts in the interval we have $h(X\cap Y,(X\cup Y)\compl)\ge3$ by monotonicity. Thus Lemma~\ref{lem:high} applies with $k=3$, and every cut has rank at least three.
 
-At rank three take an immediate rank-three step if available. Otherwise try each possible rank-four step and proceed greedily through rank four until the next rank three or the target. A successful segment is permanent. If a solution exists, at least its first step succeeds. There are at most $d$ segments, $d$ trials per segment, $d$ steps per trial and $d$ tests per step.
+Suppose a continuation from $P$ to $G$ exists. For any $P\subseteq X\subseteq G$ of rank three, take the union of $X$ with every cut of this continuation. The first assertion keeps each union good, so deleting repetitions gives a continuation from $X$.
+
+If $r(P)=4$, any good step $P+z$ also preserves solvability. Add $z$ to successive cuts $Q$ of the old continuation. Inductively suppose $Q+z$ is good and the next cut is $Q+y$. Once $z$ occurs, the unions are the original cuts. Otherwise, if $r(Q+z)=3$, the first assertion shows that its union with $Q+y$ is good. If $r(Q+z)=4$, we must have $r(Q)=4$. Indeed, if $r(Q)=3$, the union of $Q$ and $P+z$ has rank four, forcing equality in the first assertion and rank three at their intersection $P$. Now $Q+z$ and $Q+y$ meet at $Q$, so the second assertion gives a good union.
+
+Query $J$ and reject if it is bad. At the target return the path so far. Otherwise scan all available steps once, recording the good ones and their ranks. Try them in a fixed order with rank three first. After each trial's first step, take the first good step in successive scans while at rank four. Stop at rank three or the target and keep the segment. On reaching a dead end, discard the trial and try the next recorded step. Reject if all trials fail. Repeat from each retained endpoint. If a continuation exists, a trial starting with its first step can proceed by the rank-four argument. Any earlier successful trial also works, by the rank-three argument or because it reaches the target.
+
+For $m\ge1$ each phase uses at most $m+m((m-1)m)\le m^3$ queries, since the initial scan supplies the first step of every trial. Each retained segment consumes at least one axis, so there are at most $m$ phases. The initial query at $J$ gives the stated total. For $m=0$ this query alone yields the empty path if $J$ is good and failure otherwise. Given the lower bound, we can implement each query with the threshold tests at four and five from Section~\ref{sec:oracle}, for at most $2(m^4+1)$ such tests in all.
 \end{proof}
 
 \section{Products of maximal blocks}\label{sec:product}
@@ -196,16 +248,16 @@ Call a block open at a cut if some but not all of its axes are on the left. For 
 is nonzero. It stays nonzero under every faithful unital representation of an algebra containing the coefficients. An open block thus costs at least one rank above the dimension of that representation.
 
 \begin{lemma}[Open blocks]\label{lem:six}
-At any good cut, even one splitting the outer axes, at most six blocks are open.
+If $t$ blocks are open at a cut $Y$, then $t+2\le r(Y)+k$, even when $Y$ splits the outer axes. In particular, at most six blocks are open at any good cut.
 \end{lemma}
 \begin{proof}
-For each of the $t$ open blocks choose a nonzero residual $D_i$ and denote the two factors subtracted in \eqref{eq:residual} by $A_i,B_i$. Contract all other blocks at base points and the outer axes generically to $u,v$. The scalars $uv$ and $uD_iv$ can be made simultaneously nonzero by full spans and the nonvanishing of a finite product of polynomials. Use on each side just the base evaluation and a single chosen change in one block at a time. The resulting matrix is
+For each open block choose a nonzero residual $D_i$ for its split by $Y$, and denote the two factors subtracted in \eqref{eq:residual} by $A_i,B_i$. Contract the other blocks at base points and the outer axes by product covectors giving a row $u$ and a column $v$. Over an infinite extension the scalars $uv$ and $uD_iv$ can be made simultaneously nonzero by full spans and the nonvanishing of a finite product of polynomials. On each side use the base evaluation and a single chosen change in one open block at a time. By commutation across distinct blocks the resulting matrix is
 \[
- \begin{pmatrix}u\\uA_1\\ \vdots\\uA_t\end{pmatrix}
- \begin{pmatrix}v&B_1v&\cdots&B_tv\end{pmatrix}
- +\operatorname{diag}(0,uD_1v,\ldots,uD_tv).
+ M=N+\operatorname{diag}(0,uD_1v,\ldots,uD_tv),\qquad
+ N=\begin{pmatrix}u\\uA_1\\ \vdots\\uA_t\end{pmatrix}
+ \begin{pmatrix}v&B_1v&\cdots&B_tv\end{pmatrix}.
 \]
-Cross terms follow from commutation. The matrix has rank at most four, since all contractions respect the two sides. Eliminate $uv$. The first summand then contributes rank at most $k-1$ in the residual, and the diagonal contributes $t$. Thus $t-(k-1)\le3$.
+We have $\rk M\le r(Y)$ since all evaluations respect the two sides, and $\rk N\le k$. The column spaces of $M,N$ share a first column whose first entry is $uv\ne0$. Their sum also contains the $t$-dimensional column space of $M-N$, where every first entry is zero. Thus the sum has dimension at least $t+1$ and the intersection has dimension at least one. The dimension formula gives $t+2\le\rk M+\rk N\le r(Y)+k$. At a good cut both terms on the right are at most four.
 \end{proof}
 
 \subsection{A small algebra acting faithfully}
@@ -384,7 +436,7 @@ Add artificial boundary indices to constant sums of restricted trains. Each size
 \end{proof}
 
 \section{Hardness at five}\label{sec:hard}
-Take a unary instance of \textsc{3-Partition} \cite{gj}: $m\ge1$, positive integers $a_1,\ldots,a_{3m}$ and $B$ with $\sum_i a_i=mB$ and $B/4<a_i<B/2$. We ask for a partition into triples of sum $B$. This problem is strongly NP-complete. Use colors $0,1,N$.
+A unary instance of \textsc{3-Partition} \cite{gj} consists of $m\ge1$, a positive integer $B$, and positive weights $a_1,\ldots,a_{3m}$ with $\sum_i a_i=mB$ and $B/4<a_i<B/2$. Encode $B,a_1,\ldots,a_{3m}$ in order, writing each $n$ as $1^n0$. The number of weights determines $m$. We ask whether the item indices can be partitioned into triples of sum $B$. Equal weights retain distinct indices. This problem is strongly NP-complete. Use colors $0,1,N$.
 
 \paragraph{Paths.}
 A clock path from $s$ to $t$ has $m$ bins of edge word $(0,1)^B\,0$. Consecutive bins are separated by a single step of two parallel edges of colors $1,N$. Each item $a$ has its own disjoint path with edge word
@@ -469,29 +521,38 @@ Immediately after the first endpoint bit in the order, its endpoint is split and
 \end{proof}
 
 \begin{proposition}[Packing equivalence]\label{prop:packing}
-The tensor has an order of width at most five exactly when the instance has a packing. A successful order determines a packing.
+Over any field, the tensor has an order of width at most five exactly when the instance has a packing. Every such order yields a packing and has width exactly five. A packing gives a single order that works over every field.
 \end{proposition}
 \begin{proof}
-Orient the order so $s$ is on the left in the central portion. For item $a$ consider all cuts with its read count between $9$ and $9+4a$ inclusive. At least $(4a+18)-(9+4a)=9$ vertices of the item remain unread. Since $9\ge7$, Lemma~\ref{lem:guards} applies throughout. The clock and the item must each have a crossing edge. By \eqref{eq:colors} there is exactly one of each, they have different colors, no other item is open and the clock is outside a separator. Each read set is a prefix from an endpoint of its path, and inclusion forces the direction to persist. In particular the clock cannot jump a separator during this period.
+Reverse a successful order if necessary so that $s$ is on the left at the central cuts. Call item $i$ \emph{active} at every cut where the number of its vertices read lies between $9$ and $9+4a_i$ inclusive. At least nine of its vertices remain unread, so Lemma~\ref{lem:guards} applies throughout. The clock and the item must each have a crossing edge. By \eqref{eq:colors} there is exactly one of each, the two colors differ, and the rank is five. No other item is open. The clock cannot be at a separator. Its read vertices form a prefix from $s$, and those of the item form a prefix from one end. This holds even at the neutral edges between demands.
 
-The item word is symmetric. At counts $9,11,\ldots,9+4a$ its edge colors alternate $1,0,\ldots,1$. Thus the required clock positions alternate $0,1,\ldots,0$ within one bin. The difference between final and initial positions is at least $2a$. Periods for distinct items do not overlap. Even if the clock is temporarily out of order in the gaps, its prefixes at all demand times are nested. Consecutive items may share an endpoint position. Summing position differences in one bin still gives at most $2B$. Every bin has sum at most $B$, hence exactly $B$ by the total, with three items by the size bounds.
+Let $p$ count the internal clock vertices read, whether or not they form a prefix. This count never decreases and increases by at most one per step. While an item is active, $p$ is the index of the crossing clock step in the path from $s$, with the first step numbered zero. With $Q=2B+2$, we have $p\bmod Q\le2B$ throughout, so $j_i=\lfloor p/Q\rfloor$ stays fixed. At the demand counts $9+2r$ for $0\le r\le 2a_i$, the item colors alternate $1,0,\ldots,1$ from either end by symmetry of the word. The clock colors therefore alternate $0,1,\ldots,0$, giving $p\bmod 2=r\bmod 2$. For the clock positions $p_i^-,p_i^+$ at the first and last demands we obtain
+\[
+ p_i^+-p_i^-\ge2a_i,\qquad
+ [p_i^-,p_i^+)\subseteq [j_iQ,j_iQ+2B).
+\]
+The active periods are disjoint in time. By monotonicity of $p$ the half-open intervals on the left are disjoint even if consecutive items share an endpoint position or the clock is read out of order in the gaps. Thus $2\sum_{i:j_i=j}a_i\le2B$ in each bin $j$. The total weight forces equality, and the strict size bounds force three items per bin.
 
-Conversely start with all bits of $s$. Read each item of the current bin in order from an end. When its crossing edge is neutral, advance the clock one step if and only if the neighboring nonneutral colors differ. This starts and ends on clock color zero, advances exactly $2a$ steps, and keeps simultaneous colors distinct. Between bins, with no item open, read two internal clock vertices. The first step exposes the parallel edges of the separator and the second reaches the first zero of the next bin. This uses $2mB+2(m-1)$ internal vertices in total. Finish with the bits of $t$. At cuts strictly inside either three-bit endpoint block the smaller side has at most two bits. All other cuts satisfy \eqref{eq:colors} with rank at most five. At an item demand any successful order has two distinct crossing colors, giving rank exactly five.
+Conversely, given a packing, read the bits of $s$, then process the bins in order. Within each bin read the items in index order, each from its first vertex. For weight $a$ advance the clock once just after reading each of the vertices numbered $10,12,\ldots,8+4a$. At each advance the crossing item edge is neutral. Between advances the nonneutral item color is opposite to the clock color. This uses $2a$ advances and starts and ends on clock color zero. Each bin uses exactly $2B$ advances. Between bins, with no item open, read two internal clock vertices to expose the parallel edges and then reach the first zero of the next bin. This accounts for all $2mB+2(m-1)$ internal vertices. Finish with the bits of $t$ in reverse order. Inside either endpoint block the smaller side has at most two bits, giving rank at most four. All other cuts have rank at most five by \eqref{eq:colors}. This order depends only on the packing, so it works over every field.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}, lower bound]\label{pr:lower}
-The supplied order reads $s$, the item paths in input order each consecutively from one end, the internal clock vertices in sequence, and $t$. While reading items the clock remains at its first zero. The maximum rank is six, attained when the eleventh edge of any item is also zero.
+The supplied order reads the bits of $s$, the items in index order, the internal clock vertices in sequence, and the bits of $t$. Each item is read consecutively from its first vertex. While we read the items the clock stays at its first zero. At most one item edge crosses, so the rank is at most six by \eqref{eq:colors}. During the clock traversal only the clock contributes crossings, giving rank at most five even at a separator. Inside either endpoint the rank is at most four. The first item's eleventh edge has color zero for every positive weight. Thus after the first $3+11=14$ axes the rank is $2^2+1+1=6$.
 
-Construct the TT without a packing. Store the first two bits of $s$, then use the third to choose the color and, if needed, the endpoint bit. At each intermediate cut use states consisting of the color and the required future bit of every crossing edge of that color. The edge lists depend only on position, so the number of states is \eqref{eq:colors}. At an unmatched ordinary vertex check its constraint. An opening edge records the observed bit, complemented only for $N$. A closing edge checks and removes its record. Failed tests have no transition.
+Construct the TT without a packing. Store the first two bits of $s$, then use the third to choose the color and, if needed, the endpoint bit. Between the endpoint blocks, store the color and the bit already read on each crossing edge of that color. The edge lists depend only on position, so the number of states is \eqref{eq:colors}. At an unmatched ordinary vertex check its constraint. An opening edge records the observed bit. A closing edge checks equality with the recorded bit for colors $0,1$ and inequality for $N$, then removes the record. Failed tests have no transition.
 
-Before $t$, the color and possible required bit determine $q$. On reading the first bit $u$ of $t$, retain only the required pair
+Just before $t$, the color and the recorded bit, if any, determine $q$. On reading the first bit $u$ of $t$, retain only the required pair
 \[
  \bigl(u\mathbin{\mathrm{xor}}\lfloor q/2\rfloor,\,
        u\mathbin{\mathrm{xor}}(q\bmod 2)\bigr).
 \]
-Check and discard each bit in turn, using at most $4,2,1$ states after the successive bits of $t$. Every physical slice has at most one transition from each state. The resulting width-six train realizes exactly the prescribed entries.
+Check and discard each bit in turn, using $4,2,1$ states after the successive bits of $t$. Give each allowed transition weight one and all others weight zero. Each physical slice has at most one transition from each state. Thus a bit string has exactly one accepting path if it satisfies the constraints and none otherwise, over any field. All bonds have dimension at most six. Since the fourteenth cut has rank six, its bond has dimension six as well.
 
-Each layer lists at most $2\cdot6^2$ entries, and axis numbers are implicit in the supplied order. The construction thus uses $O(d)$ bits and takes polynomial time in the unary input. Malformed inputs can be sent to the construction for $B=15$ with three items of size four and three of size six, an impossible instance by parity. A no instance has optimum six by the supplied order and Proposition~\ref{prop:packing}. Proposition~\ref{prop:verify} gives membership in $\NP$. The input-order rank condition can itself be verified by the fixed-size rank tests. Applying Lemma~\ref{lem:pad} completes the proof.
+\begin{samepage}
+For $b\ge5$ apply Lemma~\ref{lem:pad} with $b-5$ fresh labels. The physical dimension becomes $b-3$, and each internal bond and nontrivial cut rank increases by $b-5$. In particular the fourteenth cut still attains both maxima, now $b+1$. By Proposition~\ref{prop:packing} the optimum is $b$ if a packing exists and $b+1$ otherwise. In the first case the order constructed from a packing works over every field.
+\par\end{samepage}
+
+The binary train lists at most $2\cdot6^2$ entries per layer. For general fixed $b\ge5$ the bound is $(b-3)(b+1)^2$. Axis numbers are implicit in the supplied order, so the output uses $O_b(d)$ bits. The paths have linear size in the unary input. Scanning their edges at each cut suffices to list the crossing states and write the transition tables in polynomial time. Send any malformed input to the construction for $B=15$ with three items of size four and three of size six, an impossible instance by parity. This gives the reduction on all strings. Proposition~\ref{prop:verify} gives membership in $\NP$. The input-order rank condition can itself be checked by the fixed-size rank tests.
 \end{proof}
 
 \section{Limits and further questions}
