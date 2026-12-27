@@ -63,8 +63,10 @@ theorem search_through_four [Nonempty I] (T : Tensor K n) (hb : 1 ≤ b) (h₄ :
   exact ⟨hf,((verify_reconstruct T hb hn).mp hf).2.2⟩
 
 open scoped Classical in
-/-- Theorem 1.1 with b = 5+t. The input cores are specified before,
-and independently of, any witness for the packing. -/
+/-- The rank gap in the reduction for Theorem 1.1 at b = 5+t.
+The input cores are specified independently of any witness for the packing.
+The machine package proves the complexity classification in
+`TTOrder.fixed_width_dichotomy`. -/
 theorem uniform_rank_gap {P : Instance} (h : Valid3P P) (t : ℕ) :
     ∃ w : List (Axis P), ∀ (F : Type) [Field F],
       let C := (inputTT F h).pad t
