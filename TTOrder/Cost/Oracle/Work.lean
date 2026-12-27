@@ -38,10 +38,10 @@ variable [Fintype I]
 theorem row_pivot (C : Train K n w 1) (hn : w.Nodup) (hall : w.toFinset = Finset.univ)
     (hd : Disjoint L R) {x : Row K n j 1} (hx : x ∈ sweep (menu n j L R S) C)
     (hne : readout K j x.1 ≠ 0) :
-    ∃ p : Product.Pivot C.eval L R j, x.2 = table p.a p.b p.base ∧
+    ∃ p : Product.Pivot C.eval L R j, Thin j p.base ∧ x.2 = table p.a p.b p.base ∧
       readout K j x.1 = ((contracted C.eval L R hd p.base).submatrix p.a p.b).det := by
-  obtain ⟨r,c,z,h,e⟩ := row_witness C hn hall hd hx
-  exact ⟨⟨hd,z,r,c,e ▸ hne⟩,h,e⟩
+  obtain ⟨r,c,z,hz,h,e⟩ := row_witness C hn hall hd hx
+  exact ⟨⟨hd,z,r,c,e ▸ hne⟩,hz,h,e⟩
 
 theorem compressed_threshold {F : Type} [Field F] (φ : K →+* F)
     (C : Train K n w 1) (hn : w.Nodup) (hall : w.toFinset = Finset.univ)

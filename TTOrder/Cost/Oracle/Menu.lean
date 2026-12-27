@@ -19,6 +19,29 @@ def sparseRead (x : Labels S j m) (a : Fin m) : K :=
        | none => 0
        | some (b,v) => if a = b then v.val else 0
 
+open scoped Classical in
+theorem sparseRead_support_le (x : Labels S j m) :
+    (univ.filter fun b => sparseRead x b ≠ 0).card ≤ j := by
+  classical
+  let U (t : Fin j) : Finset (Fin m) := (x t).elim ∅ (fun z => {z.1})
+  have h (t : Fin j) : (U t).card ≤ 1 := by
+    unfold U
+    cases x t <;> simp
+  have hs : (univ.filter fun b => sparseRead x b ≠ 0) ⊆ univ.biUnion U := by
+    intro b hb
+    by_contra hn
+    apply (mem_filter.mp hb).2
+    apply sum_eq_zero
+    intro t ht
+    have he : b ∉ U t := fun hm => hn (mem_biUnion.mpr ⟨t,ht,hm⟩)
+    unfold U at he
+    cases ee : x t with
+    | none => rfl
+    | some z => simp [ee] at he; simp [he]
+  apply (card_le_card hs).trans
+  apply card_biUnion_le.trans
+  exact (sum_le_sum (fun t _ => h t)).trans (by simp)
+
 theorem sparseRead_onto [DecidableEq K] (z : Fin m → K)
     (hc : (univ.filter fun b => z b ≠ 0).card ≤ j)
     (hs : ∀ b, z b ≠ 0 → z b ∈ S) : ∃ x : Labels S j m, sparseRead x = z := by

@@ -31,3 +31,4 @@ public import TTOrder.Upper.Strong
 public import TTOrder.Upper.Auxiliary
 public import TTOrder.Upper.Search.Tensor
 public import TTOrder.Upper.Search.Table
+public import TTOrder.Upper.Small

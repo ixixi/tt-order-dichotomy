@@ -1775,6 +1775,8 @@ import TTOrder
 #print axioms TTOrder.factorOn_concat
 
 -- TTOrder.Cost.Oracle.Menu
+#check TTOrder.Oracle.sparseRead_support_le
+#print axioms TTOrder.Oracle.sparseRead_support_le
 #check TTOrder.Oracle.sparseRead_onto
 #print axioms TTOrder.Oracle.sparseRead_onto
 #check TTOrder.Oracle.menu_card
@@ -2287,3 +2289,27 @@ import TTOrder
 #print axioms TTOrder.Search.Schedule.tested
 #check TTOrder.Search.Schedule.visits
 #print axioms TTOrder.Search.Schedule.visits
+
+-- TTOrder.Upper.Search
+#check TTOrder.BoundedTable.entries
+#print axioms TTOrder.BoundedTable.entries
+#check TTOrder.solve_interval
+#print axioms TTOrder.solve_interval
+#check TTOrder.solve_interior
+#print axioms TTOrder.solve_interior
+#check TTOrder.solve_root
+#print axioms TTOrder.solve_root
+#check TTOrder.assemble_correct
+#print axioms TTOrder.assemble_correct
+#check TTOrder.solve_four
+#print axioms TTOrder.solve_four
+
+-- TTOrder.Upper.Small
+#check TTOrder.table_exists
+#print axioms TTOrder.table_exists
+#check TTOrder.TableOutput.correct
+#print axioms TTOrder.TableOutput.correct
+#check TTOrder.solve_small_over
+#print axioms TTOrder.solve_small_over
+#check TTOrder.solve_small
+#print axioms TTOrder.solve_small
