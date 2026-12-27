@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TTOrderReview.Challenge",
+  "solution_module": "TTOrderReview.Solution",
+  "theorem_names": ["TTOrderReview.fixed_width_dichotomy"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
