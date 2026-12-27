@@ -7,14 +7,14 @@
 \definecolor{jade}{HTML}{087C73}
 \definecolor{ochre}{HTML}{994B13}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
-\newcommand{\PaperTitle}{A Fixed-Width Dichotomy for Tensor-Train Order Finding}
+\newcommand{\PaperTitle}{Search Tables and Uniform Rank Gaps for Tensor-Train Axis Orders}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Working draft for review}}
-\title{\bfseries\fontsize{18.5}{22}\selectfont A Fixed-Width Dichotomy for\\Tensor-Train Order Finding}
+\title{\vspace{-18pt}\bfseries\fontsize{18.5}{22}\selectfont Search Tables and Uniform Rank Gaps\\for Tensor-Train Axis Orders}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{\small\textcolor{ink}{Working draft for review \enspace$\cdot$\enspace 27 December 2026}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Tensor-train order finding}
+\fancyhead[L]{\small\color{ink}Tensor-train axis orders}
 \fancyhead[R]{\small\color{ink}Working draft}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{Theorem}[section]
@@ -26,10 +26,7 @@
 \newcommand{\A}{\mathcal A}
 \newcommand{\G}{\mathcal G}
 \newcommand{\rk}{\operatorname{rank}}
-\newcommand{\Mat}{\operatorname{Mat}}
-\newcommand{\TT}{\mathsf{TTOrder}}
-\newcommand{\NP}{\mathsf{NP}}
-\newcommand{\PP}{\mathsf{P}}
+\newcommand{\tabbound}{\mathcal B}
 \newcommand{\compl}{^{\mathrm c}}
 \allowdisplaybreaks[1]
 \emergencystretch=1.5em
@@ -37,10 +34,12 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-Given an explicit tensor train, can we permute its physical axes to obtain an exact train of width at most $b$? Over the rationals and each fixed finite field we propose a dichotomy. For $1\le b\le4$ our deterministic polynomial-time algorithm returns both an order and a train on acceptance. For each fixed $b\ge5$ we propose an NP-completeness proof. The reduction uses three matchings to build a train of optimum width $b$ or $b+1$ over every field, according to whether a packing exists. At $b=5$ the input is a binary train of width six with deterministic zero-one cores. The algorithm finds coordinate minors directly in the compressed input. To handle many movable blocks of axes, we extract a commutative algebra and classify the faithful actions that fit the rank budget. This lets us restore a deleted block to any successful shortened path of $m$ steps by testing at most $72(m+1)$ orders, even when the action changes.
+Changing the order of the physical axes of a tensor train can reduce its largest bond. We study exact reordering over arbitrary fields. For target widths one through four we prove that there are search tables whose total number of rows is polynomial in the number of axes. The tables record failures as well as successful orders. A successful order gives an exact train over the original field. The key step deletes a block of axes and restores it to any successful order of the remaining axes, even when the matrix representation seen along that order changes. The row bound excludes the cost of building the tables. For every $b\ge5$ we construct deterministic zero-one trains of width $b+1$. Their optimum is $b$ if a packing exists and $b+1$ otherwise. A single order attains this optimum over every field. At five the axes are binary.
 \end{abstract}
 \section{Which order gives a small tensor train?}
-For a finite set $V$ of $d\ge1$ physical axes of positive dimensions $n_i$, write $r(S)$ for the rank over the coefficient field $K$ of the matrix of $T$ with rows indexed by $S$ and columns by $V\setminus S$. For an order $\pi$ let $P_j$ be its first $j$ axes. Put
+Can a change of order bring the largest bond of a given train down from six to five? For binary axes the answer can encode a packing, with an optimal order common to all fields. At smaller widths we bound the size of search tables.
+
+Let $T$ be a tensor over a field $K$ on a finite set $V$ of $d\ge1$ axes of positive dimensions $n_i$. Write $r(S)$ for its matrix rank with rows indexed by tuples on $S$ and columns by tuples on $S\compl=V\setminus S$. For a permutation $\pi$ let $P_j$ be its first $j$ axes. Define
 \[
  w(T)=\min_{\pi}\ \max_{1\le j<d}r(P_j),\qquad \max\varnothing=0.
 \]
@@ -48,52 +47,49 @@ Number the axes $1,\ldots,d$ in the supplied order. An open-boundary tensor trai
 \[
  T(x_1,\ldots,x_d)=G_1[x_1]\cdots G_d[x_d] .
 \]
-The decision problem $\TT_b$ asks whether $w(T)\le b$. A permutation moves whole axes. All equalities are exact.
+The width of this train is $\max_i w_i$. For $b\ge1$ an order admits an exact train of width at most $b$ precisely when all its nontrivial prefix ranks are at most $b$ (Proposition~\ref{prop:verify}). We call such an order successful. Only whole axes may be permuted.
 
-\begin{theorem}[Fixed thresholds]\label{thm:main}
-For $K=\mathbb Q$ or any fixed finite field and every fixed positive integer $b$, the following hold.
-\begin{enumerate}
-\item If $b\le4$, then $\TT_b\in\PP$. On acceptance one can output an order and a TT of width at most $b$ in that order in deterministic polynomial time.
-\item If $b\ge5$, then $\TT_b$ is $\NP$-complete. It is $\NP$-hard to distinguish optimum $b$ from $b+1$ on inputs of width $b+1$.
-\end{enumerate}
+\begin{theorem}[Search tables through width four]\label{thm:main}
+Let $1\le b\le4$. For every $T$ over any field $K$ there exist search tables as in Section~\ref{sec:count}. Apply the padding of Lemma~\ref{lem:pad} with $4-b$ labels and work over $K(t)$. For $d$ axes the tables across all components together have at most
+\[
+ \tabbound_{182}(d)+\max(0,4d-6)\tabbound_{180}(d)
+ \quad\text{rows},\qquad
+ \tabbound_e(d)=1+d\big(1+d(d+1)^e\big).
+\]
+Each row checks at most $72d(d+1)+1$ words of length at most $3d$. The search reports failure exactly when $w(T)>b$. Otherwise it gives an order realizing $T$ by a train over $K$ of width at most $b$. If the padded tensor is zero, any order works without tables.
 \end{theorem}
 
-\begin{theorem}[A rank gap over every field]\label{thm:gap}
-For each $b\ge5$ the construction in Section~\ref{sec:hard} maps a unary \textnormal{\textsc{3-Partition}} instance to a TT of physical dimension $b-3$. Over every field, the supplied order has maximum cut rank and maximum bond dimension $b+1$, both attained at the fourteenth cut. If a packing exists, the optimum is $b$ and the packing gives a single order attaining it over every field. Otherwise the optimum is $b+1$ over every field.
+\begin{theorem}[A uniform rank gap]\label{thm:gap}
+For each $b\ge5$ the construction in Section~\ref{sec:hard} assigns to any unary \textnormal{\textsc{3-Partition}} instance a train of physical dimension $b-3$, without using a packing. The tensor and cores have zero-one entries. The train is deterministic, meaning that each row of every physical slice has at most one $1$. Over every field its supplied order has maximum cut rank and maximum bond dimension $b+1$, both attained at the fourteenth cut.
 
-At $b=5$ the input has binary axes and width six. The tensor and cores have zero-one entries, and each physical slice has at most one $1$ per row.
+There is an order that is optimal over every field. If a packing exists, any packing gives such an order of width $b$. Otherwise the supplied order is optimal. At $b=5$ the input has binary axes and width six.
 \end{theorem}
 
-\paragraph{Input encoding.}
-Encode $d$ and the dimensions by self-delimiting binary integers, followed by the core entries in order. Use the same integer code for rational numerators and nonzero denominators. Over a fixed finite field use a fixed-length code for each element. With input length $N$ bits and $W=\max_i w_i$, explicit listing gives $d,n_i,W\le N$. Reject malformed inputs. Before allocating or scanning a declared array, check by binary arithmetic that its entry count fits in the remaining bit length.
+\paragraph{What the tables count.}
+A row asks whether some order of a specified set of axes gives a path of cuts of rank at most four between two prescribed cuts. It stores one such order or a failure. The choice of a smaller set to try can depend on auxiliary tests. The bound counts the rows reached after these choices are fixed, including rows of the tables saved for reuse. Corollary~\ref{cor:bits} gives the corresponding bound in terms of the input length. The count excludes the cost of finding the choices, the auxiliary rank queries and the arithmetic within a rank test.
 
-For a fixed order the ranks give the minimal bond dimensions for nonzero tensors \cite{oseledets}. We recall the algebraic construction below. The zero tensor has a width-one realization. Dense array input changes the complexity measure. After ignoring singleton axes, $2^d$ is at most the number of listed entries, so subset dynamic programming is polynomial in that input size. The lower bound here concerns explicit TT input.
+\paragraph{Plan of the proofs.}
+Section~\ref{sec:oracle} shows how a sweep of a supplied train can witness rank by a coordinate minor. The supplied width is unrestricted. Section~\ref{sec:paths} groups cuts by small witnesses. A large family of blocks may move freely as whole units, but a path must cross their interiors one axis at a time. Sections~\ref{sec:product}--\ref{sec:repair} show how one block can be deleted and restored to any path returned for the smaller target. This freedom lets a table retain just one successful order per row. Section~\ref{sec:count} bounds the number of rows and proves Theorem~\ref{thm:main}. For the independent proof of Theorem~\ref{thm:gap}, one can go directly from the padding lemma to Section~\ref{sec:hard}.
 
 \paragraph{Order recovery and optimization.}
-Chen, Lu and Zhang \cite[Assumption~4.7, Theorem~4.8 and Corollary~4.9 in the preprint]{clz} recover an underlying TT order up to reversal from exact entry queries, under dimension conditions and outside a measure-zero set of real core parameters. Tichavsk\'y and Straka \cite[Section~V, Algorithm~4]{ts} use a greedy TT-cross method that can query entries of a supplied TT. They give no guarantee of optimality. Here the goal is to decide whether \emph{any} order meets the exact width bound, for every input over the specified field.
+Chen, Lu and Zhang \cite[Assumption~4.7, Theorem~4.8 and Corollary~4.9 in the preprint]{clz} recover an underlying TT order up to reversal from exact entry queries under dimension conditions, with a measure-zero exceptional set of real core parameters. Tichavsk\'y and Straka \cite[Section~V, Algorithm~4]{ts} use a greedy TT-cross method that can query entries of a supplied TT. They give no guarantee of optimality. Our question concerns the existence of \emph{any} order meeting an exact width bound for a given tensor.
 
 \paragraph{Relation to algebraic branching programs.}
-Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies the tensor with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Bhargava, Dutta, Ghosh and Tengse \cite{bdgt} prove hardness of order finding and give algorithms for generic inputs. Ramya and Shastri \cite{rs} prove hardness even for quadratic forms and approximation hardness for circuit input. In these decision problems the target width is part of the input. In our hardness construction both the target width $b$ and the supplied width $b+1$ are constants. The upper bound allows arbitrary supplied width.
+Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies $T$ with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Bhargava, Dutta, Ghosh and Tengse \cite[Theorems~4.2, 4.5 and 6.6]{bdgt} study hardness with the target width as input and randomized search for generic inputs. Ramya and Shastri \cite[Theorem~25]{rs} establish hardness of the variable-width decision problem even for quadratic forms. Their approximation result \cite[Theorem~16]{rs} uses circuit input. In Theorem~\ref{thm:gap} both the target and supplied widths are fixed independently of the packing instance.
 
-\paragraph{Road map.}
-Section~\ref{sec:oracle} finds a nonsingular coordinate minor by keeping only a basis of rows during a backward sweep. Small rank witnesses then group cuts by the implications they satisfy. Many blocks can move independently as whole units, yet an order has to cross their interiors. Sections~\ref{sec:product}--\ref{sec:repair} show how to delete one block and later restore it. Section~\ref{sec:count} reuses solutions on at most $4d-6$ strong sides of a component with $d\ge2$ axes. This bounds the number of distinct branching targets by $O(d^{182})$. We account separately for the work at each target. The lower bound in Section~\ref{sec:hard} needs only the preliminaries of Sections~1 and~\ref{sec:oracle}.
-
-\paragraph{Verification status.}
-The Lean development covers the compressed rank criterion and its bound on candidate rows, the interval search of Proposition~\ref{prop:high}, the repair and reuse arguments, and the rank gap of Theorem~\ref{thm:gap}. Formal verification of Theorem~\ref{thm:main} remains incomplete. In particular, the full recursive search, the bit costs on encoded inputs and the reduction from the NP-complete source language still require verification.
-
-\section{Computing ranks on a compressed input}\label{sec:oracle}
-For disjoint $L,R\subseteq V$, let $M_{L,R}(z)$ be the $L$-by-$R$ matrix obtained by contracting every other axis $i$ against a covector $z_i$. For an extension field $E$ of $K$, write $h_E(L,R)$ for the maximum rank of this matrix over all choices of covectors with coordinates in $E$. Define the \emph{generic rank} $h(L,R)$ by taking this maximum over an infinite extension, for instance an algebraic closure of $K$. Enlarging either group cannot decrease it, since contraction on a row or column axis cannot increase rank. Thus
+\section{Rank witnesses on a supplied train}\label{sec:oracle}
+For disjoint $L,R\subseteq V$, let $M_{L,R}(z)$ be the $L$-by-$R$ matrix obtained by contracting every other axis $i$ against a covector $z_i$. For an extension $F$ of $K$, write $h_F(L,R)$ for the maximum rank of this matrix over choices with coordinates in $F$. Fix an infinite extension, for instance the rational function field $K(t)$, and write $h$ for the maximum over this field. Enlarging either group cannot decrease $h$, since contraction on a row or column axis cannot increase rank. Thus
 \[
  h(L,R)\le h(S,S\compl)=r(S)\qquad (L\subseteq S\subseteq R\compl).
 \]
 For $T\ne0$ we have $h(\varnothing,\varnothing)=1$.
 
 \paragraph{How many scalars suffice?}
-Let $j\ge1$ and let $\Sigma\subseteq E$ consist of $j+1$ distinct scalars. If a $j\times j$ minor is nonzero at some evaluation over an extension of $E$, vary a single scalar coordinate. The matrix is affine in that coordinate, so the minor has degree at most $j$. One value in $\Sigma$ keeps it nonzero. Repeat with the previous choices fixed. Thus the test $h_E(L,R)\ge j$ is unchanged by any further extension, and one can take all coordinates in $\Sigma$. In particular all infinite extensions give the same maximum, by comparison in a common extension. We have
+Fix $j\ge1$ and a finite set $\Sigma\subseteq F$ of more than $j$ scalars. Suppose some $j\times j$ minor is nonzero over an extension of $F$. Vary one scalar coordinate. The matrix is affine in that coordinate, so the minor has degree at most $j$. One of the values in $\Sigma$ keeps it nonzero. Repeat with the previous choices fixed. Thus the threshold test $h_F(L,R)\ge j$ is unchanged by further extension, and a witness can use only coordinates in $\Sigma$. In particular, for $F\subseteq F'$ we have
 \[
- \min(h_E(L,R),b+1)=\min(h(L,R),b+1)\qquad (|E|\ge b+2).
+ \min(h_F(L,R),b+1)=\min(h_{F'}(L,R),b+1)\qquad (|F|\ge b+2).
 \]
-Six scalars suffice for the width-four tests. Over $\mathbb F_2$, the matrix $\operatorname{diag}(u,v,u+v)$ has generic rank three but maximum evaluated rank two. Ordinary cut ranks are unchanged by any field extension.
+Six distinct scalars suffice for the capped tests at width four. For ordinary cut ranks every field extension preserves the full rank, by minors.
 
 \begin{lemma}[Sparse sums]\label{lem:sparse}
 Over any commutative ring, if a finite sum of $j\times j$ matrices has nonzero determinant, some subsum of at most $j$ matrices has nonzero determinant.
@@ -108,10 +104,14 @@ Choose a smallest $U$ with $c_U\ne0$. The determinant for $Y=U$ equals $c_U$.
 \end{proof}
 
 \begin{lemma}[Compressed rank tests]\label{lem:oracle}
-For fixed $j\ge1$, one can test $h(L,R)\ge j$ in deterministic polynomial time. On success the test returns $j$ coordinate rows and $j$ coordinate columns giving a nonsingular minor at a common outside evaluation, with at most $j$ nonzero coordinates per outside axis.
+Let $T$ be supplied as a train of width $W$, put $D=\max_i n_i$, and take $\Sigma\subseteq F$ as above. The following sweep over $F$ tests $h_{F'}(L,R)\ge j$ for any extension $F'$ of $F$. It tries at most
+\[
+ d(D|\Sigma|+1)^j\,j!\,W^j
+\]
+rows before basis selection, counting repetitions. Each retained row with nonzero final readout gives a nonsingular minor on $j$ coordinate rows and $j$ coordinate columns at one common outside evaluation over $F$, with at most $j$ nonzero coordinates per outside axis.
 \end{lemma}
 \begin{proof}
-Use $\Sigma=\{0,\ldots,j\}$ over the rationals, or choose $j+1$ distinct scalars in a fixed extension of the finite field. If $h(L,R)\ge j$, take a witnessing minor evaluated over $\Sigma$. With all but one outside covector fixed, its matrix is a sum $\sum_v z_i(v)A_v$. Lemma~\ref{lem:sparse} lets us set all but at most $j$ coordinates to zero while preserving nonvanishing. Repeat for each outside axis, keeping the same row and column indices.
+If the threshold holds, take a witnessing minor evaluated over $\Sigma$. With all but one outside covector fixed, its matrix is a sum $\sum_v z_i(v)A_v$. Lemma~\ref{lem:sparse} lets us set all but at most $j$ coordinates to zero while preserving nonvanishing. Repeat for each outside axis, keeping the same row and column indices.
 
 It remains to find such a witness without listing all minors. At layer $i$ choose a table of covectors $u_i(a,b)$ for $1\le a,b\le j$. On $L$ choose a physical coordinate for each row $a$ and use the corresponding coordinate covector for every $b$. On $R$ do the same for each column $b$. Elsewhere use a single covector throughout the table. Form it by adding the contributions of $j$ slots, each blank or specifying a physical coordinate and a scalar in $\Sigma$ to add there. This menu of at most $(n_i|\Sigma|+1)^j$ tables per layer includes all the required choices. Every choice gives a valid evaluation, even if coordinates repeat.
 
@@ -121,38 +121,37 @@ Write $H_i^{ab}=\sum_v u_i(a,b)(v)G_i[v]$. The entry at $(a,b)$ is the product o
 \]
 At the left boundary the blocks are scalars, and their signed sum is the determinant.
 
-At each layer extend every retained row by every table. Keep a maximal independent subset of the resulting rows, recording the actual suffix choices that produced each one. By linearity for each table, these rows span the rows of all suffix choices. The final signed sum is a linear functional, so it is nonzero on some retained row exactly when a witness exists. Its recorded choices give the asserted pivot. With $D=\max_i n_i$, the total number of rows tried before selection is at most
-\[
- d(D|\Sigma|+1)^j\,j!\,W^j .
-\]
+At each layer extend every retained row by every table. Keep a maximal independent subset of the resulting rows, recording the actual suffix choices that produced each one. The map for each table is linear, so the retained rows span the rows from all suffix choices. The final signed sum is a linear functional. It is nonzero on some retained row exactly when a witness exists. The labels of each such row specify the promised pivot. Each outside covector still has support of size at most $j$ because it came from $j$ slots. Repeated slots may add to a value outside $\Sigma$.
 
-Over the rationals clear denominators per layer and do elimination on copies. Each retained row comes from a product of the original layer matrices. Its bit length is polynomial by summing the bit lengths of layer bounds and the logarithm of the number of paths. Elimination on the candidates can use ratios of minors of polynomial size. For extensions of bounded degree, use a multiplication table in a fixed-size basis and clear denominators of the structure constants as well.
+At most $j!W^j$ rows survive at each bond. Multiplying by the menu size and summing over the $d$ layers proves the stated bound.
 \end{proof}
 
 \paragraph{Relation to identity testing.}
-The sweep uses the linear algebra of deterministic identity testing for branching programs. Raz and Shpilka \cite[Theorem~4]{razshpilka} compress a level of a noncommutative program using a basis. Gurjar, Korwar, Saxena and Thierauf \cite[Lemmas~2.2--2.5 and Section~3.1]{gkst} describe the coefficient spaces of read-once oblivious programs and extend spanning sets one layer at a time. Here each table at each layer can be viewed as a distinct letter. A word specifies the choices, and its coefficient after the signed sum is the corresponding determinant. Lemma~\ref{lem:sparse} keeps each alphabet small. Retaining the words gives a coordinate pivot and its shared outside evaluation.
+Raz and Shpilka \cite[Theorem~4]{razshpilka} compress a level of a noncommutative branching program using a basis. Gurjar, Korwar, Saxena and Thierauf \cite[Lemmas~2.2 and 2.5, Definition~2.4 and Section~3.1]{gkst} describe coefficient spaces of read-once oblivious programs and extend spanning sets one layer at a time. Bhargava et al.\ \cite[Lemma~3.12]{bdgt} use a determinant of random evaluations to test the coefficient rank for a bipartition. In Lemma~\ref{lem:oracle}, sparse evaluations give finite menus. Keeping the choices attached to each row recovers actual coordinate indices together with the evaluation shared by all entries of the minor.
 
 \begin{proposition}[Verification and reconstruction]\label{prop:verify}
-For fixed $b$, a proposed order can be checked in polynomial time and, on success, realized by a TT in that order. In particular $\TT_b\in\NP$.
+For any field and $b\ge1$, a permutation admits a train of width at most $b$ exactly when every nontrivial prefix has rank at most $b$. For $T\ne0$ a single train realizes all prefix ranks simultaneously, including the two boundary ranks.
 \end{proposition}
 \begin{proof}
-Check that the order is a permutation. Detect zero with the test $h(\varnothing,\varnothing)\ge1$ and return a width-one zero train in the zero case. Otherwise use Lemma~\ref{lem:oracle} with $j=b+1$ on each nontrivial prefix and its complement. A bond of dimension $t$ factors the cut matrix through $K^t$. Conversely maintain actual row indices forming a basis for the current prefix. To extend, take each such index with each new physical value. They span the new rows by restriction of the old relations.
+A bond of dimension $p$ factors its cut matrix through $K^p$. For the converse we give the row basis construction over $K$ (compare \cite[Theorem~2.1]{oseledets}). If $T=0$, take all slices to be zero of size one. Otherwise choose a basis from the actual rows at every prefix. At the empty prefix take the unique row $T$.
 
-To detect relations, use one copy of the input per candidate row. Sweep \emph{all} layers in input order with block diagonal transitions. At a pinned axis each copy uses the slice specified by its own row index. At a free axis try each physical value, using that same value in every copy. Start with a scalar one in each copy and retain a basis of the reachable rows after each layer. There are at most $b n_i$ candidates when adding axis $i$, so the sweep uses dimension at most $b n_i W$. The final span is the column span of the candidate-row matrix in the space of candidates.
-
-Select independent rows and express all candidates in them. These coefficients give the next core, with the last nonzero scalar absorbed at the end. If layer $i$ was multiplied by $D_i$ to clear denominators, divide this final scalar by $\prod_{i=1}^d D_i$. The common scaling preserves all row relations. The bit bound follows as in the lemma.
+When the next axis is $i$, restrict each current basis row to $x_i=v$. This is a row of the next matrix. Its coefficients in the next basis give one row of the core slice indexed by $v$. Iterating these expansions expresses every tensor entry as a product of slices followed by the last basis value. Absorb this nonzero scalar into the last core. Every basis has cardinality equal to the corresponding rank, so all these dimensions are attained in the same order.
 \end{proof}
 
 \begin{lemma}[Padding]\label{lem:pad}
-Add $t$ fresh labels to each axis. Keep the old tensor on all-old tuples and put one on each tuple consisting entirely of one fresh label. Put zero elsewhere. Every nontrivial cut rank increases by exactly $t$.
+Add $t$ fresh labels to each axis. Keep $T$ on all-old tuples and put one on each tuple consisting entirely of one fresh label. Put zero elsewhere. Every nontrivial cut rank increases by exactly $t$. A supplied train extends with $t$ additional states at each internal bond. A deterministic zero-one train remains deterministic and zero-one.
 \end{lemma}
 \begin{proof}
-After zero rows and columns are suppressed the matrix is a direct sum with $I_t$. Add one independent train path for each fresh label.
+After zero rows and columns are suppressed the cut matrix is a direct sum with $I_t$. Give each fresh label its own train path with weight one only on that label, sharing the original boundary states. For a single axis add the new scalar slices directly. On an old label only old transitions remain. A fresh label allows only the transition on its own path. This preserves the row condition, so each tuple has at most one accepting path.
 \end{proof}
-Hence a width-four algorithm suffices for all smaller positive bounds by taking $t=4-b$, and hardness at five extends to $b>5$ by taking $t=b-5$.
+Thus the same order meets a bound $b$ before padding exactly when it meets $b+t$ afterwards. We will use $t=4-b$ for small thresholds and $t=b-5$ to transfer the packing construction to larger thresholds.
 
-\section{Rank witnesses and paths of cuts}
-In the upper bound assume $T\ne0$. A good cut has rank at most four. An interval $(J,H)$ has initial left set $J$, final left set $H\compl$, and $J\cap H=\varnothing$. A path adds one axis per step and visits good cuts only. The full problem has $J=H=\varnothing$. We write $S+i$ for $S\cup\{i\}$.
+\section{Rank witnesses and paths of cuts}\label{sec:paths}
+Work with a nonzero tensor over an infinite field. For Theorem~\ref{thm:main} this is the padded tensor over $K(t)$, unless it is zero. The \emph{support on $S$} is the column space of the flattening with $S$ on the row side. Its dimension is $r(S)$.
+
+Call a cut good if its rank is at most four. An interval $(J,H)$ with disjoint boundaries has initial left set $J$ and final left set $G=H\compl$. A path to $S$, where $J\subseteq S\subseteq G$, starts at $J$ and adds one axis at a time until it reaches $S$. Every cut on the path, including both endpoints, must be good. The full interval has $J=H=\varnothing$. We write $S+i$ for $S\cup\{i\}$.
+
+Working backwards from $S$, one could try every $i\in S\setminus J$ as the last axis. This leaves a potential row for every subset between $J$ and $G$. We will limit how often several choices are needed. A small rank witness describes the targets where we branch. When this description would need too many blocks, Sections~\ref{sec:product}--\ref{sec:repair} give a rule with at most one smaller target.
 
 \begin{lemma}[Local detection]\label{lem:local}
 Suppose $L\subseteq A$, $R\subseteq B$ and $A\cap B=\varnothing$. If $h(A,B)>h(L,R)$, adding at most one axis from $A\setminus L$ on the left and at most one from $B\setminus R$ on the right already increases the rank.
@@ -163,7 +162,7 @@ Work over an infinite extension. Put $k=h(L,R)$ and suppose that every such smal
  F_t(x,y)=M_{L,R}\bigl((1-t)z+t w^{xy}\bigr),\qquad
  M_t(x,y)=F_t(x,y)_{x|_L,\,y|_R}.
 \]
-The interpolation acts on each covector separately, including those outside $A\cup B$. At $t=0$ all blocks $F_0(x,y)$ have a common invertible pivot of size $k$, with row and column lists $a,b$. At $t=1$ the matrix $M_1$ equals $M_{A,B}(w)$. Multiply the pivot determinants for all blocks by a minor of $M_t$ attaining the rank of $M_1$ at $t=1$. Each factor is a nonzero polynomial in $t$. Choose a value where the product is nonzero. Then $\rk M_t\ge h(A,B)$ and every $W(x,y)=F_t(x,y)_{a,b}$ is invertible. Only the proof uses this simultaneous choice. The algorithm never constructs the grid.
+The interpolation acts separately on each covector, including those outside $A\cup B$. At $t=0$ all blocks $F_0(x,y)$ have a common invertible pivot of size $k$, with row and column lists $a,b$. At $t=1$ the matrix $M_1$ equals $M_{A,B}(w)$. Multiply the pivot determinants for all blocks by a minor of $M_t$ attaining the rank of $M_1$ at $t=1$. Each factor is a nonzero polynomial in $t$. Choose a value where the product is nonzero. Then $\rk M_t\ge h(A,B)$ and every $W(x,y)=F_t(x,y)_{a,b}$ is invertible.
 
 Write $F=F_t$. Call $x,x'$ adjacent if they differ on at most one axis of $A\setminus L$, allowing arbitrary changes on $L$. Define adjacency for $y,y'$ likewise. For adjacent pairs, the four blocks
 \[
@@ -173,7 +172,12 @@ together have rank at most $k$. Indeed, leave the changed axes outside $L,R$ ope
 \[
  F(x',y')=F(x',y)_{:,b}\,W(x,y)^{-1}\,F(x,y')_{a,:}.
 \]
-This identity extends to arbitrary pairs. First iterate along a path from $y$ to $y'$ with $x,x'$ adjacent, restricting to columns $b$ at intermediate steps to cancel the pivots. Then iterate from $x$ to $x'$ using rows $a$. Both grids are connected by single-coordinate changes, and a point is adjacent to itself. Fixing $x,y$ and selecting row $x'|_L$ and column $y'|_R$ now factors $M_t$ through dimension $k$. Hence $h(A,B)\le k$, as required.
+For adjacent $x,x'$, taking columns $b$ on both sides shows that
+\[
+ F(x',y)_{:,b}W(x,y)^{-1}
+   = F(x',y')_{:,b}W(x,y')^{-1}.
+\]
+Thus the left multiplier stays fixed along a path of single-coordinate changes from $y$ to any $y'$. This extends the elimination identity to all pairs $y,y'$. Now taking rows $a$ shows that $W(x,y)^{-1}F(x,y')_{a,:}$ stays fixed along any path in $x$. Both grids are connected, and a point is adjacent to itself. Fixing $x,y$ and selecting row $x'|_L$ and column $y'|_R$ now factors $M_t$ through dimension $k$. Hence $h(A,B)\le k$.
 \end{proof}
 
 \begin{lemma}[Components]\label{lem:components}
@@ -189,21 +193,27 @@ Across a component $C$ and its complement, Lemma~\ref{lem:local} applied from em
 \]
 \end{proof}
 
-Find $a$ by Lemma~\ref{lem:oracle} with $j=1$, $L=V$ and $R=\varnothing$. The graph uses only $j=2$, for which three distinct evaluation scalars suffice. For each component form a tensor $T_C(x_C)=T(x_C,a_{C\compl})$ on the axes of $C$ alone. In the train, multiply the fixed slices on omitted axes into adjacent surviving cores. The product formula gives $r_{T_C}(P)=r_T(P)$ for $P\subseteq C$. For any positive width bound, filtering a successful order to each component gives successful orders there, and successful component orders concatenate in any order.
+For a supplied train, Lemma~\ref{lem:oracle} with $j=1$, $L=V$ and $R=\varnothing$ gives a nonzero entry $a$. The graph uses only $j=2$, so three distinct evaluation scalars suffice for its edges. For each component use the tensor $T_C(x_C)=T(x_C,a_{C\compl})$ on the axes of $C$ alone. The product formula gives $r_{T_C}(P)=r_T(P)$ for $P\subseteq C$. For any positive width bound, filtering a successful order to each component gives successful orders there. Conversely, successful component orders concatenate in any order.
 
-Over an infinite evaluation field $T_C$ still has a single component. Otherwise a rank-one cut separating two of its axes would lift to a rank-one cut of $T$, contradicting their edge in the original graph. Henceforth work in one such restricted tensor. For nonempty disjoint groups $L,R$ in it, $h(L,R)\ge2$ by the clique property and monotonicity.
+Each $T_C$ has a single component. Otherwise a rank-one cut separating two of its axes would lift to a rank-one cut of $T$, contradicting their edge in the original graph. In a single component, $h(L,R)\ge2$ for nonempty disjoint $L,R$ by the clique property and monotonicity.
 
 \begin{lemma}[Projection]\label{lem:proj}
 For $Y\subseteq X$, if $h(Y,X\compl)=r(Y)$, then $r(P\cap Y)\le r(P)$ for every $P\subseteq X$.
 \end{lemma}
 \begin{proof}
-Contract $X\setminus Y$ generically. The support on $Y$, namely the column space with $Y$ as row side, can only shrink and has unchanged dimension. The support on any subset of $Y$ is obtained by taking the span of all further contractions of this same space. Consequently its rank is unchanged. Contracting on both sides of $P$ yields the assertion.
+Contract $X\setminus Y$ at a product evaluation attaining $h(Y,X\compl)$. The support on $Y$ can only shrink and has unchanged dimension. The support on any subset of $Y$ is obtained by taking the span of all further contractions of this same space. Thus the rank on $P\cap Y$ is unchanged. The contraction acts on both sides of $P$, so the resulting rank is at most $r(P)$.
 \end{proof}
 
 Let $S$ be a good target and $i\in S\setminus J$. If $Y=S\setminus\{i\}$ is good and $h(Y,S\compl)=r(Y)$, then $S$ and $Y$ have equivalent reachability from $J$. Delete $i$ from a path in one direction and append it in the other.
 
 \paragraph{Implications.}\label{par:imp}
-Fix a target $J\subseteq S\subseteq H\compl$ with $r(S)=k\le4$. Starting from $J,H$, apply Lemma~\ref{lem:local} toward $S,S\compl$ until we obtain $J\subseteq L\subseteq S$ and $H\subseteq R\subseteq S\compl$ with $h(L,R)=k$. Use this witness throughout the step. Each gain costs at most one axis per side, so we add at most $k-h(J,H)$ per side. This is at most three, and at most two when both boundaries are nonempty. Set $B=V\setminus(L\cup R)$. For $i\in B$, force $i$ right if $h(L+i,R)>k$ and left if $h(L,R+i)>k$. On \emph{all} ordered pairs of distinct axes in $B$, including those already forced, draw the arrows
+Fix $J\subseteq S\subseteq H\compl$ with $r(S)=k\le4$. Starting from $J,H$, apply Lemma~\ref{lem:local} toward $S,S\compl$ until we obtain a \emph{witness}
+\[
+ J\subseteq L\subseteq S,\qquad H\subseteq R\subseteq S\compl,\qquad h(L,R)=k .
+\]
+Each gain adds at most one axis per side, so at most $k-h(J,H)$ axes are added per side. This is at most three, and at most two in a single component with both boundaries nonempty.
+
+Keep this witness fixed. Set $B=V\setminus(L\cup R)$. For $i\in B$, force $i$ right if $h(L+i,R)>k$ and left if $h(L,R+i)>k$. On \emph{all} ordered pairs of distinct axes in $B$, including those already forced, draw the arrows
 \[
  i\longrightarrow j\quad\text{if}\quad h(L+i,R+j)>k .
 \]
@@ -249,13 +259,13 @@ If $r(P)=4$, any good step $P+z$ also preserves solvability. Add $z$ to successi
 
 Query $J$ and reject if it is bad. At the target return the path so far. Otherwise scan all available steps once, recording the good ones and their ranks. Try them in a fixed order with rank three first. After each trial's first step, take the first good step in successive scans while at rank four. Stop at rank three or the target and keep the segment. On reaching a dead end, discard the trial and try the next recorded step. Reject if all trials fail. Repeat from each retained endpoint. If a continuation exists, a trial starting with its first step can proceed by the rank-four argument. Any earlier successful trial also works, by the rank-three argument or because it reaches the target.
 
-For $m\ge1$ each phase uses at most $m+m((m-1)m)\le m^3$ queries, since the initial scan supplies the first step of every trial. Each retained segment consumes at least one axis, so there are at most $m$ phases. The initial query at $J$ gives the stated total. For $m=0$ this query alone yields the empty path if $J$ is good and failure otherwise. Given the lower bound, we can implement each query with the threshold tests at four and five from Section~\ref{sec:oracle}, for at most $2(m^4+1)$ such tests in all.
+For $m\ge1$ each phase uses at most $m+m((m-1)m)\le m^3$ queries, since the initial scan supplies the first step of every trial. Each retained segment consumes at least one axis, so there are at most $m$ phases, even if the last one fails. The initial query at $J$ gives the stated total. For $m=0$ this query alone yields the empty path if $J$ is good and failure otherwise.
 \end{proof}
 
 \section{Products of maximal blocks}\label{sec:product}
-For comparisons in Sections~\ref{sec:product}--\ref{sec:repair}, use one common algebraic closure of the evaluation field. Extension of scalars preserves cut ranks, generic ranks and dimensions of coefficient and product spans by minors. The classification in Lemma~\ref{lem:orbit} holds over any field. Section~\ref{sec:count} specifies the smaller fields used to compute the lists of representations.
+A witness lets us move selected maximal blocks as whole units. To study cuts through their interiors, we first represent their actions on the same matrix space. Work over the infinite field of Section~\ref{sec:paths}.
 
-Consider a good target $S$ with no single-axis projection. Write $K_1,\ldots,K_m$ for its selected maximal free blocks. Set $D=S\compl$ and $C=S\setminus\bigcup K_i$. We use this argument only for $m\ge177$, so $k=r(S)\ge2$. Indeed a rank-one cut in a single component is trivial and has at most one free block. The witness stays fixed on removing any of these blocks, so
+Fix a good target $S$ with witness $L,R$. Write $K_1,\ldots,K_m$ for the selected maximal free blocks, $D=S\compl$ and $C=S\setminus\bigcup K_i$. Removing any subcollection preserves the witness, so with $k=r(S)$,
 \begin{equation}\label{eq:cube}
 r(C)=r(D)=h(C,D)=k,\qquad r\Big(C\cup\bigcup_{i\in I}K_i\Big)=k
 \quad(I\subseteq [m]).
@@ -267,24 +277,28 @@ For product evaluations $z_i$ of block $K_i$ one has
 \[
  T(c,z,d')=U(c)F_1(z_1)\cdots F_m(z_m)W(d'),\qquad F_i(z_i^0)=I_k.
 \]
-The outside rows and columns span their full $k$-dimensional spaces. The coefficient spaces $V_i$ of the $F_i$ contain the identity, have dimension at least two, and commute elementwise across distinct blocks.
+The outside rows and columns span their full $k$-dimensional spaces. The coefficient spaces $V_i$ of the $F_i$ contain the identity and commute elementwise across distinct blocks. In a single component with $m\ge2$, each $V_i$ has dimension at least two.
 \end{lemma}
 \begin{proof}
-Write $A(z)=M_{C,D}(z)$. By \eqref{eq:cube} and Lemma~\ref{lem:oracle} obtain a nonsingular $k\times k$ coordinate pivot $P=A(z^0)_{a,b}$. Set
+Write $A(z)=M_{C,D}(z)$. By \eqref{eq:cube} there is a nonsingular $k\times k$ coordinate pivot $P=A(z^0)_{a,b}$. For a supplied train this is exactly the witness of Lemma~\ref{lem:oracle}. Set
 \[
  U=A(z^0)_{:,b}P^{-1},\qquad W=A(z^0)_{a,:},\qquad F(z)=A(z)_{a,b}P^{-1}.
 \]
-Since $r(C)=r(D)=k$, the columns of $U$ and rows of $W$ form bases for the joint column and row supports of the family $A(z)$. Restriction to $a,b$ gives $A(z)=UF(z)W$ and $F(z^0)=I_k$. For any partition $I,I^c$ of the blocks, the corresponding cut of rank $k$ factors $F$ as $X(z_I)Y(z_{I^c})$ through dimension $k$. At the base point the factors are inverses. Hence $F=F(z_I,z_{I^c}^0)F(z_I^0,z_{I^c})$. Extract single factors in any order. Product covectors span, so commutation holds on coefficient spaces. Finally $2\le r(K_i)\le\dim V_i$ by the component lower bound and the factorization through $V_i$.
+Since $r(C)=r(D)=k$, the columns of $U$ and rows of $W$ form bases for the joint column and row supports of the family $A(z)$. Restricting to $a,b$ gives $A(z)=UF(z)W$ and $F(z^0)=I_k$.
+
+For any partition $I,I^c$ of the blocks, the corresponding rank-$k$ cut factors $F$ as $X(z_I)Y(z_{I^c})$ through dimension $k$. At the base point the factors are inverses. Hence $F=F(z_I,z_{I^c}^0)F(z_I^0,z_{I^c})$. Extract single factors in any order. Product covectors span, so commutation extends to the coefficient spaces. Finally, when $m\ge2$ each $K_i$ is nonempty and proper. In a single component this gives $2\le r(K_i)\le\dim V_i$ by the factorization through $V_i$.
 \end{proof}
 
-Call a block open at a cut if some but not all of its axes are on the left. For each nonempty proper $Q\subset K_i$ consider the matrix of $F_i$ with the first matrix index and $Q$ on the left. Its rank equals $r(C\cup Q)$. Indeed, all other blocks act on the right, and specializing them to their base points leaves the full spans of $U,W$. This rank exceeds $k$, since equality would split a strongly connected component while preserving the witness. Adjoin the base covector to the coordinate labels on each axis. This adds only linear combinations of rows and columns. In the resulting block matrix $M_{ab}$ the all-base labels give $M_{00}=I_k$. Some Schur residual
+Call a block open at a cut if some but not all of its axes are on the left. For $Q\subseteq K_i$ consider the matrix of $F_i$ with the first matrix index and $Q$ on the left. Its rank equals $r(C\cup Q)$. Indeed, all other blocks act on the right, and specializing them to their base points leaves the full spans of $U,W$.
+
+For nonempty proper $Q$ this rank exceeds $k$, since equality would split a strongly connected component while preserving the witness. Adjoin the base covector to the coordinate labels on each axis. This adds only linear combinations of rows and columns. In the resulting block matrix $M_{ab}$ the all-base labels give $M_{00}=I_k$. Some Schur residual
 \begin{equation}\label{eq:residual}
  D_{ab}=M_{ab}-M_{a0}M_{0b}
 \end{equation}
 is nonzero. It stays nonzero under every faithful unital representation of an algebra containing the coefficients. An open block thus costs at least one rank above the dimension of that representation.
 
 \begin{lemma}[Open blocks]\label{lem:six}
-If $t$ blocks are open at a cut $Y$, then $t+2\le r(Y)+k$, even when $Y$ splits the outer axes. In particular, at most six blocks are open at any good cut.
+For any nonzero tensor and rank witness as above, with any number of components or selected blocks, let $t$ count the selected maximal blocks open at a cut $Y$. Then $t+2\le r(Y)+k$, even when $Y$ splits the outer axes. In particular, at most six blocks are open at any good cut.
 \end{lemma}
 \begin{proof}
 For each open block choose a nonzero residual $D_i$ for its split by $Y$, and denote the two factors subtracted in \eqref{eq:residual} by $A_i,B_i$. Contract the other blocks at base points and the outer axes by product covectors giving a row $u$ and a column $v$. Over an infinite extension the scalars $uv$ and $uD_iv$ can be made simultaneously nonzero by full spans and the nonvanishing of a finite product of polynomials. On each side use the base evaluation and a single chosen change in one open block at a time. By commutation across distinct blocks the resulting matrix is
@@ -347,7 +361,7 @@ All listed models are faithful, since multiplication is faithful and transpositi
 \end{proof}
 
 \begin{lemma}[Uniform spanning family]\label{lem:extract}
-If $m\ge177$, a polynomial-time procedure finds an indexed family of $N_s$ blocks whose coefficient spaces belong to a common commutative unital algebra $\A$ of dimension $s$. The product space of any $q_s$ of them is $\A$, where
+Let $m\ge177$ indexed subspaces $V_i$ of $k\times k$ matrices over any field, $k\le4$, contain the identity and have dimension at least two. Suppose elements of distinct spaces commute. There are $N_s$ indices whose spaces belong to a common commutative unital algebra $\A$ of dimension $s$. The product space of any $q_s$ of them is $\A$, where
 \[
 \begin{array}{c|rrrr}
 s&2&3&4&5\\ \hline
@@ -358,14 +372,15 @@ q_s&1&15&36&78
 A product space means the linear span of products with one factor per index.
 \end{lemma}
 \begin{proof}
-Starting with the scalar matrices, adjoin a space $V_i$ whenever the current algebra fails to contain it, recording $i$. Each step strictly increases the dimension. Thus the algebra $\mathcal B$ generated by all $V_i$ needs at most $k^2-1\le15$ indices. Exclude the recorded indices from consideration, keeping their axes in the tensor. Every remaining $V_i$ commutes with the recorded spaces by Lemma~\ref{lem:product}, hence with all of $\mathcal B$, including itself. The remaining spaces generate a commutative algebra $\mathcal C$ of dimension at most five by Lemma~\ref{lem:orbit}. Even the excluded spaces commute with $\mathcal C$.
+Starting with the scalar matrices, adjoin a space $V_i$ whenever the current algebra fails to contain it, recording $i$. Each step strictly increases the dimension. Thus the algebra $\mathcal B$ generated by all $V_i$ needs at most $k^2-1\le15$ indices. Exclude the recorded indices from consideration. Every remaining $V_i$ commutes with the recorded spaces, hence with all of $\mathcal B$, including itself. The remaining spaces generate a commutative algebra $\mathcal C$ of dimension at most five by Lemma~\ref{lem:orbit}. Even the excluded spaces commute with $\mathcal C$.
 
-Choose a unital subalgebra $\A\subseteq\mathcal C$ of least dimension $s\ge2$ containing at least $N_s$ remaining spaces, counting repeated spaces at distinct indices separately. This is possible since at least $162$ indices remain. Take any $N_s$ such indices. Their spaces generate $\A$, since an algebra of smaller dimension $t$ containing them would contain $N_s\ge N_t$ spaces. As before, at most $s-1\le4$ of these indices suffice. Thus we can enumerate subfamilies of at most four indices, form the algebras they generate and test containment. Closing spans under multiplication takes at most $15$ strict enlargements.
+Choose a unital subalgebra $\A\subseteq\mathcal C$ of least dimension $s\ge2$ containing at least $N_s$ remaining spaces, counting repeated spaces at distinct indices separately. This is possible since at least $162$ indices remain. Take any $N_s$ such indices. Their spaces generate $\A$, since an algebra of smaller dimension $t$ containing them would contain $N_s\ge N_t$ spaces. As before, at most $s-1\le4$ of these indices suffice. Thus among $u$ remaining indices a generating family can be chosen from at most $\sum_{j=0}^4\binom uj\le5(u+1)^4$ candidates.
 
 For $s=2$ each chosen space is the whole algebra. Otherwise suppose the product space $P$ of some $q_s=N_{s-1}$ chosen spaces is proper in $\A$. It contains each factor since every factor contains $1$. If $P$ is a subalgebra it contradicts minimality. If not, the stabilizer $B=\{a\in\A:aP\subseteq P\}$ is a unital subalgebra properly contained in $P$, since $1\in P$. Its dimension is at most $s-2$. Starting from the identity line, the number of strict growth steps in forming $P$ is \emph{at most} $\dim P-1\le s-2$. A factor causing no growth stabilizes the current product and, by commutativity, every later product. It thus lies in $B$. For $s=3,4,5$ this puts at least $14,34,75$ factors in dimensions at most $1,2,3$, respectively. The first is impossible and the others contradict minimality.
 \end{proof}
 
-\section{What a cut sees}\label{sec:module}
+\section{The action at a cut}\label{sec:module}
+From now through Section~\ref{sec:repair}, take a target in a single component with at least $177$ selected maximal blocks. Lemma~\ref{lem:product} supplies the hypotheses of Lemma~\ref{lem:extract}. All axes, including those of blocks excluded during extraction, remain in the tensor.
 Let $\mathcal F$ index the $N_s$ blocks of Lemma~\ref{lem:extract}. At a cut $Q$, freeze disjoint groups $\mathcal F_L,\mathcal F_R\subseteq\mathcal F$ of $q_s$ blocks each, wholly on the left and right, respectively. Designate a set $\mathcal D$ of indices with
 \[
  \mathcal F_L\cup\mathcal F_R\subseteq\mathcal D\subseteq\mathcal F .
@@ -414,6 +429,7 @@ Along nested cuts, keep the base points, algebra and union of designated axes fi
 Compare any earlier and later cut. Fixing the intervening exterior coordinates to $z$ gives a map from the later function space to the earlier one, sending $w_{v,y}$ to $w_{v,(z,y)}$. These restrictions commute with the action. Together their images span the earlier space since every earlier generator occurs this way. Every vector of $E^*$ is killed by some nonzero element of the square-zero plane $N$, whereas no vector of $E$ outside $N$ has that property. Thus every module map $E^*\to E$ has image in $N$, excluding $E$ earlier and $E^*$ later. The argument places no restriction on intervening ranks.
 \end{proof}
 
+\begin{samepage}
 \begin{example}[A change can be essential]\label{ex:switch}
 Over any field take $\A=K1\oplus N$ with $N=\langle u,v\rangle$ and $N^2=0$. Specify a block on four binary axes by its multilinear coefficient polynomial
 \[
@@ -423,15 +439,18 @@ With the two matrix-index axes kept at opposite ends, the order $x,y,w,t$ gives 
 
 Now take the seven-axis tensor $f(\ell F r')$ with $\ell,r'$ ranging over $1,u,v$ and $f$ over the dual basis. The order $\ell,x,y,f,w,t,r'$ gives $3,4,4,4,4,3$ at its internal cuts. While $f$ is on the right, the columns with $r'=1$ give the dual action and the others are duplicates or zero, since $f(r'\,\cdot)$ is a dual basis vector or zero. Once $f$ is on the left, the rows with $\ell=1$ give the regular action in the same way.
 \end{example}
+\end{samepage}
 
 \section{Removing and restoring a block}\label{sec:repair}
-For each $i\in\mathcal F$ let $\mathcal P_i$ list the isomorphism types of faithful actions of size at most three in which $K_i$ admits an order with $R_i(\rho,A)\le4$ for every prefix $A$, including both endpoints. Store any one successful order for each such type. The lists use the same identification of the algebra over the common algebraic closure. Section~\ref{sec:count} explains their computation.
+Suppose no single-axis projection applies at $S$. For each $i\in\mathcal F$ let $\mathcal P_i$ list the isomorphism types of faithful actions of size at most three in which $K_i$ admits an order with $R_i(\rho,A)\le4$ for every prefix $A$, including both endpoints. Use the same algebra and field throughout, and store any one successful order per type. Section~\ref{sec:count} relates these lists to smaller intervals and auxiliary tensors.
 
 \begin{theorem}[Deletion and repair]\label{thm:repair}
-With the family of Lemma~\ref{lem:extract}, if $s\ge4$ then $S$ is unreachable. Otherwise the lists determine a block $K_*$ such that $S$ and $Y=S\setminus K_*$ have equivalent reachability. From any path to $Y$ with $m$ steps one can recover a path to $S$ by testing at most $72(m+1)$ orders given the stored data.
+With the family of Lemma~\ref{lem:extract}, if $s\ge4$ then $S$ is unreachable. Otherwise the lists determine a block $K_*$ such that $J\subseteq Y=S\setminus K_*\subsetneq S$ and $S,Y$ have equivalent reachability from $J$. For every path to $Y$ with $m$ steps, the stored data give at most $72(m+1)$ trial words, each of length at most $3d$ on a component of $d$ axes. At least one is a path to $S$.
 \end{theorem}
 \begin{proof}
-For $s=2$ each size-three action in Lemma~\ref{lem:orbit} contains $E$ as a summand. Thus every nonempty list contains $E$. There are at most two further types, one per character, so at most two distinct maximal lists under inclusion. Some maximal list $\mathcal P_*$ contains the lists of at least eight of the $15$ indices, including $*$. For $s=3$ the tests for $E$ and $E^*$ agree on existence by transposition and reversal of the order, so a maximal list contains all $36$ lists. Choose $*$ this way before seeing the path and set $\G=\{i\in\mathcal F:\mathcal P_i\subseteq\mathcal P_*\}$.
+For $s=2$ each size-three action in Lemma~\ref{lem:orbit} contains $E$ as a summand. Thus every nonempty list contains $E$. There are at most two further types, one per character, so at most two distinct maximal lists under inclusion. For $s=3$ the tests for $E$ and $E^*$ agree on existence by transposition and reversal of the order.
+
+Before seeing any shortened path, choose $*$ maximizing the cardinality of $\G=\{i\in\mathcal F:\mathcal P_i\subseteq\mathcal P_*\}$. Any maximizer works. For $s=2$ at most two maximal lists together cover all $15$ indices, so $|\G|\ge8$. For $s=3$ some list contains all $36$ lists, so $\G=\mathcal F$.
 
 Lemma~\ref{lem:proj} and \eqref{eq:cube} project any path to $S$ onto one to $Y$. Conversely, let $w$ be any successful order from $J$ to $Y$ with cuts $Q_j$ after $j$ steps. Throughout, $K_*$ stays on the right. Track the blocks indexed by $\G\setminus\{*\}$. They start on the right since the witness contains $J$, and finish on the left. For the rejection case $s\ge4$ suppose instead that a path to $S$ exists and track all of $\mathcal F$ without deletion.
 
@@ -465,25 +484,33 @@ Put $B=K_i$ and $Z=K_*$. The type at the chosen cut $Q_t$ belongs to $\mathcal P
 
 Fix the two frozen groups at $Q_t$. At every earlier cut $Q_j$ the right group is still on the right, so $r(Q_j\setminus B)\le r(Q_j)$. At every later cut the left group remains on the left, so $r(Q_j\cup B\cup Z)\le r(Q_j)$. These two applications of the one-sided movement rule cover the entire path, including cuts outside $[a,b']$.
 
-There is no need to identify the action at a cut. Try all family indices, all $m+1$ gaps of $w$ and all possible types. The number of index and type pairs is at most $15\cdot3$ for $s=2$ and $36\cdot2$ for $s=3$. Store the empty word for each failed test. Each slot then has length at most $d$. Keep both slots for $s=3$ even if they represent the same type. Check every trial, including duplicates and inapplicable choices. It must have no repetitions, list exactly $S\setminus J$ and give good cuts at every prefix starting from $J$. For the choice established above, any stored successful orders of that type give a valid path.
+\paragraph{The trial words.}
+There is no need to identify the action at a cut. Try all family indices, all $m+1$ gaps of $w$ and all possible types. The number of index and type pairs is at most $15\cdot3$ for $s=2$ and $36\cdot2$ for $s=3$. Use the empty word for failed tests and keep both slots for $s=3$ even if they represent the same type. Each trial uses part of $w$ and two stored words of length at most $d$ each, giving length at most $3d$.
+
+Check every trial, including duplicates and inapplicable choices. It must have no repetitions, list exactly $S\setminus J$ and give good cuts at every prefix starting from $J$. For the choice established above, any stored successful orders of that type give a valid path.
 \end{proof}
 
 \clearpage
-\section{Bounding the recursion}\label{sec:count}
+\section{Search tables and their size}\label{sec:count}
+Use $d$ for the size of one component until we combine the bounds. We first account for the orders used in Theorem~\ref{thm:repair}. A test in dimension three is a separate interval problem with a direct query bound. A test in dimension two can use another table on the same component.
+
+\subsection{Which orders go into the lists?}
 For a size-three test of $B=K_i$, give $\rho(F_i)$ two new axes $\ell,r'$ of dimension three for its matrix indices. Keep each original axis $j$ with $n_j+1$ labels, including its base covector. Outside $B$ the tensor ignores these labels, so those axes only repeat columns when held on the right. Use boundaries
 \[
  J=\{\ell\},\qquad H=\{r'\}\cup(V\setminus B).
 \]
-For $A\subseteq B$ the auxiliary cut at $J\cup A$ has rank $R_i(\rho,A)$, since the extra base labels contribute only linear combinations. At all base labels the matrix is $I_3$, so both boundary ranks and $h(J,H)$ are three. Proposition~\ref{prop:high} solves the test in at most $|B|^4+1$ rank queries, including on failure. For $s=3$ always fill the dual slot by reversing the regular word. We never need to decide whether the two actions are isomorphic. For size two we work in the original component, where different tests can share their answers.
+For $A\subseteq B$ the auxiliary cut at $J\cup A$ has rank $R_i(\rho,A)$, since the extra base labels contribute only linear combinations. At all base labels the matrix is $I_3$, so both boundary ranks and $h(J,H)$ are three. Proposition~\ref{prop:high} solves this interval in at most $|B|^4+1$ capped rank queries, including on failure.
 
-\paragraph{Projection between boundaries.}
+For $s=3$ a single test of $E$ suffices. Reverse the successful word for the dual slot, or mark both as failures. Use the success flags of the two slots when comparing lists. They always agree, so keeping both preserves every inclusion used to choose $*$ even if the actions are isomorphic. For $s=2$ use the auxiliary test for every $E\oplus K_\chi$ with $\chi$ a character over the working field. There may be no such character. It remains to supply the two-dimensional regular test.
+
+\subsection{Reusable intervals}
 For an integer $k\ge0$, call a tensor \emph{linked at $k$} if $h(X,Y)\ge k$ for all disjoint nonempty groups $X,Y$. In such a tensor suppose $D$ is a nonempty proper side with $r(D)\le k$. If $D\cup X\ne V$, then $h(D,(D\cup X)\compl)=r(D)=k$, so Lemma~\ref{lem:proj} gives $r(D\cap X)\le r(X)$. Taking complements gives $r(D\cup X)\le r(X)$ when $D\cap X\ne\varnothing$.
 
 Let $L,R$ partition the exterior of an interior $B$, both nonempty and of rank at most $k$. If $X$ meets $L$ and misses at least one axis of $R$, first unite $X$ with $L$ and then intersect with $R\compl$. This gives
 \begin{equation}\label{eq:boundary}
  r\big(L\cup(X\cap B)\big)\le r(X).
 \end{equation}
-Call a nonempty proper side $B$ of rank $k$ \emph{strong} if no cut of rank at most $k$ crosses it in four nonempty regions. A sufficient condition is $r(L\cup A)>k$ for every $\varnothing\ne A\subsetneq B$. Indeed, for a crossing cut, either it or its complement meets $L$ and misses part of $R$, so \eqref{eq:boundary} rules out rank at most $k$.
+Call a nonempty proper side $B$ of rank $k$ \emph{strong} if no cut of rank at most $k$ crosses it in four nonempty regions. For $r(B)=k$ a sufficient condition is $r(L\cup A)>k$ for every $\varnothing\ne A\subsetneq B$. Indeed, for a crossing cut, either it or its complement meets $L$ and misses part of $R$, so \eqref{eq:boundary} rules out rank at most $k$.
 
 \begin{lemma}[Strong sides]\label{lem:strong}
 Every block requiring a size-two test is a strong side of rank two in the original component. The test agrees at every prefix with an interval in that component.
@@ -507,30 +534,90 @@ Swapping a pair complements the internal set and reverses the order, since compl
 Orient the strong sides away from one reference axis. They form a laminar family on the remaining $d-1$ axes. Add all singletons and the full set of those $d-1$ axes. The inclusion tree has $d-1$ leaves and at least two children at each internal node, hence at most $2(d-1)-1$ nodes. Counting both orientations gives the bound. For $d\le1$ there are no strong sides.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}, upper bound]\label{pr:upper}
-Solve each component by backward reachability, starting with empty boundaries. Within an interval with boundaries $J,H$, start at target $H\compl$. Reject excessive ranks and known failures, and return the empty path at $J$. If a single-axis projection applies, make just that recursive call and append the removed axis on success. Otherwise use successive rank gains to find a witness and form the implications. For fewer than $177$ selected maximal blocks, try each possible last axis in $S\setminus J$, storing failure if all trials fail. For at least $177$, apply Lemma~\ref{lem:extract}, reject for $s\ge4$, and otherwise compute the lists and use Theorem~\ref{thm:repair} with one recursive target.
+At a target $S$ in an interval starting at $J$, every block $B$ requested by the regular test in dimension two satisfies $|B|<|S\setminus J|$. Indeed, it is one of at least $177$ disjoint nonempty blocks in $S\setminus J$.
 
-By Lemmas~\ref{lem:strong} and~\ref{lem:reuse}, cache each size-two interval by its interior in the original component, recording the boundary orientation and saving failures as well. Each new interval has strictly smaller interior, since it is one of at least $177$ disjoint nonempty blocks inside $S\setminus J$. Within an interval each recursive target shrinks. Correctness follows by induction on interval length and then target size, since repair works for any returned path.
+\paragraph{Order of the intervals.}
+Take \emph{all} strong sides of rank two that admit a pair of nonempty boundaries of rank at most two. For each such interior fix one pair. For $t=0,\ldots,d-1$ install a table for every one of these interiors of size $t$, preserving all earlier tables. Construct the full interval last. A request from Lemma~\ref{lem:strong} always refers to an earlier stage. Lemma~\ref{lem:reuse} gives the requested answer, reversing a saved word if needed and preserving a failure.
 
-For a component of $d\ge2$ axes, encode a branching target using the very witness that produced its blocks. Record the axes added to $J,H$, then one representative axis per selected maximal block. The forced choices and closure under implications recover the target. Use $176$ slots for representatives and pad unused slots with blanks. The initial interval needs at most three further slots per side. Each cached interval needs only two per side since $h(J,H)\ge2$. With $d+1$ choices per slot, Lemma~\ref{lem:reuse} bounds the total number of distinct branching targets, counted with their intervals, by
+\subsection{Local rules and evaluation of the tables}
+Fix an interval $(J,H)$, write $G=H\compl$ and call $S$ a target if $J\subseteq S\subseteq G$. A rule specifies a set of children $Y$ with $J\subseteq Y\subsetneq S$. For any word returned by a child it supplies a set of trial words for $S$. Choose rules as follows.
+\begin{enumerate}
+\item If $S=J$ or $r(S)>4$, use no children.
+\item If a single-axis projection from $S$ is possible, choose one. With $i$ the removed axis, use the sole child $S\setminus\{i\}$ and append $i$ to the returned word.
+\item Otherwise use successive rank gains to obtain a witness as in Section~\ref{sec:paths}. If fewer than $177$ maximal blocks are selected, use every child $S\setminus\{i\}$ for $i\in S\setminus J$. For each returned word try appending every axis of $S\setminus J$.
+\item For at least $177$ blocks, use Lemma~\ref{lem:extract}. If $s\ge4$, use no children. Otherwise use the lists to choose the block of Theorem~\ref{thm:repair}. The sole child deletes that block, and its returned word gives the trial words of the theorem.
+\end{enumerate}
+For a given interval, these choices use ranks, witnesses, the earlier tables and the separate auxiliary tests. They require no answer to the current reachability question.
+
+Two properties suffice for correctness. First, if $S\ne J$ admits a path, then some child admits a path. Second, for \emph{every} path to any child at least one of its trials is a path to $S$. For the branching rule, take the last axis of a path for the first property and append the missing axis for the second. The two single-child rules have these properties by projection and repair. A childless target distinct from $J$ is unreachable.
+
+\paragraph{Which rows are used?}
+Write $\mathcal C(S)$ for the children. Form the dependency sets starting at the final target,
 \[
- (d+1)^{182}+(4d-6)(d+1)^{180}=O(d^{182}).
+ X_0=\{G\},\qquad X_{u+1}=\{G\}\cup\bigcup_{S\in X_u}\mathcal C(S).
 \]
-A single axis needs no branching. The strict decreases preclude reentry into an unresolved state. Each branching target expands at most once, since success propagates immediately within its interval and failures are stored. Each has at most $d$ trials, with at most $d$ steps between branches or from an interval entry to its first branch. Each new interval is charged separately. Size-three tests take polynomial time and generate no recursive calls.
+They are increasing. A target reached for the first time at depth $u$ has size at most $|G|-u$, since each step removes at least one axis. Thus $X_{|G|}$ is closed under taking children.
 
-In a product representation, Lemma~\ref{lem:oracle} returns $k$ coordinate rows, $k$ coordinate columns and a common base point. The normalization in Lemma~\ref{lem:product} expresses each $F_i$ using linear combinations of at most $k^2$ trains in the same restricted order. Propagating coefficient spans jointly yields $V_i$. Further algebra operations use dimension at most $16$.
+\paragraph{Success and failure.}
+Use one row per target in $X_{|G|}$, filling the rows in order of increasing cardinality. Include the empty word at every row. Add the trials from every child that returned a word. A failed child contributes nothing. Keep any candidate that lists exactly $S\setminus J$ without repetitions and gives good cuts at all prefixes starting from $J$. Record failure if none passes.
 
-At width four $j\le5$, so evaluations use $\mathbb Q$ or a fixed finite extension with at least six elements. Lemma~\ref{lem:orbit} applies over either evaluation field. Write $K$ here for its algebraic closure. For $s=3$ a single search for $E$ supplies both slots over $K$. When $s=2$, test $E$ and all $E\oplus K_\chi$. In this case choose a basis $1,a$ with $a^2=\alpha a+\beta 1$. The possible $\chi(a)$ are the distinct roots of
+By induction on $|S|$ every row reports failure exactly when $S$ is unreachable. At $J$ the empty word passes exactly when $J$ is good. For any other reachable target, a successful child exists by the first property and induction. Whatever word was stored for that child, the second property supplies a passing trial. The final check ensures that every returned word is valid.
+
+A row has at most $d$ children. Each child contributes at most $72(d+1)$ trials, each of length at most $3d$, by Theorem~\ref{thm:repair} or by single-axis extension. Including the empty word gives the bound $72d(d+1)+1$.
+
+\subsection{Counting targets and assembling the order}
+Call a reached target a branch if it has at least two children. Fix an integer $a\ge0$ such that $h(J,H)+a\ge4$. Only the third rule can branch. Encode each branch by recording the axes added to $J,H$ in the witness that produced its blocks, and one representative per selected maximal block. Forced choices and closure under implications recover the target. Each side needs at most $a$ slots and the representatives at most $176$ slots. Allowing blanks, the number $f$ of branches satisfies
 \[
- X^2-\alpha X-\beta=0 .
+ f\le(d+1)^{2a+176}.
 \]
-Splitting this polynomial for the enumeration uses a further extension of degree at most two. For a fixed finite field enumerate roots in its quadratic extension. For $\mathbb Q$ test the discriminant for a rational square and use a quadratic basis if needed.
+The bound also controls the nonbranching rows. Summing the numbers of children over $X_u$ gives at most $|X_u|+df$, so
+\[
+ |X_{u+1}|\le |X_u|+1+df,\qquad
+ |X_{|G|}|\le1+|G|(1+df)\le\tabbound_{2a+176}(d).
+\]
+Grouping the reached targets by cardinality counts each exactly once.
 
-Add artificial boundary indices to constant sums of restricted trains. Each size-two call restarts from the original component, so extension degrees and coefficient sizes do not accumulate. Bounded construction depth and Lemma~\ref{lem:oracle} give polynomial bit lengths. For smaller thresholds apply Lemma~\ref{lem:pad} before searching. In the resulting order, reconstruct from the original input over the original field by Proposition~\ref{prop:verify}.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]\label{pr:upper}
+For the full interval, $h(\varnothing,\varnothing)=1$ and we may take $a=3$. Each saved interval has nonempty boundaries, so $h(J,H)\ge2$ and we may take $a=2$. Lemma~\ref{lem:reuse} bounds the number of interiors by $c_d=\max(0,4d-6)$. Counting each interior once, the total numbers of branches and rows in this component are therefore bounded, respectively, by
+\[
+ (d+1)^{182}+c_d(d+1)^{180},\qquad
+ \tabbound_{182}(d)+c_d\tabbound_{180}(d).
+\]
+
+To sum the row bounds, put $R(d)=\tabbound_{182}(d)+c_d\tabbound_{180}(d)$. For positive integers $u,v$,
+\[
+ \tabbound_e(u)+\tabbound_e(v)\le\tabbound_e(u+v).
+\]
+Indeed, increase both powers to $(u+v+1)^e$ and expand the right side. A single cross term $uv(u+v+1)^e$ absorbs the extra constant on the left. Since $c_u+c_v\le c_{u+v}$ and $\tabbound_{180}$ is increasing, $R(u)+R(v)\le R(u+v)$ as well. The components partition the axes into nonempty sets. Thus a single evaluation of $R$ at the total number of axes bounds all rows together. The per-row bounds also hold with this total in place of the component size.
+
+Apply Lemma~\ref{lem:pad} with $4-b$ fresh labels and extend scalars to $K(t)$. If this tensor is zero, any permutation works. Otherwise take a nonzero entry and use the components of Lemma~\ref{lem:components}. A failure in any full component interval rules out an order for the whole tensor. If all of them succeed, concatenate their returned orders. This gives precisely the two alternatives at width four.
+
+Extension preserves the rank of every ordinary cut. Removing the padding therefore gives the same success or failure for the original width bound $b$ and preserves the successful permutation itself. Proposition~\ref{prop:verify} now realizes the unpadded tensor in that order over $K$.
 \end{proof}
 
-\section{Hardness at five}\label{sec:hard}
-A unary instance of \textsc{3-Partition} \cite{gj} consists of $m\ge1$, a positive integer $B$, and positive weights $a_1,\ldots,a_{3m}$ with $\sum_i a_i=mB$ and $B/4<a_i<B/2$. Encode $B,a_1,\ldots,a_{3m}$ in order, writing each $n$ as $1^n0$. The number of weights determines $m$. We ask whether the item indices can be partitioned into triples of sum $B$. Equal weights retain distinct indices. This problem is strongly NP-complete. Use colors $0,1,N$.
+The order argument holds over any infinite extension of $K$. It also works at $b=0$ with four fresh labels. The train realization uses $b\ge1$ because bond dimensions are positive.
+
+\subsection{The bound on encoded trains}
+We now use $d$ for the total number of axes. Name the axes by their positions in the supplied order. Write the header $d,n_1,\ldots,n_d,w_1,\ldots,w_{d-1}$, followed by all cores in order, slice by slice and within each slice in row-major order. Encode a natural number $a$ as $1^\ell 0s$, where $s$ is the binary expansion of $a+1$ of length $\ell$, least significant bit first.
+
+Use nonempty coefficient words with a reader that recovers each coefficient and leaves any following bits intact. For a reduced rational $p/q$ with $q>0$, write the sign bit $[p<0]$ and the natural codes of $|p|$ and $q$. Over a fixed finite field, fix a list containing every element and encode $x$ by the bits $[a=x]$ in list order.
+
+\begin{corollary}[Arbitrary bit strings]\label{cor:bits}
+The decoder rejects precisely the strings outside the image of the encoding. On any other string of $N$ bits it recovers the unique train with axes numbered in input order that encodes to that string. Its axis count, physical dimensions, bonds and individual coefficient word lengths are all at most $N$.
+
+For $1\le b\le4$ the tables for the decoded train have at most $R(N)$ rows in total. They report failure exactly when $w(T)>b$. On success the returned order admits a train of width at most $b$ over the original field.
+\end{corollary}
+\begin{proof}
+Parse the header and the declared entries, require positive axis count, dimensions and bonds, require the stream to end and compare the re-encoding to the input. Each integer or coefficient reader consumes exactly its word on a valid stream. Thus a valid train is recovered, with its bonds and entries unchanged up to naming the axes by position. Any nonempty suffix appended to its code causes rejection. Conversely, the comparison ensures that every accepted string is the code of the train returned.
+
+The $\sum_{i=1}^d n_i w_{i-1}w_i$ entries use at least one bit each. Since all dimensions are positive, this bounds $d$, the physical dimensions and the bonds by $N$. Every coefficient word is a substring of the input. Theorem~\ref{thm:main} gives the result since $R(d)\le R(N)$.
+\end{proof}
+
+\clearpage
+\section{An exact rank gap from packing}\label{sec:hard}
+For a unary instance of \textsc{3-Partition} \cite[Section~4.2, Theorem~4.4 and problem SP15]{gj}, take $m\ge1$, a positive integer $B$, and positive weights $a_1,\ldots,a_{3m}$ with $\sum_i a_i=mB$ and $B/4<a_i<B/2$. Encode $B,a_1,\ldots,a_{3m}$ in order, writing each $n$ as $1^n0$. The number of weights determines $m$. A packing groups the indices into triples of sum $B$. Equal weights retain distinct indices.
+
+We construct a binary tensor using three matchings, one for each color $0,1,N$. An order of width five will have to allocate disjoint portions of a clock path to the items. A packing will give just such an order.
 
 \paragraph{Paths.}
 A clock path from $s$ to $t$ has $m$ bins of edge word $(0,1)^B\,0$. Consecutive bins are separated by a single step of two parallel edges of colors $1,N$. Each item $a$ has its own disjoint path with edge word
@@ -562,8 +649,8 @@ The edges of each color form a matching. Each vertex other than $s,t$, including
 }
 \end{tikzpicture}
 
-\small\emph{For $a=2$, five demands force at least four clock advances.}\\
-\small In the construction the clock advances once at each of the four neutral edges shown.
+\small\emph{Clock steps (top) and the active part of an item of weight two (bottom).}\\
+\small Dashed lines align demands in the active part of the item with clock positions. The displayed order advances once at each $N$ edge.
 \end{center}
 
 \paragraph{Coefficients.}
@@ -618,20 +705,26 @@ Immediately after the first endpoint bit in the order, its endpoint is split and
 Over any field, the tensor has an order of width at most five exactly when the instance has a packing. Every such order yields a packing and has width exactly five. A packing gives a single order that works over every field.
 \end{proposition}
 \begin{proof}
-Reverse a successful order if necessary so that $s$ is on the left at the central cuts. Call item $i$ \emph{active} at every cut where the number of its vertices read lies between $9$ and $9+4a_i$ inclusive. At least nine of its vertices remain unread, so Lemma~\ref{lem:guards} applies throughout. The clock and the item must each have a crossing edge. By \eqref{eq:colors} there is exactly one of each, the two colors differ, and the rank is five. No other item is open. The clock cannot be at a separator. Its read vertices form a prefix from $s$, and those of the item form a prefix from one end. This holds even at the neutral edges between demands.
+\emph{From an order to a packing.} Reverse a successful order if necessary so that $s$ is on the left at central cuts. Item $i$ is \emph{active} when the number of its vertices read lies between $9$ and $9+4a_i$ inclusive. At least nine of its vertices then remain unread, so Lemma~\ref{lem:guards} applies throughout the active period.
 
-Let $p$ count the internal clock vertices read, whether or not they form a prefix. This count never decreases and increases by at most one per step. While an item is active, $p$ is the index of the crossing clock step in the path from $s$, with the first step numbered zero. With $Q=2B+2$, we have $p\bmod Q\le2B$ throughout, so $j_i=\lfloor p/Q\rfloor$ stays fixed. At the demand counts $9+2r$ for $0\le r\le 2a_i$, the item colors alternate $1,0,\ldots,1$ from either end by symmetry of the word. The clock colors therefore alternate $0,1,\ldots,0$, giving $p\bmod 2=r\bmod 2$. For the clock positions $p_i^-,p_i^+$ at the first and last demands we obtain
+The clock and the active item must each have a crossing edge. By \eqref{eq:colors} there is exactly one of each, the colors differ, and the rank is five. No other item is open. The clock cannot be at a separator. Its read vertices form a prefix from $s$, and those of the item form a prefix from one end. This holds even at the neutral edges between demands.
+
+Let $p$ count the internal clock vertices read, whether or not they form a prefix. This count never decreases and increases by at most one per step. During the active period of item $i$, the crossing clock step has index $p$, starting at zero. Put $Q=2B+2$. Since $p\bmod Q\le2B$ throughout that period, the bin index $j_i=\lfloor p/Q\rfloor$ stays fixed in $\{0,\ldots,m-1\}$.
+
+At the demand counts $9+2r$ for $0\le r\le 2a_i$, the item colors alternate $1,0,\ldots,1$ from either end by symmetry of the word. The clock colors therefore alternate $0,1,\ldots,0$, giving $p\bmod 2=r\bmod 2$. For the clock positions $p_i^-,p_i^+$ at the first and last demands we obtain
 \[
  p_i^+-p_i^-\ge2a_i,\qquad
  [p_i^-,p_i^+)\subseteq [j_iQ,j_iQ+2B).
 \]
 The active periods are disjoint in time. By monotonicity of $p$ the half-open intervals on the left are disjoint even if consecutive items share an endpoint position or the clock is read out of order in the gaps. Thus $2\sum_{i:j_i=j}a_i\le2B$ in each bin $j$. The total weight forces equality, and the strict size bounds force three items per bin.
 
-Conversely, given a packing, read the bits of $s$, then process the bins in order. Within each bin read the items in index order, each from its first vertex. For weight $a$ advance the clock once just after reading each of the vertices numbered $10,12,\ldots,8+4a$. At each advance the crossing item edge is neutral. Between advances the nonneutral item color is opposite to the clock color. This uses $2a$ advances and starts and ends on clock color zero. Each bin uses exactly $2B$ advances. Between bins, with no item open, read two internal clock vertices to expose the parallel edges and then reach the first zero of the next bin. This accounts for all $2mB+2(m-1)$ internal vertices. Finish with the bits of $t$ in reverse order. Inside either endpoint block the smaller side has at most two bits, giving rank at most four. All other cuts have rank at most five by \eqref{eq:colors}. This order depends only on the packing, so it works over every field.
+\emph{From a packing to an order.} Read the bits of $s$, then process the bins in order. Within each bin read the items in index order, each from its first vertex. For weight $a$ advance the clock once just after reading each of the vertices numbered $10,12,\ldots,8+4a$. At each advance the crossing item edge is neutral. Between advances the nonneutral item color is opposite to the clock color. This uses $2a$ advances and starts and ends on clock color zero.
+
+Each bin uses exactly $2B$ advances. Between bins, with no item open, read two internal clock vertices to expose the parallel edges and then reach the first zero of the next bin. This accounts for all $2mB+2(m-1)$ internal vertices. Finish with the bits of $t$ in reverse order. Inside either endpoint block the smaller side has at most two bits, giving rank at most four. All other cuts have rank at most five by \eqref{eq:colors}. This order depends only on the packing, so it works over every field.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:gap}]\label{pr:lower}
-The supplied order reads the bits of $s$, the items in index order, the internal clock vertices in sequence, and the bits of $t$. Each item is read consecutively from its first vertex. While we read the items the clock stays at its first zero. At most one item edge crosses, so the rank is at most six by \eqref{eq:colors}. During the clock traversal only the clock contributes crossings, giving rank at most five even at a separator. Inside either endpoint the rank is at most four. The first item's eleventh edge has color zero for every positive weight. Thus after the first $3+11=14$ axes the rank is $2^2+1+1=6$.
+The supplied order reads the bits of $s$, the items in index order, the internal clock vertices in sequence, and the bits of $t$ in forward order. Each item is read consecutively from its first vertex. While we read the items the clock stays at its first zero. At most one item edge crosses, so the rank is at most six by \eqref{eq:colors}. During the clock traversal only the clock contributes crossings, giving rank at most five even at a separator. Inside either endpoint the rank is at most four. The first item's eleventh edge has color zero for every positive weight. Thus after the first $3+11=14$ axes the rank is $2^2+1+1=6$.
 
 Construct the TT without a packing. Store the first two bits of $s$, then use the third to choose the color and, if needed, the endpoint bit. Between the endpoint blocks, store the color and the bit already read on each crossing edge of that color. The edge lists depend only on position, so the number of states is \eqref{eq:colors}. At an unmatched ordinary vertex check its constraint. An opening edge records the observed bit. A closing edge checks equality with the recorded bit for colors $0,1$ and inequality for $N$, then removes the record. Failed tests have no transition.
 
@@ -642,18 +735,19 @@ Just before $t$, the color and the recorded bit, if any, determine $q$. On readi
 \]
 Check and discard each bit in turn, using $4,2,1$ states after the successive bits of $t$. Give each allowed transition weight one and all others weight zero. Each physical slice has at most one transition from each state. Thus a bit string has exactly one accepting path if it satisfies the constraints and none otherwise, over any field. All bonds have dimension at most six. Since the fourteenth cut has rank six, its bond has dimension six as well.
 
-For $b\ge5$ apply Lemma~\ref{lem:pad} with $b-5$ fresh labels. The physical dimension becomes $b-3$, and each internal bond and nontrivial cut rank increases by $b-5$. In particular the fourteenth cut still attains both maxima, now $b+1$. By Proposition~\ref{prop:packing} the optimum is $b$ if a packing exists and $b+1$ otherwise. In the first case the order constructed from a packing works over every field.
+For $b\ge5$ apply Lemma~\ref{lem:pad} with $b-5$ fresh labels. The physical dimension becomes $b-3$, and each internal bond and nontrivial cut rank increases by $b-5$. In particular the fourteenth cut still attains both maxima, now $b+1$. By Proposition~\ref{prop:packing} the optimum is $b$ if a packing exists and $b+1$ otherwise. Padding preserves the deterministic zero-one transitions. Choose the order from any packing if one exists and the supplied order otherwise. This one choice is optimal over every field.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}, lower bound]
-The binary train lists at most $2\cdot6^2$ entries per layer. For general fixed $b\ge5$ the bound is $(b-3)(b+1)^2$. Axis numbers are implicit in the supplied order, so the output uses $O_b(d)$ bits. The paths have linear size in the unary input. Scanning their edges at each cut suffices to list the crossing states and write the transition tables in polynomial time. Send any malformed input to the construction for $B=15$ with three items of size four and three of size six, an impossible instance by parity. This gives the reduction on all strings. Proposition~\ref{prop:verify} gives membership in $\NP$. The input-order rank condition can itself be checked by the fixed-size rank tests.
-\end{proof}
+\paragraph{All unary strings.}
+The construction extends to every bit string. Parse the runs $1^n0$, check the instance conditions, and require re-encoding to reproduce the string. On any failure take $B=15$ with three weights four and three weights six. This is a valid instance with no packing, since the weights are even. Thus for every string and every $b\ge5$, the resulting train admits an order of width at most $b$ exactly when the string encodes a valid instance with a packing.
 
-\section{Limits and further questions}
-The polynomial bound at four leaves a large gap between recognition and practical search. Can the dependence on the number of blocks be reduced further? Does the binary restriction retain hardness at every larger fixed threshold? A separate question is the threshold for sparse lists of nonzero entries. In each case it matters whether the algorithm sees the tensor or just answers to cut queries.
+\section{Scope of the bounds}
+Through width four, a table can keep just one order per successful row because the repair step accepts any successful order of the smaller target. The row bound covers all components, including failed searches, and also holds with input length in place of axis count. It excludes the construction of the rules, the separate tests in dimension three and the bit cost of rank queries.
+
+From width five on, the packing construction gives deterministic zero-one trains with an order that is optimal over every field. The axes have dimension $b-3$, hence are binary at five. The equivalence on unary strings does not bound the cost of producing encoded cores. Both results leave the analysis of bit costs on explicit trains over the rationals and fixed finite fields for separate work.
 
 \paragraph{Draft status and assistance.}
-This working text was prepared with substantial AI assistance from research notes and computational checks. The arguments are proposed for independent review. No claim of completed Lean verification, independent human peer review or established priority is made. The executable checks concern parts of the proofs. They do not implement the full polynomial-time recognition procedure.
+This working text was prepared with substantial AI assistance from research notes and computational checks. The accompanying Lean development formalizes the search tables, reconstruction and uniform gap. See the repository README for a guide to the proofs and their checks. The results give no running time for the full search on encoded inputs. This draft is for independent review and makes no claim of human peer review or priority.
 
 \clearpage
 \begin{thebibliography}{9}
@@ -672,8 +766,8 @@ Deterministic identity testing for sum of read-once oblivious arithmetic branchi
 In \emph{CCC 2015}, LIPIcs 33, 323--346.
 \href{https://doi.org/10.4230/LIPIcs.CCC.2015.323}{doi:10.4230/LIPIcs.CCC.2015.323}.
 \bibitem{mir} M. Mirzakhani.
-\href{https://old.maa.org/sites/default/files/pdf/pubs/mirzakhani.pdf}{A simple proof of a theorem of Schur}.
-\emph{Amer. Math. Monthly} 105 (1998), 260--262.
+A simple proof of a theorem of Schur. \emph{Amer. Math. Monthly} 105 (1998), 260--262.
+\href{https://doi.org/10.1080/00029890.1998.12004879}{doi:10.1080/00029890.1998.12004879}.
 \bibitem{oseledets} I. V. Oseledets. Tensor-train decomposition.
 \emph{SIAM J. Sci. Comput.} 33 (2011), 2295--2317.
 \href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
