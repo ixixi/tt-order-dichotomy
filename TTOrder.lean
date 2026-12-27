@@ -15,3 +15,6 @@ public import TTOrder.Upper.Transfer
 public import TTOrder.Algebra.Open
 public import TTOrder.Algebra.Product
 public import TTOrder.Upper.Sides.Laminar
+public import TTOrder.Upper.Count.Branch
+public import TTOrder.Algebra.Module
+public import TTOrder.Algebra.Example

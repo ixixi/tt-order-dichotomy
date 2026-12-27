@@ -1435,3 +1435,233 @@ import TTOrder
 #print axioms TTOrder.StrongSide.nested
 #check TTOrder.strong_count
 #print axioms TTOrder.strong_count
+
+-- TTOrder.Upper.Count.Code
+#check TTOrder.Count.names_onto
+#print axioms TTOrder.Count.names_onto
+#check TTOrder.Count.representatives
+#print axioms TTOrder.Count.representatives
+#check TTOrder.Count.encode
+#print axioms TTOrder.Count.encode
+#check TTOrder.Count.cuts_bound
+#print axioms TTOrder.Count.cuts_bound
+
+-- TTOrder.Upper.Count.Branch
+#check TTOrder.smallWitness_exists
+#print axioms TTOrder.smallWitness_exists
+#check TTOrder.branching_bound
+#print axioms TTOrder.branching_bound
+
+-- TTOrder.Algebra.Module.Family
+#check TTOrder.productSpan_coordinates
+#print axioms TTOrder.productSpan_coordinates
+#check TTOrder.UniformFamily.frozen_span
+#print axioms TTOrder.UniformFamily.frozen_span
+#check TTOrder.Product.Pivot.frozen_span
+#print axioms TTOrder.Product.Pivot.frozen_span
+
+-- TTOrder.Algebra.Module.Columns
+#check TTOrder.Frozen.column_apply
+#print axioms TTOrder.Frozen.column_apply
+#check TTOrder.Frozen.column_mem
+#print axioms TTOrder.Frozen.column_mem
+#check TTOrder.Frozen.state_span
+#print axioms TTOrder.Frozen.state_span
+#check TTOrder.Frozen.translate_mem
+#print axioms TTOrder.Frozen.translate_mem
+#check TTOrder.Frozen.action_apply
+#print axioms TTOrder.Frozen.action_apply
+#check TTOrder.Frozen.action_faithful
+#print axioms TTOrder.Frozen.action_faithful
+#check TTOrder.Frozen.read_injective
+#print axioms TTOrder.Frozen.read_injective
+#check TTOrder.Frozen.inputs_span
+#print axioms TTOrder.Frozen.inputs_span
+#check TTOrder.Frozen.matrix_apply
+#print axioms TTOrder.Frozen.matrix_apply
+#check TTOrder.Frozen.rank_eq
+#print axioms TTOrder.Frozen.rank_eq
+
+-- TTOrder.Algebra.Module.Context
+#check TTOrder.Product.Pivot.context_separates
+#print axioms TTOrder.Product.Pivot.context_separates
+#check TTOrder.Product.Pivot.context_faithful
+#print axioms TTOrder.Product.Pivot.context_faithful
+#check TTOrder.Product.Pivot.eligible_base
+#print axioms TTOrder.Product.Pivot.eligible_base
+#check TTOrder.Product.Pivot.eligible_residual
+#print axioms TTOrder.Product.Pivot.eligible_residual
+
+-- TTOrder.Algebra.Module.Groups
+#check TTOrder.Product.Group.subset
+#print axioms TTOrder.Product.Group.subset
+#check TTOrder.Product.Group.outside
+#print axioms TTOrder.Product.Group.outside
+#check TTOrder.Product.Group.isolate
+#print axioms TTOrder.Product.Group.isolate
+#check TTOrder.Product.Group.span_points
+#print axioms TTOrder.Product.Group.span_points
+
+-- TTOrder.Algebra.Module.Placement
+#check TTOrder.Product.Placement.split
+#print axioms TTOrder.Product.Placement.split
+#check TTOrder.Product.Placement.background_base
+#print axioms TTOrder.Product.Placement.background_base
+#check TTOrder.Product.Placement.test_entry
+#print axioms TTOrder.Product.Placement.test_entry
+
+-- TTOrder.Algebra.Module.Specialized
+#check TTOrder.Product.Placement.base_entry
+#print axioms TTOrder.Product.Placement.base_entry
+#check TTOrder.Product.Placement.retained_disjoint
+#print axioms TTOrder.Product.Placement.retained_disjoint
+#check TTOrder.Product.Placement.specialized_rank
+#print axioms TTOrder.Product.Placement.specialized_rank
+
+-- TTOrder.Algebra.Module.Lift
+#check TTOrder.Frozen.blocks_rank
+#print axioms TTOrder.Frozen.blocks_rank
+#check TTOrder.Frozen.coordinates_faithful
+#print axioms TTOrder.Frozen.coordinates_faithful
+#check TTOrder.Frozen.factorization
+#print axioms TTOrder.Frozen.factorization
+#check TTOrder.Frozen.open_lift_eq
+#print axioms TTOrder.Frozen.open_lift_eq
+
+-- TTOrder.Algebra.Module.Residual
+#check TTOrder.Frozen.residual_cost
+#print axioms TTOrder.Frozen.residual_cost
+#check TTOrder.Frozen.restored_cost
+#print axioms TTOrder.Frozen.restored_cost
+#check TTOrder.Frozen.additional_rank
+#print axioms TTOrder.Frozen.additional_rank
+
+-- TTOrder.Algebra.Module.Actual
+#check TTOrder.Product.Placement.dimension
+#print axioms TTOrder.Product.Placement.dimension
+#check TTOrder.Product.Placement.additional_rank
+#print axioms TTOrder.Product.Placement.additional_rank
+
+-- TTOrder.Algebra.Module.Absorb
+#check TTOrder.Frozen.absorb_span
+#print axioms TTOrder.Frozen.absorb_span
+#check TTOrder.Frozen.absorb_left
+#print axioms TTOrder.Frozen.absorb_left
+#check TTOrder.Frozen.matrix_swap
+#print axioms TTOrder.Frozen.matrix_swap
+#check TTOrder.Frozen.absorb_right
+#print axioms TTOrder.Frozen.absorb_right
+#check TTOrder.eligible_absorb
+#print axioms TTOrder.eligible_absorb
+
+-- TTOrder.Algebra.Module.Restore
+#check TTOrder.Product.Placement.restored_rank
+#print axioms TTOrder.Product.Placement.restored_rank
+#check TTOrder.Product.Placement.open_rank
+#print axioms TTOrder.Product.Placement.open_rank
+#check TTOrder.Product.Placement.absorb_left_rank
+#print axioms TTOrder.Product.Placement.absorb_left_rank
+#check TTOrder.Product.Placement.absorb_right_rank
+#print axioms TTOrder.Product.Placement.absorb_right_rank
+
+-- TTOrder.Algebra.Module
+#check TTOrder.Product.Witness.frozen_budget
+#print axioms TTOrder.Product.Witness.frozen_budget
+
+-- TTOrder.Algebra.Example.Algebra
+#check TTOrder.SwitchExample.basis_zero
+#print axioms TTOrder.SwitchExample.basis_zero
+#check TTOrder.SwitchExample.basis_one
+#print axioms TTOrder.SwitchExample.basis_one
+#check TTOrder.SwitchExample.basis_two
+#print axioms TTOrder.SwitchExample.basis_two
+#check TTOrder.SwitchExample.dimension
+#print axioms TTOrder.SwitchExample.dimension
+#check TTOrder.SwitchExample.square_zero
+#print axioms TTOrder.SwitchExample.square_zero
+#check TTOrder.SwitchExample.dual_eq
+#print axioms TTOrder.SwitchExample.dual_eq
+
+-- TTOrder.Algebra.Example.Polynomial
+#check TTOrder.SwitchExample.polynomial
+#print axioms TTOrder.SwitchExample.polynomial
+#check TTOrder.SwitchExample.entry
+#print axioms TTOrder.SwitchExample.entry
+#check TTOrder.SwitchExample.mixed_swap
+#print axioms TTOrder.SwitchExample.mixed_swap
+#check TTOrder.SwitchExample.mixed_unit
+#print axioms TTOrder.SwitchExample.mixed_unit
+#check TTOrder.SwitchExample.mixed_nonunit
+#print axioms TTOrder.SwitchExample.mixed_nonunit
+
+-- TTOrder.Algebra.Example.Rank
+#check TTOrder.SwitchExample.regular_apply
+#print axioms TTOrder.SwitchExample.regular_apply
+#check TTOrder.SwitchExample.rank_x
+#print axioms TTOrder.SwitchExample.rank_x
+#check TTOrder.SwitchExample.rank_y
+#print axioms TTOrder.SwitchExample.rank_y
+#check TTOrder.SwitchExample.rank_w
+#print axioms TTOrder.SwitchExample.rank_w
+#check TTOrder.SwitchExample.rank_t
+#print axioms TTOrder.SwitchExample.rank_t
+#check TTOrder.SwitchExample.rank_xy
+#print axioms TTOrder.SwitchExample.rank_xy
+#check TTOrder.SwitchExample.rank_wt
+#print axioms TTOrder.SwitchExample.rank_wt
+#check TTOrder.SwitchExample.rank_xyw
+#print axioms TTOrder.SwitchExample.rank_xyw
+#check TTOrder.SwitchExample.rank_ywt
+#print axioms TTOrder.SwitchExample.rank_ywt
+#check TTOrder.SwitchExample.rank_empty
+#print axioms TTOrder.SwitchExample.rank_empty
+#check TTOrder.SwitchExample.rank_all
+#print axioms TTOrder.SwitchExample.rank_all
+
+-- TTOrder.Algebra.Example.Movement
+#check TTOrder.SwitchExample.mix_flip
+#print axioms TTOrder.SwitchExample.mix_flip
+#check TTOrder.SwitchExample.flip_flip
+#print axioms TTOrder.SwitchExample.flip_flip
+#check TTOrder.SwitchExample.dual_rank
+#print axioms TTOrder.SwitchExample.dual_rank
+#check TTOrder.SwitchExample.early_rank
+#print axioms TTOrder.SwitchExample.early_rank
+#check TTOrder.SwitchExample.late_rank
+#print axioms TTOrder.SwitchExample.late_rank
+
+-- TTOrder.Algebra.Example.Tensor
+#check TTOrder.SwitchExample.bits_put
+#print axioms TTOrder.SwitchExample.bits_put
+#check TTOrder.SwitchExample.index_surjective
+#print axioms TTOrder.SwitchExample.index_surjective
+#check TTOrder.SwitchExample.pair_surjective
+#print axioms TTOrder.SwitchExample.pair_surjective
+#check TTOrder.SwitchExample.bits_patch
+#print axioms TTOrder.SwitchExample.bits_patch
+#check TTOrder.SwitchExample.fixed_rank
+#print axioms TTOrder.SwitchExample.fixed_rank
+#check TTOrder.SwitchExample.switching_rank
+#print axioms TTOrder.SwitchExample.switching_rank
+
+-- TTOrder.Algebra.Example.Profiles
+#check TTOrder.SwitchExample.profile_mem
+#print axioms TTOrder.SwitchExample.profile_mem
+#check TTOrder.SwitchExample.regular_profile
+#print axioms TTOrder.SwitchExample.regular_profile
+#check TTOrder.SwitchExample.dual_profile
+#print axioms TTOrder.SwitchExample.dual_profile
+#check TTOrder.SwitchExample.switch_profile
+#print axioms TTOrder.SwitchExample.switch_profile
+#check TTOrder.SwitchExample.switch_walk
+#print axioms TTOrder.SwitchExample.switch_walk
+
+-- TTOrder.Algebra.Example
+#check TTOrder.SwitchExample.first_rank
+#print axioms TTOrder.SwitchExample.first_rank
+#check TTOrder.SwitchExample.no_fixed
+#print axioms TTOrder.SwitchExample.no_fixed
+#check TTOrder.SwitchExample.switch_fits
+#print axioms TTOrder.SwitchExample.switch_fits
+#check TTOrder.switch_example
+#print axioms TTOrder.switch_example
