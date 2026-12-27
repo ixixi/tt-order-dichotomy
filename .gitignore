@@ -1,0 +1,26 @@
+# Keep machine-specific paths, project guidance and reviews private.
+/.lake
+/AGENTS.md
+/docs/
+/notes/
+/reviews/
+/referee*/
+/scratch/
+/.cache/
+/build/
+/paper/*
+!/paper/main.tex
+!/paper/main.pdf
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.blg
+*.bbl
+__pycache__/
+.DS_Store
