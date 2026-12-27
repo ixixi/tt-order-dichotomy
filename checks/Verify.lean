@@ -1161,3 +1161,21 @@ import TTOrder
 #print axioms TTOrder.Oracle.testMatrix_le
 #check TTOrder.Oracle.testMatrix_iff
 #print axioms TTOrder.Oracle.testMatrix_iff
+
+-- TTOrder.Cost.Oracle.Capped
+#check TTOrder.capTest_map
+#print axioms TTOrder.capTest_map
+#check TTOrder.gain_over_grid
+#print axioms TTOrder.gain_over_grid
+#check TTOrder.gain_four_over_grid
+#print axioms TTOrder.gain_four_over_grid
+
+-- TTOrder.Upper.Transfer
+#check TTOrder.fits_map
+#print axioms TTOrder.fits_map
+#check TTOrder.hasOrder_map
+#print axioms TTOrder.hasOrder_map
+#check TTOrder.components_map
+#print axioms TTOrder.components_map
+#check TTOrder.components_descend
+#print axioms TTOrder.components_descend
