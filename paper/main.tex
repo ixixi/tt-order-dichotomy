@@ -102,7 +102,9 @@ Chen, Lu and Zhang \cite[Assumption~4.7, Theorem~4.8 and Corollary~4.9 in the pr
 For the supplied order, Vilmart \cite[Theorem~19 and Corollary~20]{vilmart} minimizes the TT ranks over arbitrary fields by two sweeps, allowing internal rank zero for the zero tensor. We require positive bonds, allow the proposed order to differ from the supplied one and account for bit costs even over $\mathbb Q$.
 
 \paragraph{Relation to algebraic branching programs.}
-Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies $T$ with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Bhargava, Dutta, Ghosh and Tengse \cite[Theorems~4.2, 4.5 and 6.6]{bdgt} study hardness with the target width as input and randomized search for generic inputs. For dense input of constant degree they also note NP-completeness with the width given as part of the instance \cite[immediately before Corollary~1.5]{bdgt}. Ramya and Shastri \cite[Theorem~25]{rs} establish hardness of the variable-width decision problem even for quadratic forms. Their approximation result \cite[Theorem~16]{rs} uses circuit input. In the reduction of Theorem~\ref{thm:gap} both the target and supplied widths are fixed independently of the packing instance. For NP membership only the target needs to be fixed over the rationals and finite fields.
+Giving slice $j$ of core $i$ weight $x_i^j$, starting at $j=0$, identifies $T$ with the coefficient array of a polynomial computed by a read-once oblivious algebraic branching program. Binary axes give multilinear polynomials. Nisan's rank characterization for noncommutative branching programs \cite[Theorem~1]{nisan} has a fixed-order counterpart here. For a nonzero polynomial, the minimum number of vertices in each internal layer is the rank of its prefix coefficient matrix \cite[Theorem~3.6]{bdgt}, precisely $r(P_j)$ at layer $j$. For the two directions see Gurjar et al.\ \cite[Lemmas~2.2 and~2.5 and footnote~2]{gkst}.
+
+Bhargava, Dutta, Ghosh and Tengse \cite[Theorems~4.2, 4.5 and 6.6]{bdgt} study hardness with the target width as input and randomized search for generic inputs. For dense input of constant degree they also note NP-completeness with the width given as part of the instance \cite[immediately before Corollary~1.5]{bdgt}. Ramya and Shastri \cite[Theorem~25]{rs} establish hardness of the variable-width decision problem even for quadratic forms. Their approximation result \cite[Theorem~16]{rs} uses circuit input. In the reduction of Theorem~\ref{thm:gap} both the target and supplied widths are fixed independently of the packing instance. For NP membership only the target needs to be fixed over the rationals and finite fields.
 
 Kaplan, Shpilka and Tal \cite[Section~5.3.1, Theorem~5.16]{kst} reconstruct the layers separately from nonadaptive evaluations. They assume a representation of bounded width in the given order, a hitting set for that class, and characteristic zero or greater than the individual degree. Our input is an explicit train in a possibly different order. We test the proposed order without a promise of success, finding minors directly in the coefficient array even in small characteristic.
 
@@ -1173,7 +1175,9 @@ The test $h(\varnothing,\varnothing)<1$ detects the zero tensor. Otherwise, for 
 \end{proof}
 
 \paragraph{Compiling a high interval.}
-Implement Proposition~\ref{prop:high} by scans of the list $g$ of all available axis names, in supplied order. A state consists of the path so far and the current cut, the latter stored in the order of $g$. To read a shifted rank, add $4-b$ to the capped ordinary rank and cap again at five. Scan $g$ for moves giving shifted rank three, followed by those giving rank four in reverse order. For each possible first step compute a trial of at most $|g|-1$ further steps. Keep the first successful trial.
+In Proposition~\ref{prop:high} let $g$ list \emph{all} axes of the train in supplied order, including the boundaries. To read a shifted rank, add $4-b$ to the capped ordinary rank and cap again at five. Require $J\subseteq G$ and shifted rank at most four at $J$, even if $J=G$.
+
+Store the path so far and the current cut $P$, the latter in the order of $g$. Among axes in $G\setminus P$, try moves giving shifted rank three in the order of $g$, followed by those giving rank four in reverse order. For each possible first step compute a trial of at most $|g|-1$ further steps. Keep the first successful trial.
 
 Use $|g|$ phases. Within a trial, reaching the target, reaching rank three or finding no move leaves the state unchanged for the remaining steps. A trial succeeds exactly if it ends at the target or at rank three. A phase at the target or with no successful trial leaves its input unchanged. Thus at the end we return a word only if we reached the target. These bounded loops may recompute ranks used in the query count of Proposition~\ref{prop:high}.
 
@@ -1332,6 +1336,9 @@ PIT and reconstruction for sums of powers.
 \bibitem{mir} M. Mirzakhani.
 A simple proof of a theorem of Schur. \emph{Amer. Math. Monthly} 105 (1998), 260--262.
 \href{https://doi.org/10.1080/00029890.1998.12004879}{doi:10.1080/00029890.1998.12004879}.
+\bibitem{nisan} N. Nisan. Lower bounds for non-commutative computation.
+In \emph{STOC 1991}, 410--418.
+\href{https://doi.org/10.1145/103418.103462}{doi:10.1145/103418.103462}.
 \bibitem{oseledets} I. V. Oseledets. Tensor-train decomposition.
 \emph{SIAM J. Sci. Comput.} 33 (2011), 2295--2317.
 \href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
