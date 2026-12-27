@@ -984,7 +984,9 @@ Read the three bits $(u,v,w)$ of $s$, storing first $u$, then $2u+v$, then the b
  \text{state with a pending one}&3&5&3&5
 \end{array}
 \]
-During the items we must remember $q$ and, if an edge of its color crosses the current cut, the bit read on that edge. Use the base state if no such bit is pending or if it is zero. Use the last row of the table for a pending one. The incoming edge color distinguishes the two uses of state $3$ and of state $5$. For color zero the label is $0$ or $1$, for color one it is $2$, and for $\nu$ it is $3$.
+Throughout the items we retain $q$. For $q=0,1$ this label already gives the bit at $s$ on the first clock edge. The pending bit in the table is the bit read on a crossing edge of the \emph{current item} if that edge has the selected color. Thus at cut $14$, where two edges of color zero cross, $q$ gives the clock bit and the choice of row gives the item bit for $q=0,1$.
+
+Use the base state if the item bit is absent or zero, and the last row if it is one. The incoming item edge color distinguishes the two uses of state $3$ and of state $5$. For color zero the label is $0$ or $1$, for color one it is $2$, and for $\nu$ it is $3$.
 
 At each vertex, if the incoming edge has the selected color, compare its stored bit to the current bit, requiring equality for colors $0,1$ and inequality for $\nu$. If neither incident edge has the selected color, enforce the unmatched-vertex rule. Store the current bit when the outgoing edge has the selected color. Otherwise return to the base state. Thus each completed item leaves the same base state as at its start, provided every check passes.
 
