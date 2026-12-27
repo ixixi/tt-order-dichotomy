@@ -599,3 +599,105 @@ import TTOrder
 #print axioms TTOrder.central_orientation
 #check TTOrder.orient_start
 #print axioms TTOrder.orient_start
+
+-- TTOrder.Clock.Decode.Count
+#check TTOrder.Decode.item_inj
+#print axioms TTOrder.Decode.item_inj
+#check TTOrder.Decode.clock_inj
+#print axioms TTOrder.Decode.clock_inj
+#check TTOrder.Decode.count_mono
+#print axioms TTOrder.Decode.count_mono
+#check TTOrder.Decode.count_insert
+#print axioms TTOrder.Decode.count_insert
+#check TTOrder.Decode.count_compl
+#print axioms TTOrder.Decode.count_compl
+#check TTOrder.Decode.count_le_ordinary
+#print axioms TTOrder.Decode.count_le_ordinary
+#check TTOrder.Decode.count_prefix
+#print axioms TTOrder.Decode.count_prefix
+#check TTOrder.Decode.Active.central
+#print axioms TTOrder.Decode.Active.central
+#check TTOrder.Decode.count_succ
+#print axioms TTOrder.Decode.count_succ
+#check TTOrder.Decode.exists_count
+#print axioms TTOrder.Decode.exists_count
+#check TTOrder.Decode.count_time_lt
+#print axioms TTOrder.Decode.count_time_lt
+#check TTOrder.Decode.Active.between
+#print axioms TTOrder.Decode.Active.between
+
+-- TTOrder.Clock.Decode.Paths
+#check TTOrder.Decode.item_side
+#print axioms TTOrder.Decode.item_side
+#check TTOrder.Decode.clock_side
+#print axioms TTOrder.Decode.clock_side
+#check TTOrder.Decode.start_side
+#print axioms TTOrder.Decode.start_side
+#check TTOrder.Decode.stop_side
+#print axioms TTOrder.Decode.stop_side
+#check TTOrder.Decode.constant_between
+#print axioms TTOrder.Decode.constant_between
+#check TTOrder.Decode.clock_change
+#print axioms TTOrder.Decode.clock_change
+#check TTOrder.Decode.Active.change
+#print axioms TTOrder.Decode.Active.change
+#check TTOrder.Decode.Change.profile
+#print axioms TTOrder.Decode.Change.profile
+#check TTOrder.Decode.Change.clock_position
+#print axioms TTOrder.Decode.Change.clock_position
+#check TTOrder.Decode.Change.item_color
+#print axioms TTOrder.Decode.Change.item_color
+
+-- TTOrder.Clock.Decode.Crossings
+#check TTOrder.Decode.Change.exists_hit
+#print axioms TTOrder.Decode.Change.exists_hit
+#check TTOrder.Decode.hit_card
+#print axioms TTOrder.Decode.hit_card
+#check TTOrder.Decode.hit_budget
+#print axioms TTOrder.Decode.hit_budget
+#check TTOrder.Decode.exhaust
+#print axioms TTOrder.Decode.exhaust
+#check TTOrder.Decode.Active.forced
+#print axioms TTOrder.Decode.Active.forced
+#check TTOrder.Decode.Forced.parity
+#print axioms TTOrder.Decode.Forced.parity
+
+-- TTOrder.Clock.Decode.Times
+#check TTOrder.Decode.directed_of_fits
+#print axioms TTOrder.Decode.directed_of_fits
+#check TTOrder.Decode.Directed.forced
+#print axioms TTOrder.Decode.Directed.forced
+#check TTOrder.Decode.position_mono
+#print axioms TTOrder.Decode.position_mono
+#check TTOrder.Decode.bin_lt
+#print axioms TTOrder.Decode.bin_lt
+#check TTOrder.Decode.advance_same_bin
+#print axioms TTOrder.Decode.advance_same_bin
+#check TTOrder.Decode.Directed.same_bin
+#print axioms TTOrder.Decode.Directed.same_bin
+#check TTOrder.Decode.Directed.demand
+#print axioms TTOrder.Decode.Directed.demand
+#check TTOrder.Decode.Demand.active
+#print axioms TTOrder.Decode.Demand.active
+#check TTOrder.Decode.Directed.advances
+#print axioms TTOrder.Decode.Directed.advances
+#check TTOrder.Decode.Directed.has_run
+#print axioms TTOrder.Decode.Directed.has_run
+#check TTOrder.Decode.Run.before
+#print axioms TTOrder.Decode.Run.before
+#check TTOrder.Decode.Run.bounds
+#print axioms TTOrder.Decode.Run.bounds
+
+-- TTOrder.Clock.Decode
+#check TTOrder.Decode.Run.used_card
+#print axioms TTOrder.Decode.Run.used_card
+#check TTOrder.Decode.Run.disjoint
+#print axioms TTOrder.Decode.Run.disjoint
+#check TTOrder.Decode.capacity
+#print axioms TTOrder.Decode.capacity
+#check TTOrder.Decode.packing_of_capacity
+#print axioms TTOrder.Decode.packing_of_capacity
+#check TTOrder.decode_good_order
+#print axioms TTOrder.decode_good_order
+#check TTOrder.no_width_four
+#print axioms TTOrder.no_width_four
