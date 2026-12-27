@@ -38,3 +38,11 @@ public import TTOrder.Cost.Encoding.Cores
 public import TTOrder.Cost.Encoding.Scalars
 public import TTOrder.Cost.Encoding.Answer
 public import TTOrder.Paper
+public import TTOrder.Cost.ClockBits
+public import TTOrder.Cost.Path.Register
+public import TTOrder.Cost.Path.Sectors
+public import TTOrder.Cost.Path.Scan
+public import TTOrder.Cost.Path.Ends
+public import TTOrder.Cost.Auxiliary
+public import TTOrder.Cost.Path.Traverse
+public import TTOrder.Cost.Height

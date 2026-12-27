@@ -2583,3 +2583,359 @@ import TTOrder
 #print axioms TTOrder.search_through_four
 #check TTOrder.uniform_rank_gap
 #print axioms TTOrder.uniform_rank_gap
+
+-- TTOrder.Cost.ClockBits.Size
+#check TTOrder.Encoding.natCode_length_le
+#print axioms TTOrder.Encoding.natCode_length_le
+#check TTOrder.Encoding.flatMap_length_le
+#print axioms TTOrder.Encoding.flatMap_length_le
+#check TTOrder.Encoding.header_length_le
+#print axioms TTOrder.Encoding.header_length_le
+#check TTOrder.Encoding.slot_count_le
+#print axioms TTOrder.Encoding.slot_count_le
+#check TTOrder.Encoding.encode_length_le
+#print axioms TTOrder.Encoding.encode_length_le
+#check TTOrder.Encoding.coefficients_binary
+#print axioms TTOrder.Encoding.coefficients_binary
+#check TTOrder.Encoding.deterministic_length_le
+#print axioms TTOrder.Encoding.deterministic_length_le
+
+-- TTOrder.Cost.ClockBits.Reindex
+#check TTOrder.Encoding.cutRank_reindex
+#print axioms TTOrder.Encoding.cutRank_reindex
+#check TTOrder.Encoding.fits_reindex
+#print axioms TTOrder.Encoding.fits_reindex
+#check TTOrder.Encoding.hasOrder_reindex
+#print axioms TTOrder.Encoding.hasOrder_reindex
+#check TTOrder.Encoding.accepts_iff_of_decode
+#print axioms TTOrder.Encoding.accepts_iff_of_decode
+#check TTOrder.Encoding.accepts_encode
+#print axioms TTOrder.Encoding.accepts_encode
+
+-- TTOrder.Cost.ClockBits.Decoded
+#check TTOrder.Encoding.rename_deterministic
+#print axioms TTOrder.Encoding.rename_deterministic
+#check TTOrder.Encoding.decode_deterministic
+#print axioms TTOrder.Encoding.decode_deterministic
+#check TTOrder.Encoding.optimum_reindex
+#print axioms TTOrder.Encoding.optimum_reindex
+
+-- TTOrder.Cost.ClockBits
+#check TTOrder.ClockBits.axis_count
+#print axioms TTOrder.ClockBits.axis_count
+#check TTOrder.ClockBits.axis_count_valid
+#print axioms TTOrder.ClockBits.axis_count_valid
+#check TTOrder.ClockBits.axis_count_total
+#print axioms TTOrder.ClockBits.axis_count_total
+#check TTOrder.ClockBits.budget_rational
+#print axioms TTOrder.ClockBits.budget_rational
+#check TTOrder.ClockBits.budget_finite
+#print axioms TTOrder.ClockBits.budget_finite
+#check TTOrder.ClockBits.write_size
+#print axioms TTOrder.ClockBits.write_size
+#check TTOrder.ClockBits.write_valid
+#print axioms TTOrder.ClockBits.write_valid
+#check TTOrder.ClockBits.write_bound
+#print axioms TTOrder.ClockBits.write_bound
+#check TTOrder.ClockBits.write_invalid
+#print axioms TTOrder.ClockBits.write_invalid
+#check TTOrder.ClockBits.decode_write
+#print axioms TTOrder.ClockBits.decode_write
+#check TTOrder.ClockBits.accepts_iff
+#print axioms TTOrder.ClockBits.accepts_iff
+#check TTOrder.ClockBits.unary_bits
+#print axioms TTOrder.ClockBits.unary_bits
+#check TTOrder.ClockBits.uniform_decoded_gap
+#print axioms TTOrder.ClockBits.uniform_decoded_gap
+
+-- TTOrder.Cost.Path.Run
+#check TTOrder.Path.run_append
+#print axioms TTOrder.Path.run_append
+#check TTOrder.Path.run_nil
+#print axioms TTOrder.Path.run_nil
+#check TTOrder.Path.run_cons
+#print axioms TTOrder.Path.run_cons
+#check TTOrder.Path.run_none
+#print axioms TTOrder.Path.run_none
+
+-- TTOrder.Cost.Path.Register
+#check TTOrder.Path.recovered
+#print axioms TTOrder.Path.recovered
+#check TTOrder.Path.item_eval
+#print axioms TTOrder.Path.item_eval
+#check TTOrder.Path.clock_eval
+#print axioms TTOrder.Path.clock_eval
+#check TTOrder.Path.live_label
+#print axioms TTOrder.Path.live_label
+#check TTOrder.Path.live_end
+#print axioms TTOrder.Path.live_end
+
+-- TTOrder.Cost.Path.Sectors
+#check TTOrder.Path.last_slot
+#print axioms TTOrder.Path.last_slot
+#check TTOrder.Path.matched_iff
+#print axioms TTOrder.Path.matched_iff
+#check TTOrder.Path.value_step
+#print axioms TTOrder.Path.value_step
+#check TTOrder.Path.last_value
+#print axioms TTOrder.Path.last_value
+#check TTOrder.Path.along_of_sector
+#print axioms TTOrder.Path.along_of_sector
+#check TTOrder.Path.along_step
+#print axioms TTOrder.Path.along_step
+#check TTOrder.Path.sector_iff
+#print axioms TTOrder.Path.sector_iff
+
+-- TTOrder.Cost.Path.Scan
+#check TTOrder.Path.scan
+#print axioms TTOrder.Path.scan
+
+-- TTOrder.Cost.Path.Ends
+#check TTOrder.Path.left_axes
+#print axioms TTOrder.Path.left_axes
+#check TTOrder.Path.right_axes
+#print axioms TTOrder.Path.right_axes
+#check TTOrder.Path.left_tokens
+#print axioms TTOrder.Path.left_tokens
+#check TTOrder.Path.right_tokens
+#print axioms TTOrder.Path.right_tokens
+#check TTOrder.Path.run_left
+#print axioms TTOrder.Path.run_left
+#check TTOrder.Path.run_right
+#print axioms TTOrder.Path.run_right
+
+-- TTOrder.Cost.Auxiliary.Batch
+#check TTOrder.Auxiliary.Batch.length
+#print axioms TTOrder.Auxiliary.Batch.length
+#check TTOrder.Auxiliary.Batch.ordered
+#print axioms TTOrder.Auxiliary.Batch.ordered
+#check TTOrder.Auxiliary.Batch.full
+#print axioms TTOrder.Auxiliary.Batch.full
+#check TTOrder.Auxiliary.Batch.tail_run
+#print axioms TTOrder.Auxiliary.Batch.tail_run
+#check TTOrder.Auxiliary.Batch.close_run
+#print axioms TTOrder.Auxiliary.Batch.close_run
+#check TTOrder.Auxiliary.Batch.build_eval
+#print axioms TTOrder.Auxiliary.Batch.build_eval
+#check TTOrder.Auxiliary.Batch.dims
+#print axioms TTOrder.Auxiliary.Batch.dims
+#check TTOrder.Auxiliary.Batch.tail_bonds
+#print axioms TTOrder.Auxiliary.Batch.tail_bonds
+#check TTOrder.Auxiliary.Batch.close_bond
+#print axioms TTOrder.Auxiliary.Batch.close_bond
+#check TTOrder.Auxiliary.Batch.bounded
+#print axioms TTOrder.Auxiliary.Batch.bounded
+#check TTOrder.Auxiliary.Batch.tail_slots
+#print axioms TTOrder.Auxiliary.Batch.tail_slots
+#check TTOrder.Auxiliary.Batch.slots
+#print axioms TTOrder.Auxiliary.Batch.slots
+
+-- TTOrder.Cost.Auxiliary.Coordinates
+#check TTOrder.Auxiliary.Compressed.cov_weights
+#print axioms TTOrder.Auxiliary.Compressed.cov_weights
+#check TTOrder.Auxiliary.Compressed.anchor_injective
+#print axioms TTOrder.Auxiliary.Compressed.anchor_injective
+#check TTOrder.Auxiliary.Compressed.extension
+#print axioms TTOrder.Auxiliary.Compressed.extension
+#check TTOrder.Auxiliary.Compressed.expand
+#print axioms TTOrder.Auxiliary.Compressed.expand
+#check TTOrder.Auxiliary.Compressed.eval
+#print axioms TTOrder.Auxiliary.Compressed.eval
+
+-- TTOrder.Cost.Auxiliary.Entries
+#check TTOrder.Auxiliary.Batch.Source.grow
+#print axioms TTOrder.Auxiliary.Batch.Source.grow
+#check TTOrder.Auxiliary.Batch.from_entries
+#print axioms TTOrder.Auxiliary.Batch.from_entries
+#check TTOrder.Auxiliary.Batch.dot_source
+#print axioms TTOrder.Auxiliary.Batch.dot_source
+#check TTOrder.Auxiliary.Batch.tail_source
+#print axioms TTOrder.Auxiliary.Batch.tail_source
+#check TTOrder.Auxiliary.Batch.first
+#print axioms TTOrder.Auxiliary.Batch.first
+#check TTOrder.Auxiliary.Batch.sources
+#print axioms TTOrder.Auxiliary.Batch.sources
+#check TTOrder.Auxiliary.Batch.Source.num
+#print axioms TTOrder.Auxiliary.Batch.Source.num
+#check TTOrder.Auxiliary.Batch.assembly
+#print axioms TTOrder.Auxiliary.Batch.assembly
+
+-- TTOrder.Cost.Auxiliary.Sweep
+#check TTOrder.Oracle.Cut.card
+#print axioms TTOrder.Oracle.Cut.card
+#check TTOrder.Oracle.Cut.cost
+#print axioms TTOrder.Oracle.Cut.cost
+#check TTOrder.Oracle.Cut.accepts_iff
+#print axioms TTOrder.Oracle.Cut.accepts_iff
+#check TTOrder.Oracle.Cut.scan_eq
+#print axioms TTOrder.Oracle.Cut.scan_eq
+#check TTOrder.Oracle.Cut.scan_cost
+#print axioms TTOrder.Oracle.Cut.scan_cost
+#check TTOrder.Oracle.Cut.play_eq
+#print axioms TTOrder.Oracle.Cut.play_eq
+#check TTOrder.Oracle.Cut.play_cost
+#print axioms TTOrder.Oracle.Cut.play_cost
+
+-- TTOrder.Cost.Auxiliary
+#check TTOrder.Auxiliary.Compressed.channels_pos
+#print axioms TTOrder.Auxiliary.Compressed.channels_pos
+#check TTOrder.Auxiliary.Compressed.width
+#print axioms TTOrder.Auxiliary.Compressed.width
+#check TTOrder.Auxiliary.Compressed.slots
+#print axioms TTOrder.Auxiliary.Compressed.slots
+#check TTOrder.Auxiliary.Compressed.weight_value
+#print axioms TTOrder.Auxiliary.Compressed.weight_value
+#check TTOrder.Auxiliary.Compressed.assembly
+#print axioms TTOrder.Auxiliary.Compressed.assembly
+#check TTOrder.Auxiliary.Compressed.test_eq
+#print axioms TTOrder.Auxiliary.Compressed.test_eq
+#check TTOrder.Auxiliary.Compressed.trial_cost
+#print axioms TTOrder.Auxiliary.Compressed.trial_cost
+#check TTOrder.Auxiliary.Compressed.solve
+#print axioms TTOrder.Auxiliary.Compressed.solve
+
+-- TTOrder.Cost.Path.Traverse
+#check TTOrder.Path.run_item
+#print axioms TTOrder.Path.run_item
+#check TTOrder.Path.run_items
+#print axioms TTOrder.Path.run_items
+#check TTOrder.Path.run_clock
+#print axioms TTOrder.Path.run_clock
+#check TTOrder.Path.all_axes
+#print axioms TTOrder.Path.all_axes
+#check TTOrder.Path.final_label
+#print axioms TTOrder.Path.final_label
+#check TTOrder.Path.all_iff
+#print axioms TTOrder.Path.all_iff
+
+-- TTOrder.Cost.Height.Output
+#check TTOrder.Height.dim_total
+#print axioms TTOrder.Height.dim_total
+#check TTOrder.Height.dim_le_slots
+#print axioms TTOrder.Height.dim_le_slots
+#check TTOrder.Height.output_slots
+#print axioms TTOrder.Height.output_slots
+#check TTOrder.Height.bond_words
+#print axioms TTOrder.Height.bond_words
+#check TTOrder.Height.encode_output
+#print axioms TTOrder.Height.encode_output
+#check TTOrder.Height.order_perm
+#print axioms TTOrder.Height.order_perm
+#check TTOrder.Height.order_ne_nil
+#print axioms TTOrder.Height.order_ne_nil
+#check TTOrder.Height.short_of_sizes
+#print axioms TTOrder.Height.short_of_sizes
+#check TTOrder.Height.finite_output
+#print axioms TTOrder.Height.finite_output
+
+-- TTOrder.Cost.Height.Arithmetic
+#check TTOrder.Height.Cleared.zero
+#print axioms TTOrder.Height.Cleared.zero
+#check TTOrder.Height.Cleared.one
+#print axioms TTOrder.Height.Cleared.one
+#check TTOrder.Height.Cleared.mono
+#print axioms TTOrder.Height.Cleared.mono
+#check TTOrder.Height.Cleared.mul
+#print axioms TTOrder.Height.Cleared.mul
+#check TTOrder.Height.Cleared.sum
+#print axioms TTOrder.Height.Cleared.sum
+#check TTOrder.Height.Cleared.prod
+#print axioms TTOrder.Height.Cleared.prod
+#check TTOrder.Height.Cleared.sign
+#print axioms TTOrder.Height.Cleared.sign
+#check TTOrder.Height.Cleared.det
+#print axioms TTOrder.Height.Cleared.det
+#check TTOrder.Height.Cleared.reduced
+#print axioms TTOrder.Height.Cleared.reduced
+#check TTOrder.Height.bits_succ_le
+#print axioms TTOrder.Height.bits_succ_le
+#check TTOrder.Height.Cleared.word
+#print axioms TTOrder.Height.Cleared.word
+
+-- TTOrder.Cost.Height.Layer
+#check TTOrder.Height.denom_append
+#print axioms TTOrder.Height.denom_append
+#check TTOrder.Height.payload_append
+#print axioms TTOrder.Height.payload_append
+#check TTOrder.Height.size_entry
+#print axioms TTOrder.Height.size_entry
+#check TTOrder.Height.denom_pos
+#print axioms TTOrder.Height.denom_pos
+#check TTOrder.Height.denom_bound
+#print axioms TTOrder.Height.denom_bound
+#check TTOrder.Height.cleared_unit
+#print axioms TTOrder.Height.cleared_unit
+#check TTOrder.Height.entry_cleared
+#print axioms TTOrder.Height.entry_cleared
+#check TTOrder.Height.core_cleared
+#print axioms TTOrder.Height.core_cleared
+#check TTOrder.Height.layer_count
+#print axioms TTOrder.Height.layer_count
+#check TTOrder.Height.weighted
+#print axioms TTOrder.Height.weighted
+#check TTOrder.Height.run
+#print axioms TTOrder.Height.run
+
+-- TTOrder.Cost.Height.Sweep
+#check TTOrder.Height.grid_card
+#print axioms TTOrder.Height.grid_card
+#check TTOrder.Height.on_grid
+#print axioms TTOrder.Height.on_grid
+#check TTOrder.Height.sparse_probe
+#print axioms TTOrder.Height.sparse_probe
+#check TTOrder.Height.menu_entry
+#print axioms TTOrder.Height.menu_entry
+#check TTOrder.Height.bundle_entry
+#print axioms TTOrder.Height.bundle_entry
+#check TTOrder.Height.kept
+#print axioms TTOrder.Height.kept
+#check TTOrder.Height.candidate_sound
+#print axioms TTOrder.Height.candidate_sound
+#check TTOrder.Height.candidate_entry
+#print axioms TTOrder.Height.candidate_entry
+#check TTOrder.Height.candidate_det
+#print axioms TTOrder.Height.candidate_det
+#check TTOrder.Height.readout_size
+#print axioms TTOrder.Height.readout_size
+
+-- TTOrder.Cost.Height.Input
+#check TTOrder.Height.Suffix.bounds
+#print axioms TTOrder.Height.Suffix.bounds
+#check TTOrder.Height.input_bounds
+#print axioms TTOrder.Height.input_bounds
+#check TTOrder.Height.input_tensor
+#print axioms TTOrder.Height.input_tensor
+#check TTOrder.Height.rowBits_mono
+#print axioms TTOrder.Height.rowBits_mono
+#check TTOrder.Height.suffix_minor
+#print axioms TTOrder.Height.suffix_minor
+#check TTOrder.Height.threshold
+#print axioms TTOrder.Height.threshold
+
+-- TTOrder.Cost.Height.Cramer
+#check TTOrder.Height.ratio_word
+#print axioms TTOrder.Height.ratio_word
+#check TTOrder.Height.solution_word
+#print axioms TTOrder.Height.solution_word
+#check TTOrder.Height.independent_word
+#print axioms TTOrder.Height.independent_word
+#check TTOrder.Height.filled
+#print axioms TTOrder.Height.filled
+#check TTOrder.Height.expansion_word
+#print axioms TTOrder.Height.expansion_word
+
+-- TTOrder.Cost.Height.Reconstruct
+#check TTOrder.Height.listed
+#print axioms TTOrder.Height.listed
+#check TTOrder.Height.zeros_bound
+#print axioms TTOrder.Height.zeros_bound
+#check TTOrder.Height.short_train
+#print axioms TTOrder.Height.short_train
+
+-- TTOrder.Cost.Height
+#check TTOrder.Height.Short.fits
+#print axioms TTOrder.Height.Short.fits
+#check TTOrder.Height.rational_output
+#print axioms TTOrder.Height.rational_output
+#check TTOrder.Height.finite_output_iff
+#print axioms TTOrder.Height.finite_output_iff
