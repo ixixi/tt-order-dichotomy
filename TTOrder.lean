@@ -26,3 +26,5 @@ public import TTOrder.Cost.Oracle.Work
 public import TTOrder.Upper.Window
 public import TTOrder.Upper.Count.Intervals
 public import TTOrder.Upper.Repair.Bridge
+public import TTOrder.Upper.Repair
+public import TTOrder.Upper.Strong

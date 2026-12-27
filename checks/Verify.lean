@@ -1959,3 +1959,181 @@ import TTOrder
 -- TTOrder.Upper.Repair.Bridge
 #check TTOrder.Repair.bridge
 #print axioms TTOrder.Repair.bridge
+
+-- TTOrder.Upper.Selection.Ranks
+#check TTOrder.Selection.equiv_rank
+#print axioms TTOrder.Selection.equiv_rank
+#check TTOrder.Selection.sum_rank
+#print axioms TTOrder.Selection.sum_rank
+#check TTOrder.Selection.prod_rank
+#print axioms TTOrder.Selection.prod_rank
+#check TTOrder.Selection.line_rank
+#print axioms TTOrder.Selection.line_rank
+
+-- TTOrder.Upper.Selection.Kind
+#check TTOrder.Selection.classify
+#print axioms TTOrder.Selection.classify
+#check TTOrder.Selection.unique_two
+#print axioms TTOrder.Selection.unique_two
+#check TTOrder.Selection.realized_rank
+#print axioms TTOrder.Selection.realized_rank
+#check TTOrder.Selection.frozen_rank
+#print axioms TTOrder.Selection.frozen_rank
+
+-- TTOrder.Upper.Selection.Characters
+#check TTOrder.Selection.character_coordinates
+#print axioms TTOrder.Selection.character_coordinates
+#check TTOrder.Selection.split_rank
+#print axioms TTOrder.Selection.split_rank
+#check TTOrder.Selection.char_pos
+#print axioms TTOrder.Selection.char_pos
+#check TTOrder.Selection.character_ranks
+#print axioms TTOrder.Selection.character_ranks
+#check TTOrder.Selection.two_tests
+#print axioms TTOrder.Selection.two_tests
+#check TTOrder.Selection.same_character
+#print axioms TTOrder.Selection.same_character
+#check TTOrder.Selection.residual_rank
+#print axioms TTOrder.Selection.residual_rank
+
+-- TTOrder.Upper.Selection.Block
+#check TTOrder.Selection.block_val
+#print axioms TTOrder.Selection.block_val
+#check TTOrder.Selection.block_base
+#print axioms TTOrder.Selection.block_base
+#check TTOrder.Selection.block_inter
+#print axioms TTOrder.Selection.block_inter
+#check TTOrder.Selection.block_flip
+#print axioms TTOrder.Selection.block_flip
+
+-- TTOrder.Upper.Selection.Orders
+#check TTOrder.Selection.end_rank
+#print axioms TTOrder.Selection.end_rank
+#check TTOrder.Selection.test_inter
+#print axioms TTOrder.Selection.test_inter
+#check TTOrder.Selection.of_interior
+#print axioms TTOrder.Selection.of_interior
+#check TTOrder.Selection.plus_regular
+#print axioms TTOrder.Selection.plus_regular
+#check TTOrder.Selection.reverse_regular
+#print axioms TTOrder.Selection.reverse_regular
+
+-- TTOrder.Upper.Selection.Context
+#check TTOrder.Selection.block_eq_group
+#print axioms TTOrder.Selection.block_eq_group
+#check TTOrder.Selection.placement_rank
+#print axioms TTOrder.Selection.placement_rank
+#check TTOrder.Selection.context_eq
+#print axioms TTOrder.Selection.context_eq
+#check TTOrder.Selection.block_eq_value
+#print axioms TTOrder.Selection.block_eq_value
+#check TTOrder.Selection.test_frozen
+#print axioms TTOrder.Selection.test_frozen
+
+-- TTOrder.Upper.Repair.Insert
+#check TTOrder.Repair.transfer_type
+#print axioms TTOrder.Repair.transfer_type
+#check TTOrder.Repair.insert_block
+#print axioms TTOrder.Repair.insert_block
+#check TTOrder.Repair.restore_order
+#print axioms TTOrder.Repair.restore_order
+
+-- TTOrder.Upper.Selection.Dominance
+#check TTOrder.Selection.dominated_mem
+#print axioms TTOrder.Selection.dominated_mem
+#check TTOrder.Selection.maximal
+#print axioms TTOrder.Selection.maximal
+#check TTOrder.Selection.half
+#print axioms TTOrder.Selection.half
+#check TTOrder.Selection.all_of_comparable
+#print axioms TTOrder.Selection.all_of_comparable
+#check TTOrder.Selection.regular_of_viable
+#print axioms TTOrder.Selection.regular_of_viable
+#check TTOrder.Selection.distinguishing
+#print axioms TTOrder.Selection.distinguishing
+#check TTOrder.Selection.width_two
+#print axioms TTOrder.Selection.width_two
+#check TTOrder.Selection.comparable_three
+#print axioms TTOrder.Selection.comparable_three
+#check TTOrder.Selection.max_score
+#print axioms TTOrder.Selection.max_score
+#check TTOrder.Selection.choose_star
+#print axioms TTOrder.Selection.choose_star
+
+-- TTOrder.Upper.Repair.Trials
+#check TTOrder.Repair.cover_types
+#print axioms TTOrder.Repair.cover_types
+#check TTOrder.Repair.stored_exists
+#print axioms TTOrder.Repair.stored_exists
+#check TTOrder.Repair.trials_bound
+#print axioms TTOrder.Repair.trials_bound
+#check TTOrder.Repair.mem_trials
+#print axioms TTOrder.Repair.mem_trials
+
+-- TTOrder.Upper.Repair.Success
+#check TTOrder.Repair.success
+#print axioms TTOrder.Repair.success
+
+-- TTOrder.Upper.Selection.Pass
+#check TTOrder.Selection.induced_order
+#print axioms TTOrder.Selection.induced_order
+#check TTOrder.Selection.opening
+#print axioms TTOrder.Selection.opening
+#check TTOrder.Selection.fixed_split
+#print axioms TTOrder.Selection.fixed_split
+#check TTOrder.Selection.adjacent
+#print axioms TTOrder.Selection.adjacent
+
+-- TTOrder.Upper.Selection.Stable
+#check TTOrder.Selection.two_candidate
+#print axioms TTOrder.Selection.two_candidate
+#check TTOrder.Selection.label_three
+#print axioms TTOrder.Selection.label_three
+#check TTOrder.Selection.three_candidate
+#print axioms TTOrder.Selection.three_candidate
+
+-- TTOrder.Upper.Selection
+#check TTOrder.Selection.usable
+#print axioms TTOrder.Selection.usable
+
+-- TTOrder.Upper.Repair
+#check TTOrder.delete_repair
+#print axioms TTOrder.delete_repair
+#check TTOrder.large_family_step
+#print axioms TTOrder.large_family_step
+
+-- TTOrder.Upper.Strong.Boundary
+#check TTOrder.Selection.selected_rank_le
+#print axioms TTOrder.Selection.selected_rank_le
+#check TTOrder.Selection.selected_union_rank_le
+#print axioms TTOrder.Selection.selected_union_rank_le
+#check TTOrder.Selection.selected_union_rank
+#print axioms TTOrder.Selection.selected_union_rank
+#check TTOrder.Selection.selected_boundary
+#print axioms TTOrder.Selection.selected_boundary
+#check TTOrder.Selection.selected_interior
+#print axioms TTOrder.Selection.selected_interior
+
+-- TTOrder.Upper.Strong.Test
+#check TTOrder.Selection.regular_context
+#print axioms TTOrder.Selection.regular_context
+#check TTOrder.Selection.regular_cut
+#print axioms TTOrder.Selection.regular_cut
+
+-- TTOrder.Upper.Strong
+#check TTOrder.Selection.RegularInterval.walk
+#print axioms TTOrder.Selection.RegularInterval.walk
+#check TTOrder.Selection.RegularInterval.internal
+#print axioms TTOrder.Selection.RegularInterval.internal
+#check TTOrder.Selection.RegularInterval.viable
+#print axioms TTOrder.Selection.RegularInterval.viable
+#check TTOrder.Selection.RegularInterval.reuse
+#print axioms TTOrder.Selection.RegularInterval.reuse
+#check TTOrder.Selection.RegularInterval.cached
+#print axioms TTOrder.Selection.RegularInterval.cached
+#check TTOrder.Selection.regular_interval_at
+#print axioms TTOrder.Selection.regular_interval_at
+#check TTOrder.Selection.regular_interval
+#print axioms TTOrder.Selection.regular_interval
+#check TTOrder.Selection.regular_smaller
+#print axioms TTOrder.Selection.regular_smaller
