@@ -1,6 +1,9 @@
 module
 
-public import CslibFrontier.Computability.Complexity.Reduction
+public import Cslib.Computability.Encoding.Basic
+public import Cslib.Computability.Machines.Turing.MultiTape.Deterministic
+public import Cslib.Foundations.Data.Nat.PolynomialBound
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.Bits
@@ -16,7 +19,30 @@ the dimensions or on the bonds of the input train.
 
 @[expose] public section
 namespace TTOrderReview
-open Cslib.Encoding Cslib.Complexity
+open Cslib.Encoding
+
+/-- A deterministic binary multitape Turing machine computes the encoded output.
+Both time and work space are polynomially bounded in the input bit length. -/
+def polyMap {α β : Type} (src : α ↪ List Bool) (dst : β ↪ List Bool) (f : α → β) : Prop :=
+  ∃ time space : ℕ → ℕ, Cslib.PolynomiallyBounded time ∧ Cslib.PolynomiallyBounded space ∧
+    Turing.MultiTapeTM.ComputableInTimeAndSpaceOfLength f src dst time space
+
+/-- A polynomial-time decider on bit strings. -/
+def inP (L : Set (List Bool)) : Prop :=
+  ∃ accept : List Bool → Bool, polyMap encBits encBool accept ∧
+    ∀ x, x ∈ L ↔ accept x = true
+
+/-- A polynomial-time verifier on encoded instances and binary witnesses.
+Padding allows the witness length to equal a fixed polynomial in the instance length. -/
+def inNP {α : Type} (code : α ↪ List Bool) (L : Set α) : Prop :=
+  ∃ (size : Polynomial ℕ) (check : α × List Bool → Bool),
+    polyMap (encProd code encBits) encBool check ∧
+    ∀ x, x ∈ L ↔ ∃ w : List Bool, w.length = size.eval (code x).length ∧ check (x, w) = true
+
+/-- NP membership and polynomial-time many-one reductions from every encoded NP problem. -/
+def completeNP (L : Set (List Bool)) : Prop :=
+  inNP encBits L ∧ ∀ (α : Type) (code : α ↪ List Bool) (A : Set α), inNP code A →
+    ∃ reduce : α → List Bool, polyMap code encBits reduce ∧ ∀ x, x ∈ A ↔ reduce x ∈ L
 
 variable {K : Type} {d : ℕ} {n : Fin d → ℕ}
 
@@ -90,15 +116,15 @@ def language [Field K] (code : K → List Bool) (b : ℕ) : Set (List Bool) :=
 prefix-free: a coefficient word followed by arbitrary bits uniquely
 determines both the coefficient and the remaining bits. -/
 theorem fixed_width_dichotomy (b : ℕ) (hb : 1 ≤ b) :
-    (language rational b ∈ NP encBits ∧
-      (b ≤ 4 → language rational b ∈ P encBits) ∧
-      (5 ≤ b → NPComplete encBits (language rational b))) ∧
+    (inNP encBits (language rational b) ∧
+      (b ≤ 4 → inP (language rational b)) ∧
+      (5 ≤ b → completeNP (language rational b))) ∧
     (∀ (F : Type) [Field F] [Finite F] (code : F → List Bool),
       (∀ a, 0 < (code a).length) →
       Function.Injective (fun p : F × List Bool => code p.1 ++ p.2) →
-      language code b ∈ NP encBits ∧
-      (b ≤ 4 → language code b ∈ P encBits) ∧
-      (5 ≤ b → NPComplete encBits (language code b))) := by
+      inNP encBits (language code b) ∧
+      (b ≤ 4 → inP (language code b)) ∧
+      (5 ≤ b → completeNP (language code b))) := by
   sorry
 
 end TTOrderReview

@@ -1,6 +1,6 @@
 # A Complexity Dichotomy for Tensor-Train Axis Ordering at Fixed Width
 
-[Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Lean audit](checks/Verify.lean) · [Machine audit](machine/Audit.lean)
+[Preprint on Zenodo](https://doi.org/10.5281/zenodo.25687212) · [PDF](paper/main.pdf) · [TeX](paper/main.tex) · [Lean audit](checks/Verify.lean) · [Machine audit](machine/Audit.lean)
 
 Given the cores of an exact tensor train, can we permute its axes so that the same tensor has a train of width at most `b`? Equivalently, every nontrivial prefix of the new order must have matrix rank at most `b` across its cut. The input train may have arbitrary positive dimensions and bonds.
 
@@ -47,7 +47,11 @@ Proposition 7.4 counts field operations and zero tests for reconstruction over a
 
 [General.lean](machine/TTOrderMachine/General.lean) uses the local equations to establish NP membership and NP-completeness independently. [Complete.lean](machine/TTOrderMachine/Complete.lean) states Theorem 1.2 as `TTOrder.saving_one_state` for `b = 5 + t` over any field with a code and reader. [Paper.lean](TTOrder/Paper.lean) contains the search theorem and the rank gap `uniform_rank_gap` for the reduction.
 
-For independent comparison, [comparator.json](machine/comparator.json) pairs [Challenge.lean](machine/TTOrderReview/Challenge.lean) and [Solution.lean](machine/TTOrderReview/Solution.lean). The challenge defines the tensor, encoding, cut ranks and general decision language without importing project definitions. Its single intentional `sorry` marks `TTOrderReview.fixed_width_dichotomy`. The solution proves that statement with no holes. It covers NP membership at every fixed positive bound, membership in P through width four and NP-completeness from width five, over the rationals and all fixed finite fields with nonempty prefix-free coefficient words. The project proofs also cover the output guarantee and Theorem 1.2.
+### Independent comparison of the decision problem
+
+The [Palomar metadata](machine/formalization.yaml) describes the decision part of Theorem 1.1. The statement defines P, NP and polynomial-time many-one completeness using the deterministic multitape machines of CSLib. The solution proves equivalence to the complexity classes in Cslib Frontier.
+
+[comparator.json](machine/comparator.json) pairs [Challenge.lean](machine/TTOrderReview/Challenge.lean) and [Solution.lean](machine/TTOrderReview/Solution.lean). The challenge defines the tensor, encoding, cut ranks and general decision language without importing project definitions. Its single intentional `sorry` marks `TTOrderReview.fixed_width_dichotomy`. The solution proves that statement with no holes. It covers NP membership at every fixed positive bound, membership in P through width four and NP-completeness from width five, over the rationals and all fixed finite fields with nonempty prefix-free coefficient words. The project proofs also cover the output guarantee and Theorem 1.2.
 
 The theorem names below are relative to their file namespaces.
 
@@ -143,6 +147,8 @@ bash checks/replay.sh
 
 The script generates local exports and rechecks the dependencies of the audited project declarations with `con-ron --verified`. It compares the general decision theorem in the challenge and solution using both Comparator with Lean's default kernel and `con-ron --verified --compare`.
 
+To build the comparison directly, run `lake build TTOrderReview.Challenge TTOrderReview.Solution` in `machine/`. The [manual preflight](.github/workflows/palomar-preflight.yml) uses this subproject and `machine/comparator.json`.
+
 The paper is self-contained TeX. To reproduce the PDF with the same TeX installation, run the following in a temporary directory containing a copy of `paper/main.tex`.
 
 ```sh
@@ -154,3 +160,7 @@ done
 ```
 
 This preprint and the Lean development were prepared with AI assistance.
+
+## Licences
+
+The original code is licensed under [Apache-2.0](LICENSE). The [preprint and its TeX source](https://doi.org/10.5281/zenodo.25687212) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party dependencies retain their respective licences.

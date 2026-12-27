@@ -1,10 +1,14 @@
 module
 
-public import CslibFrontier.Computability.Complexity.Reduction
+public import Cslib.Computability.Encoding.Basic
+public import Cslib.Computability.Machines.Turing.MultiTape.Deterministic
+public import Cslib.Foundations.Data.Nat.PolynomialBound
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.Bits
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import CslibFrontier.Computability.Complexity.Reduction
 import TTOrderMachine.Dichotomy
 
 /-! # Fixed-width ordering of explicitly encoded tensor trains
@@ -17,7 +21,30 @@ the dimensions or on the bonds of the input train.
 
 @[expose] public section
 namespace TTOrderReview
-open Cslib.Encoding Cslib.Complexity
+open Cslib.Encoding
+
+/-- A deterministic binary multitape Turing machine computes the encoded output.
+Both time and work space are polynomially bounded in the input bit length. -/
+def polyMap {α β : Type} (src : α ↪ List Bool) (dst : β ↪ List Bool) (f : α → β) : Prop :=
+  ∃ time space : ℕ → ℕ, Cslib.PolynomiallyBounded time ∧ Cslib.PolynomiallyBounded space ∧
+    Turing.MultiTapeTM.ComputableInTimeAndSpaceOfLength f src dst time space
+
+/-- A polynomial-time decider on bit strings. -/
+def inP (L : Set (List Bool)) : Prop :=
+  ∃ accept : List Bool → Bool, polyMap encBits encBool accept ∧
+    ∀ x, x ∈ L ↔ accept x = true
+
+/-- A polynomial-time verifier on encoded instances and binary witnesses.
+Padding allows the witness length to equal a fixed polynomial in the instance length. -/
+def inNP {α : Type} (code : α ↪ List Bool) (L : Set α) : Prop :=
+  ∃ (size : Polynomial ℕ) (check : α × List Bool → Bool),
+    polyMap (encProd code encBits) encBool check ∧
+    ∀ x, x ∈ L ↔ ∃ w : List Bool, w.length = size.eval (code x).length ∧ check (x, w) = true
+
+/-- NP membership and polynomial-time many-one reductions from every encoded NP problem. -/
+def completeNP (L : Set (List Bool)) : Prop :=
+  inNP encBits L ∧ ∀ (α : Type) (code : α ↪ List Bool) (A : Set α), inNP code A →
+    ∃ reduce : α → List Bool, polyMap code encBits reduce ∧ ∀ x, x ∈ A ↔ reduce x ∈ L
 
 variable {K : Type} {d : ℕ} {n : Fin d → ℕ}
 
@@ -198,13 +225,44 @@ private theorem language_eq {c : TTOrder.Encoding.Code K} (r : TTOrder.Encoding.
     · rw [hc]
       exact h
 
+open Cslib.Complexity
+
+private theorem np_iff {α : Type} {code : α ↪ List Bool} {L : Set α} :
+    inNP code L ↔ L ∈ NP code := by
+  rw [mem_NP]
+  constructor
+  · rintro ⟨p, V, hV, h⟩
+    exact ⟨p, V, ⟨hV⟩, h⟩
+  · rintro ⟨p, V, hV, h⟩
+    exact ⟨p, V, hV.exists_bounds, h⟩
+
+private theorem p_iff {L : Set (List Bool)} : inP L ↔ L ∈ P encBits := by
+  constructor
+  · rintro ⟨f, hf, h⟩
+    exact ⟨f, ⟨hf⟩, h⟩
+  · rintro ⟨f, hf, h⟩
+    exact ⟨f, hf.exists_bounds, h⟩
+
+private theorem complete_iff {L : Set (List Bool)} : completeNP L ↔ NPComplete encBits L := by
+  constructor
+  · rintro ⟨hL, hard⟩
+    refine ⟨np_iff.mp hL, ?_⟩
+    intro α code A hA
+    obtain ⟨f, hf, h⟩ := hard α code A (np_iff.mpr hA)
+    exact ⟨f, ⟨hf⟩, h⟩
+  · rintro ⟨hL, hard⟩
+    refine ⟨np_iff.mpr hL, ?_⟩
+    intro α code A hA
+    obtain ⟨f, hf, h⟩ := hard code A (np_iff.mp hA)
+    exact ⟨f, hf.exists_bounds, h⟩
+
 private theorem classify {c : TTOrder.Encoding.Code K} (r : TTOrder.Encoding.Reader c)
     {b : ℕ} (h : TTOrder.Classified r b) :
-    language c.put b ∈ NP encBits ∧
-    (b ≤ 4 → language c.put b ∈ P encBits) ∧
-    (5 ≤ b → NPComplete encBits (language c.put b)) := by
+    inNP encBits (language c.put b) ∧
+    (b ≤ 4 → inP (language c.put b)) ∧
+    (5 ≤ b → completeNP (language c.put b)) := by
   rw [language_eq r b]
-  exact ⟨h.1, fun hb => (h.2.1 hb).1, h.2.2⟩
+  exact ⟨np_iff.mpr h.1, fun hb => p_iff.mpr (h.2.1 hb).1, fun hb => complete_iff.mpr (h.2.2 hb)⟩
 
 end Bridge
 
@@ -212,15 +270,15 @@ end Bridge
 prefix-free: a coefficient word followed by arbitrary bits uniquely
 determines both the coefficient and the remaining bits. -/
 theorem fixed_width_dichotomy (b : ℕ) (hb : 1 ≤ b) :
-    (language rational b ∈ NP encBits ∧
-      (b ≤ 4 → language rational b ∈ P encBits) ∧
-      (5 ≤ b → NPComplete encBits (language rational b))) ∧
+    (inNP encBits (language rational b) ∧
+      (b ≤ 4 → inP (language rational b)) ∧
+      (5 ≤ b → completeNP (language rational b))) ∧
     (∀ (F : Type) [Field F] [Finite F] (code : F → List Bool),
       (∀ a, 0 < (code a).length) →
       Function.Injective (fun p : F × List Bool => code p.1 ++ p.2) →
-      language code b ∈ NP encBits ∧
-      (b ≤ 4 → language code b ∈ P encBits) ∧
-      (5 ≤ b → NPComplete encBits (language code b))) := by
+      inNP encBits (language code b) ∧
+      (b ≤ 4 → inP (language code b)) ∧
+      (5 ≤ b → completeNP (language code b))) := by
   obtain ⟨hq, hf, _⟩ := TTOrder.fixed_width_dichotomy b hb
   refine ⟨Bridge.classify _ hq, ?_⟩
   intro F _ _ code hp hi
