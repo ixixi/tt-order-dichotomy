@@ -4,7 +4,7 @@
 
 A tensor train lists its axes in one order. Can a permutation reduce the largest bond while representing exactly the same tensor? We measure an order by the maximum rank across its nontrivial prefix cuts. The two main results concern arbitrary coefficient fields.
 
-* **Widths one through four.** The search tables return an order precisely when one exists. In that order the tensor admits a train of the required width over the original field. For `d` axes in total, put `R(e) = 1 + d(1 + d(d+1)^e)`. Across all components, the root and interior tables together have at most `R(182) + max(0, 4d−6) R(180)` reached rows. The count includes failures.
+* **Widths one through four.** The search tables return an order precisely when one exists. In that order the tensor admits a train of the required width over the original field. For `d` axes in total, put `B_e(d) = 1 + d(1 + d(d+1)^e)`. Across all components, the root and interior tables together have at most `R(d) = B_182(d) + max(0, 4d−6) B_180(d)` reached rows. The count includes failures.
 * **Every target width b ≥ 5.** An explicit train encodes an indexed 3-Partition instance. Its supplied order attains rank and bond dimension `b+1` at cut 14. Its optimum is `b` for a positive instance and `b+1` otherwise. One optimal order works over all fields. At every threshold the cores are zero-one, with at most one 1 per row of each slice. The physical dimension is `b−3`, hence binary at five.
 
 The row count excludes the work of constructing the tables and the auxiliary rank tests. The Lean proofs use noncomputable choices, including choices of spanning rows. The bit complexity of search, verification and the encoding transformation remains under study.

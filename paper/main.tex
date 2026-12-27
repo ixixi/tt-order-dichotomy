@@ -56,13 +56,13 @@ Let $1\le b\le4$. For every $T$ over any field $K$ there exist search tables as 
  \quad\text{rows},\qquad
  \tabbound_e(d)=1+d\big(1+d(d+1)^e\big).
 \]
-Each row checks at most $72d(d+1)+1$ words of length at most $3d$. The search reports failure exactly when $w(T)>b$. Otherwise it gives an order realizing $T$ by a train over $K$ of width at most $b$. If the padded tensor is zero, any order works without tables.
+Each row checks at most $72d(d+1)+1$ words of length at most $3d$. For every admissible choice of tables, the search reports failure exactly when $w(T)>b$. Otherwise it gives an order realizing $T$ by a train over $K$ of width at most $b$. If the padded tensor is zero, any order works without tables.
 \end{theorem}
 
 \begin{theorem}[A uniform rank gap]\label{thm:gap}
 For each $b\ge5$ the construction in Section~\ref{sec:hard} assigns to any unary \textnormal{\textsc{3-Partition}} instance a train of physical dimension $b-3$, without using a packing. The tensor and cores have zero-one entries. The train is deterministic, meaning that each row of every physical slice has at most one $1$. Over every field its supplied order has maximum cut rank and maximum bond dimension $b+1$, both attained at the fourteenth cut.
 
-There is an order that is optimal over every field. If a packing exists, any packing gives such an order of width $b$. Otherwise the supplied order is optimal. At $b=5$ the input has binary axes and width six.
+There is an order that is optimal over every field. If a packing exists, any packing gives such an order of width $b$. Otherwise the supplied order is optimal with width $b+1$. At $b=5$ the input has binary axes and width six.
 \end{theorem}
 
 \paragraph{What the tables count.}
