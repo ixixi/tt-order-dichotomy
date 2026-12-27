@@ -85,16 +85,16 @@ For every admissible choice of tables, the search reports failure exactly when $
 \end{theorem}
 
 \paragraph{What the tables count.}
-A row seeks a path between prescribed cuts using a given set of axes, keeping the rank at most four. The bounds include saved intervals and failures. They exclude selecting the rules and the auxiliary tests needed for selection. Sections~\ref{sec:small-time}--\ref{sec:finish} give a polynomial-time implementation including rule selection over the rationals and fixed finite fields. It uses the bound on the number of rows but tries additional words and may repeat queries.
+Each row seeks a path of rank at most four between two cuts. The bounds include saved intervals and failures. The query count starts after rule selection and its auxiliary tests. Section~\ref{sec:work} gives the arithmetic costs.
 
-Section~\ref{sec:work} counts the arithmetic in the cut queries. Over any field, Proposition~\ref{prop:short} constructs a train minimizing every bond in any successful order, using polynomially many field operations and zero tests at each fixed positive target. For fixed $b$ and the codes in that proposition, the output length is at most quadratic in the input bit length over $\mathbb Q$ and linear over a fixed finite field.
+Over any field, Proposition~\ref{prop:short} constructs a train minimizing every bond in any successful order, using polynomially many field operations and zero tests at each fixed positive target. For fixed $b$ and the codes in that proposition, the output length is at most quadratic in the input bit length over $\mathbb Q$ and linear over a fixed finite field.
 
 \paragraph{Plan of the proofs.}
 Section~\ref{sec:oracle} finds rank witnesses by sweeping the supplied train. Section~\ref{sec:paths} gives the two-level search and the algorithms through width three. For width four, Sections~\ref{sec:product}--\ref{sec:repair} show how to delete a block and repair \emph{any} shorter solution. This lets the tables save only one successful order per row. Section~\ref{sec:count} bounds the number of rows and proves Theorem~\ref{thm:main}.
 
 The hardness proof needs only Section~\ref{sec:oracle} and the bit format of Section~\ref{sec:encoding}. In Section~\ref{sec:hard} the rank bound forces items to occupy disjoint intervals of a clock. Six states suffice to write the binary train. A finite-state test with an acceptance table depending on the field verifies the cuts of deterministic inputs of the specified shape.
 
-Section~\ref{sec:general} proves the polynomial-time bounds. On general inputs we locate a nonsingular minor of full rank at each internal cut of a successful order for a nonzero tensor. The formulas of Section~\ref{sec:recovery} then give each core independently. We also give an alternative certificate by local linear equations. Finally we implement the search, including the computations with small algebras at width four.
+Section~\ref{sec:general} implements the search on bit strings, including rule selection at width four. The machine can revisit rows and try extra words. Given a successful order, it computes each core independently using Section~\ref{sec:recovery}.
 
 \paragraph{Order recovery and optimization.}
 Chen, Lu and Zhang \cite[Assumption~4.7, Theorem~4.8 and Corollary~4.9 in the preprint]{clz} recover an underlying TT order up to reversal from exact entry queries under dimension conditions, with a measure-zero exceptional set of real core parameters. Tichavsk\'y and Straka \cite[Section~V, Algorithm~4]{ts} use a greedy TT-cross method that can query entries of a supplied TT. Their method gives no guarantee of optimality.
@@ -761,7 +761,13 @@ In a single component the graph of implications takes at most $q=1+d+d^2$ partia
 \]
 queries. The first term fills the list indexed by triples. For each candidate in the second term test its rank, check crossings against that list, and try boundary pairs, each costing a least side and two ranks.
 
-For each table row, testing the target and the possible last axes costs at most $1+2d$ queries. Each of the $a$ rounds allowed for the witness costs at most $1+(d+1)^2$, by trying a gain on neither, one or both sides. Building the graph and reading the pivot size costs at most $q+1$ more. With at least $177$ blocks the remaining operations include a pivot search, the computation of coefficient spaces, algebra selection and auxiliary tests. We describe how to perform these on bit strings in Section~\ref{sec:aux-time}.
+For each table row, testing the target and the possible last axes costs at most $1+2d$ queries. Each of the $a$ rounds allowed for the witness costs at most $1+(d+1)^2$, by trying a gain on neither, one or both sides. Building the graph and reading the pivot size costs at most $q+1$ more.
+
+Suppose the train is nonzero and connected over an infinite field, with $g\ge6$ distinct grid points. Allow $\sum_{j=1}^5\mathcal W_j(d,D,W,g)$ operations and zero tests per capped query on this train. When at least $177$ maximal blocks are selected, add the pivot search, coefficient sweeps and small-matrix tests of Section~\ref{sec:aux-time}. Count the auxiliary rank queries separately as above, once per block and type. There are at most $72$ such pairs. Reuse the answers for both selection and repair.
+
+An interval with $|G\setminus J|<354$ never needs the large family rule. Once single-axis projection is ruled out, each of its $177$ disjoint blocks would need at least two axes of $S\setminus J\subseteq G\setminus J$ by Section~\ref{sec:paths}.
+
+Take a uniform upper bound for the cost of any one row with witness budget $a$, including the path tests. Multiply by $\tabbound_{176+2a}(d)$ to obtain an interval bound $I_a$. The full and saved intervals together cost at most $I_3+\max(0,4d-6) I_2$ in addition to finding the intervals. This count excludes index manipulation, character enumeration and construction of the auxiliary cores.
 
 \paragraph{Sizes over the rationals.}
 For Lemma~\ref{lem:oracle} on an $N$-bit rational train put $\Sigma=\{0,\ldots,j\}$, $H=j(2N+2jN)$ and $u=j!N^j$. Each menu weight has magnitude at most $2^{2j}$, being a coordinate weight or a sum of at most $j$ grid values. For a suffix with denominator product $D'$, each row entry is a product of $j$ weighted contractions. Clearing by $(D')^j$ gives integers of magnitude at most $2^H$, since each contraction uses at most $N$ layers. This holds before selecting independent rows. A minor of size $r\le u$ clears by $(D')^{jr}\le2^{Nju}$ and the cleared determinant has magnitude at most $2^{u^2+Hu}$. Its reduced word therefore takes at most $2(u^2+Hu)+2Nju+11$ bits. For the final signed sum of $j!$ entries one obtains $2(j^2+H)+2Nj+11$ bits.
@@ -1275,7 +1281,7 @@ Start with an empty list of successful words. In each of $|G|+1$ rounds visit ev
 After $t$ rounds the list contains a path to every reachable $S\in X_{|G|}$ with $|S|<t$. At $J$ the empty word suffices. Otherwise $S$ has a reachable child of strictly smaller size, also in $X_{|G|}$ by closure. Induction supplies a word for that child in the previous round, and any such word suffices by the local rules. Every saved word passed the path test at its own target. After the last round apply the test at $G$ to the saved words and return the first success, or report failure.
 
 \paragraph{All intervals.}
-List the usable interiors and their boundaries as in Section~\ref{sec:aux-time}. Start with no saved answers. In each of $d$ passes solve every listed interval, reading only the previous pass for its regular slots. Save one answer per interval for the next pass. After $t$ passes all interiors of size less than $t$ have correct answers, including failures. This follows by induction since each request concerns a strictly smaller interior, by Section~\ref{sec:count}. The induction requires no agreement between the particular words found on successive passes. All listed interiors are proper, so after $d$ passes we can solve the full interval once.
+List the usable interiors and their boundaries as in Section~\ref{sec:aux-time}. Start with no saved answers. In each of $d$ passes solve every listed interval, reading only the previous pass for its regular slots. Save one answer per interval for the next pass. After $t$ passes all listed interiors of size less than $t$ have correct answers, including failures. This follows by induction since each request concerns a strictly smaller interior, by Section~\ref{sec:count}. The induction requires no agreement between the particular words found on successive passes. All listed interiors are proper, so after $d$ passes we can solve the full interval once.
 
 \paragraph{Bounding the lists.}
 A pass may process a large interval before all its dependencies are ready. We therefore bound the intermediate lists even when the answers used are arbitrary. With $\mathrm{fr}(k,h)=k(2h+1)$, replace a target list, a list of saved words or a saved interval answer by the empty list if its encoding exceeds
@@ -1284,14 +1290,16 @@ A pass may process a large interval before all its dependencies are ready. We th
 \]
 bits. For an interval whose smaller dependencies are correct, each list of targets has at most $\tabbound_{182}(N)$ members by Section~\ref{sec:count}. There is at most one saved word per target. Every target and every successful word has at most $N$ names with unary length at most $N$. The length checks therefore preserve every computation needed for the two inductions.
 
-From lists within the bound, generating all trials and checking them against all prefix cuts takes polynomial time by Sections~\ref{sec:small-time} and~\ref{sec:aux-time}. Each interval uses polynomially many rounds, and the catalogue has at most $\max(0,4d-6)$ entries. Thus the total running time is polynomial.
+\begin{samepage}
+On bounded lists, generating and checking all trials takes polynomial time by Sections~\ref{sec:small-time} and~\ref{sec:aux-time}. With at most $\max(0,4d-6)$ catalogue entries and polynomially many rounds per interval, the full search takes polynomial time.
 
 \begin{proof}[Width four in Theorem~\ref{thm:gap}]
 For a valid nonzero train, list the components and encode each factor by Section~\ref{sec:small-time}. Run the full interval search on each, translate the answers back to the original axis names and concatenate. A failure on any component precludes a successful order by Lemma~\ref{lem:components}. Otherwise the concatenation is successful. On a zero train use the supplied order. The final test and reconstruction of Section~\ref{sec:emit} give the required machine, including rejection of malformed inputs.
 \end{proof}
+\end{samepage}
 
 \section{The threshold}
-Over the rationals and fixed finite fields, input width is unrestricted on the polynomial side of the dichotomy. Through width four, saving at most one order per table row suffices. From width five on, even deciding whether one can save a single state is NP-complete.
+Over the rationals and fixed finite fields, input width is unrestricted on the polynomial side of the dichotomy. Through width four, one order per successful row suffices to find a solution and write a train with every bond minimal in the returned order. From width five on, even deciding whether one can save a single state is NP-complete.
 
 Two results extend further. The search tables after rule selection work over any field. For deterministic inputs as in Theorem~\ref{thm:gap}, NP-completeness requires only a coefficient code and reader.
 
