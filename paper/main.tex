@@ -437,23 +437,42 @@ Both sides separate the three colors, giving a direct sum. Within a color all ed
 \end{proof}
 
 \begin{lemma}[Central cuts]\label{lem:guards}
-In every order of width at most five, all cuts with at least nine ordinary vertices on each side have the endpoints whole and opposite in a consistent orientation.
+In every order of width at most five, all cuts with at least seven ordinary vertices on each side have the endpoints whole and opposite in a consistent orientation.
 \end{lemma}
 \begin{proof}
-Choose two ordinary vertices on each side so that no two of the four are adjacent and none is adjacent to either endpoint. Delete the at most two endpoint neighbors. Choose a nonadjacent pair on the left, then delete at most four further neighbors on the right. At least three vertices remain there and contain a nonadjacent pair since the underlying simple graph is a union of paths.
+We first work with a cut of rank at most five, writing $S$ for its row side. Suppose one endpoint $A$ is split and the other endpoint $A'$ has at most one bit in $S$. If $S$ contains at least seven ordinary vertices, we will obtain a $6\times6$ submatrix of determinant one. We impose no lower bound on the number of ordinary vertices on the column side.
 
-Keep the four vertices and both endpoints. Assign each other ordinary vertex $j$ the covector $(1,X^{e_j})$ in $K(X)$, with distinct positive integers $e_j$. On a retained vertex the unmatched color vectors are $(1,0),(0,1),(1,1)$ for their respective colors. A matched color gives $(1,X^{e_j})$ from a neighbor $j$, with the entries swapped for $N$. The three resulting vectors are pairwise nonproportional. Distinct equality neighbors have distinct exponents, and a swapped vector cannot be proportional to an unswapped one even for parallel edges. Consequently the three product vectors on either retained pair are independent: to isolate one color, kill each other color on a different factor.
+\emph{Choosing a vertex.} For $c=0,1$ let $m_c$ count crossing edges of color $c$ with both ends ordinary. Fix both endpoint words to a common representative of label $0$ for $c=0$ or label $2$ for $c=1$. Give each of the $m_c$ edges an arbitrary common bit at its two ends, independently. Set both ends of every other color-$c$ edge to zero and each unmatched ordinary vertex to $c$. These choices are consistent since the edges of color $c$ form a matching. The row and column restrictions of the resulting assignments give an identity submatrix of size $2^{m_c}$. The fixed endpoint words force color $c$ even when split, and different choices disagree across some crossing edge. Hence
+\[
+ 2^{m_c}\le r(S)\le5,\qquad m_c\le 2\quad(c=0,1).
+\]
 
-All eliminated scalar factors are nonzero. In particular fully contracted edges give $1+X^{e_i+e_j}$ or $X^{e_i}+X^{e_j}$, also in characteristic two. A remaining endpoint factor in sector zero is $G_0+X^{e_j}G_1$, of rank two across a split by the constant term of a suitable minor. The other two factors are $G_2,G_3$. Extension of scalars preserves rank. Map the independent color tags on both sides to distinct coordinate vectors, obtaining three diagonal blocks. If an endpoint is split, each sector thus contributes at least two, giving rank at least six. The contractions cannot increase rank.
+Exclude from $S$ the row ends of those crossings and the ordinary neighbors of $s,t$. At most $2+2+2=6$ vertices are excluded. Take a remaining ordinary vertex $v$. Every edge of color $0$ or $1$ incident to $v$ has its other end ordinary and in $S$. The path words show that $v$ has at least one such edge. If it has both, their other ends are distinct, since the only parallel colors are $1,N$.
 
-Immediately after the very first endpoint bit, suppose nine ordinary vertices had already been read. Retain just two nonadjacent ordinary vertices on the left, avoiding endpoint neighbors. On the right, project the intact endpoint onto one representative word for each of $q=0,2,3$. These three coordinates separate the colors, with nonzero coefficients, leaving rank at least two per color across the split endpoint. This again contradicts width five. Reverse the order to treat the very last endpoint bit. Hence a central cut has endpoint bits on both sides, no split, and therefore the claimed orientation, which cannot change by inclusion.
+\emph{Ordering the colors.} We choose one assignment of the ordinary bits for each color, satisfying its constraints on ordinary vertices. We order the colors so that the ordinary row bits of each assignment rule out every earlier color.
+
+If $v$ has a color-$1$ edge, use the order $0,1,N$. Otherwise use $1,0,N$. Start with the constant assignment $c$ for each $c=0,1$. If $v$ has just one of these two colors, it is unmatched in the first color, so the second assignment violates the first at $v$. If it has both, change the color-$1$ assignment to zero at both ends of the color-$1$ edge at $v$. The matching property preserves the color-$1$ constraints, while the color-$0$ neighbor of $v$ still has bit one. This breaks the color-$0$ equality within $S$.
+
+For $N$, alternate bits along each path. This satisfies the neutral inequalities and violates every color-$0$ or color-$1$ equality at $v$. If $v$ is unmatched in one of these two colors, choose the phase of the alternation to violate its required bit there as well.
+
+\emph{The minor.} Within each color the ordinary assignment determines both endpoint labels. In color zero each label equals the bit of the adjacent ordinary vertex. In colors $1,N$ the labels are $2,3$, respectively. At $A'$ choose one representative per color. If there is a row bit, use complementarity to set it to zero in all three representatives. At $A$ use both complementary representatives, indexed by their first bit $b$. This gives six full assignments $x_{i,b}$ of coefficient one, where $i=1,2,3$ follows the color order above. Use their restrictions as rows and columns in this order to form
+\[
+ M_{(i,b),(j,d)}=T\bigl(x_{i,b}|_S,\,x_{j,d}|_{S\compl}\bigr),
+ \qquad
+ M=\begin{pmatrix}I_2&*&*\\0&I_2&*\\0&0&I_2\end{pmatrix}.
+\]
+Indeed, any row bit of $A'$ is zero in all six assignments. The mixed word there therefore equals the column word, so a nonzero entry requires the column color. For $i>j$ the ordinary row bits exclude it. For $i=j$ all ordinary bits agree, fixing the required label at $A$. If $b\ne d$, the split at $A$ mixes nonempty parts of complementary words and yields neither representative of that label. Thus the diagonal blocks are identities and $\det M=1$ over every field, contradicting the rank bound.
+
+\emph{Orientation.} At any cut with at least seven ordinary vertices on each side, a split endpoint is now impossible. Indeed, we can transpose the cut if necessary so that at most one of the three bits of the other endpoint is on the row side.
+
+Immediately after the first endpoint bit in the order, its endpoint is split and the other lies wholly on the column side. The same argument shows that fewer than seven ordinary vertices precede that bit. Reversing the order transposes the cuts, so fewer than seven ordinary vertices follow the last endpoint bit. Thus every central cut has endpoint bits on both sides and neither endpoint split. The whole endpoints are opposite, and nested prefixes keep the same endpoint on the left.
 \end{proof}
 
 \begin{proposition}[Packing equivalence]\label{prop:packing}
 The tensor has an order of width at most five exactly when the instance has a packing. A successful order determines a packing.
 \end{proposition}
 \begin{proof}
-Orient the order so $s$ is on the left in the central portion. For item $a$ consider all cuts with its read count between $9$ and $9+4a$ inclusive. This item alone places at least nine ordinary vertices on each side. The clock and the item must each have a crossing edge. By \eqref{eq:colors} there is exactly one of each, they have different colors, no other item is open and the clock is outside a separator. Each read set is a prefix from an endpoint of its path, and inclusion forces the direction to persist. In particular the clock cannot jump a separator during this period.
+Orient the order so $s$ is on the left in the central portion. For item $a$ consider all cuts with its read count between $9$ and $9+4a$ inclusive. At least $(4a+18)-(9+4a)=9$ vertices of the item remain unread. Since $9\ge7$, Lemma~\ref{lem:guards} applies throughout. The clock and the item must each have a crossing edge. By \eqref{eq:colors} there is exactly one of each, they have different colors, no other item is open and the clock is outside a separator. Each read set is a prefix from an endpoint of its path, and inclusion forces the direction to persist. In particular the clock cannot jump a separator during this period.
 
 The item word is symmetric. At counts $9,11,\ldots,9+4a$ its edge colors alternate $1,0,\ldots,1$. Thus the required clock positions alternate $0,1,\ldots,0$ within one bin. The difference between final and initial positions is at least $2a$. Periods for distinct items do not overlap. Even if the clock is temporarily out of order in the gaps, its prefixes at all demand times are nested. Consecutive items may share an endpoint position. Summing position differences in one bin still gives at most $2B$. Every bin has sum at most $B$, hence exactly $B$ by the total, with three items by the size bounds.
 
@@ -467,7 +486,7 @@ Construct the TT without a packing. Store the first two bits of $s$, then use th
 
 Before $t$, the color and possible required bit determine $q$. On reading the first bit $u$ of $t$, retain only the required pair
 \[
- \bigl(u\mathbin{\mathrm{xor}}\lfloor q/2\rfloor,\ 
+ \bigl(u\mathbin{\mathrm{xor}}\lfloor q/2\rfloor,\,
        u\mathbin{\mathrm{xor}}(q\bmod 2)\bigr).
 \]
 Check and discard each bit in turn, using at most $4,2,1$ states after the successive bits of $t$. Every physical slice has at most one transition from each state. The resulting width-six train realizes exactly the prescribed entries.

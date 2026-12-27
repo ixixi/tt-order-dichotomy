@@ -16,7 +16,7 @@ def ordinaryAt (S : Finset (Axis I)) : Finset (Ordinary I) :=
   Finset.univ.filter fun v => Sum.inl v ∈ S
 
 def CentralCut (S : Finset (Axis I)) : Prop :=
-  9 ≤ (ordinaryAt S).card ∧ 9 ≤ (ordinaryAt Sᶜ).card
+  7 ≤ (ordinaryAt S).card ∧ 7 ≤ (ordinaryAt Sᶜ).card
 
 def SplitGuard (S : Finset (Axis I)) (s : Bool) : Prop :=
   (∃ i, Sum.inr (s, i) ∈ S) ∧ (∃ i, Sum.inr (s, i) ∉ S)
@@ -25,10 +25,10 @@ def Oriented (S : Finset (Axis I)) (s : Bool) : Prop :=
   ∀ i, Sum.inr (s, i) ∈ S ∧ Sum.inr (!s, i) ∉ S
 
 /-- Local input to the order argument. The other endpoint may be split
-when both sides contain at least nine ordinary vertices. -/
+when both sides contain at least seven ordinary vertices. -/
 def SplitGuardBound (K : Type) [Field K] (I : Instance) : Prop :=
-  ∀ (S : Finset (Axis I)) (s : Bool), SplitGuard S s → 9 ≤ (ordinaryAt S).card →
-    (9 ≤ (ordinaryAt Sᶜ).card ∨ ∀ i, Sum.inr (!s, i) ∉ S) → 6 ≤ cutRank (gadget K I) S
+  ∀ (S : Finset (Axis I)) (s : Bool), SplitGuard S s → 7 ≤ (ordinaryAt S).card →
+    (7 ≤ (ordinaryAt Sᶜ).card ∨ ∀ i, Sum.inr (!s, i) ∉ S) → 6 ≤ cutRank (gadget K I) S
 
 variable {S U : Finset (Axis I)} {w : List (Axis I)} {s d : Bool}
 
@@ -77,11 +77,11 @@ theorem reverse_walk (hw : Walk (cutRank (gadget K I)) 5 ∅ Finset.univ w) :
     Walk (cutRank (gadget K I)) 5 ∅ Finset.univ w.reverse := by
   simpa using walk_reverse hw (cutRank_compl (gadget K I))
 
-/-- A prefix without any endpoint bits cannot have nine ordinary vertices.
+/-- A prefix without any endpoint bits cannot have seven ordinary vertices.
 Follow the prefix forward until the first endpoint bit is inserted. -/
 theorem guard_hit (h : SplitGuardBound K I)
     (hw : Walk (cutRank (gadget K I)) 5 ∅ Finset.univ w) {t : ℕ} (ht : t ≤ w.length) :
-    9 ≤ (ordinaryAt (cutAt ∅ w t)).card → ∃ s i, Sum.inr (s, i) ∈ cutAt ∅ w t := by
+    7 ≤ (ordinaryAt (cutAt ∅ w t)).card → ∃ s i, Sum.inr (s, i) ∈ cutAt ∅ w t := by
   induction ht using Nat.decreasingInduction with
   | self =>
     intro _

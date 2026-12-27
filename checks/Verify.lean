@@ -90,6 +90,16 @@ import TTOrder
 #check TTOrder.verify_reconstruct
 #print axioms TTOrder.verify_reconstruct
 
+-- TTOrder.Rows
+#check TTOrder.extend_row
+#print axioms TTOrder.extend_row
+#check TTOrder.addCell_surjective
+#print axioms TTOrder.addCell_surjective
+#check TTOrder.extend_span
+#print axioms TTOrder.extend_span
+#check TTOrder.candidate_rank
+#print axioms TTOrder.candidate_rank
+
 -- TTOrder.Cost.Labels
 #check TTOrder.padIndex_injective
 #print axioms TTOrder.padIndex_injective
@@ -120,6 +130,36 @@ import TTOrder
 #check TTOrder.hasOrder_pad
 #print axioms TTOrder.hasOrder_pad
 
+-- TTOrder.Cost.PadTrain
+#check TTOrder.Train.Pad.bond_suffix
+#print axioms TTOrder.Train.Pad.bond_suffix
+#check TTOrder.Train.Pad.sum_oldRow
+#print axioms TTOrder.Train.Pad.sum_oldRow
+#check TTOrder.Train.Pad.step
+#print axioms TTOrder.Train.Pad.step
+#check TTOrder.Train.Pad.step_old
+#print axioms TTOrder.Train.Pad.step_old
+#check TTOrder.Train.Pad.step_fresh
+#print axioms TTOrder.Train.Pad.step_fresh
+#check TTOrder.Train.Pad.run_old
+#print axioms TTOrder.Train.Pad.run_old
+#check TTOrder.Train.Pad.support_old
+#print axioms TTOrder.Train.Pad.support_old
+#check TTOrder.Train.Pad.run_fresh
+#print axioms TTOrder.Train.Pad.run_fresh
+#check TTOrder.Train.Pad.eval_initial
+#print axioms TTOrder.Train.Pad.eval_initial
+#check TTOrder.Train.bond_pad
+#print axioms TTOrder.Train.bond_pad
+#check TTOrder.Train.bond_pad_internal
+#print axioms TTOrder.Train.bond_pad_internal
+#check TTOrder.Train.bond_pad_boundary
+#print axioms TTOrder.Train.bond_pad_boundary
+#check TTOrder.Train.bounded_pad
+#print axioms TTOrder.Train.bounded_pad
+#check TTOrder.Train.eval_pad
+#print axioms TTOrder.Train.eval_pad
+
 -- TTOrder.Upper.Project
 #check TTOrder.leftWeights_self
 #print axioms TTOrder.leftWeights_self
@@ -137,6 +177,36 @@ import TTOrder
 #print axioms TTOrder.project_walk
 #check TTOrder.single_axis_projection
 #print axioms TTOrder.single_axis_projection
+
+-- TTOrder.Upper.Witness
+#check TTOrder.small_witness
+#print axioms TTOrder.small_witness
+#check TTOrder.follows_iff
+#print axioms TTOrder.follows_iff
+#check TTOrder.Follows.requires_mem
+#print axioms TTOrder.Follows.requires_mem
+#check TTOrder.Follows.forced_mem
+#print axioms TTOrder.Follows.forced_mem
+#check TTOrder.maximal_cover
+#print axioms TTOrder.maximal_cover
+#check TTOrder.Follows.erase
+#print axioms TTOrder.Follows.erase
+#check TTOrder.implication_cube
+#print axioms TTOrder.implication_cube
+#check TTOrder.partialRank_sound
+#print axioms TTOrder.partialRank_sound
+
+-- TTOrder.Upper.Threshold
+#check TTOrder.SoundTests.cap
+#print axioms TTOrder.SoundTests.cap
+#check TTOrder.LocalGain.cap
+#print axioms TTOrder.LocalGain.cap
+#check TTOrder.capped_equality
+#print axioms TTOrder.capped_equality
+#check TTOrder.small_witness_four
+#print axioms TTOrder.small_witness_four
+#check TTOrder.implication_cube_four
+#print axioms TTOrder.implication_cube_four
 
 -- TTOrder.Algebra.Orbit
 #check TTOrder.orbitMap_apply
@@ -417,3 +487,73 @@ import TTOrder
 #print axioms TTOrder.central_orientation_of_split_bound
 #check TTOrder.orient_start_of_split_bound
 #print axioms TTOrder.orient_start_of_split_bound
+
+-- TTOrder.Clock.Boundary
+#check TTOrder.Clock.mix_self
+#print axioms TTOrder.Clock.mix_self
+#check TTOrder.Clock.decorate_label
+#print axioms TTOrder.Clock.decorate_label
+#check TTOrder.Clock.Good.sector
+#print axioms TTOrder.Clock.Good.sector
+#check TTOrder.Clock.boundary_iff
+#print axioms TTOrder.Clock.boundary_iff
+#check TTOrder.Clock.Numbered.bit_eq
+#print axioms TTOrder.Clock.Numbered.bit_eq
+#check TTOrder.Clock.Numbered.equal
+#print axioms TTOrder.Clock.Numbered.equal
+#check TTOrder.Clock.Numbered.constant
+#print axioms TTOrder.Clock.Numbered.constant
+#check TTOrder.Clock.Numbered.assign
+#print axioms TTOrder.Clock.Numbered.assign
+#check TTOrder.Clock.boundary_realize
+#print axioms TTOrder.Clock.boundary_realize
+#check TTOrder.Clock.boundary_rank
+#print axioms TTOrder.Clock.boundary_rank
+#check TTOrder.Clock.boundary_le_two
+#print axioms TTOrder.Clock.boundary_le_two
+#check TTOrder.Clock.mem_badRows
+#print axioms TTOrder.Clock.mem_badRows
+#check TTOrder.Clock.exists_safe
+#print axioms TTOrder.Clock.exists_safe
+
+-- TTOrder.Clock.Markers
+#check TTOrder.Clock.numbered_incident
+#print axioms TTOrder.Clock.numbered_incident
+#check TTOrder.Clock.numbered_distinct
+#print axioms TTOrder.Clock.numbered_distinct
+#check TTOrder.Clock.excludes_unmatched
+#print axioms TTOrder.Clock.excludes_unmatched
+#check TTOrder.Clock.excludes_edge
+#print axioms TTOrder.Clock.excludes_edge
+#check TTOrder.Clock.alternating_ne
+#print axioms TTOrder.Clock.alternating_ne
+#check TTOrder.Clock.alternating_good
+#print axioms TTOrder.Clock.alternating_good
+#check TTOrder.Clock.neutral_witness
+#print axioms TTOrder.Clock.neutral_witness
+#check TTOrder.Clock.one_witness
+#print axioms TTOrder.Clock.one_witness
+#check TTOrder.Clock.markers
+#print axioms TTOrder.Clock.markers
+
+-- TTOrder.Clock.Split
+#check TTOrder.Clock.few_or_compl
+#print axioms TTOrder.Clock.few_or_compl
+#check TTOrder.Clock.endpoint_partner
+#print axioms TTOrder.Clock.endpoint_partner
+#check TTOrder.Clock.label_of_ordinary
+#print axioms TTOrder.Clock.label_of_ordinary
+#check TTOrder.Clock.split_minor
+#print axioms TTOrder.Clock.split_minor
+#check TTOrder.Clock.split_unit_minor
+#print axioms TTOrder.Clock.split_unit_minor
+#check TTOrder.Clock.split_rank_few
+#print axioms TTOrder.Clock.split_rank_few
+#check TTOrder.SplitGuard.compl
+#print axioms TTOrder.SplitGuard.compl
+#check TTOrder.rank_split_guard_ge_six
+#print axioms TTOrder.rank_split_guard_ge_six
+#check TTOrder.central_orientation
+#print axioms TTOrder.central_orientation
+#check TTOrder.orient_start
+#print axioms TTOrder.orient_start
