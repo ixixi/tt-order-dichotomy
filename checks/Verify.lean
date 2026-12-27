@@ -250,6 +250,38 @@ import TTOrder
 #check TTOrder.small_witness_map
 #print axioms TTOrder.small_witness_map
 
+-- TTOrder.Upper.Grid.Rectangle
+#check TTOrder.Grid.pivot_factor
+#print axioms TTOrder.Grid.pivot_factor
+#check TTOrder.Grid.rectangle
+#print axioms TTOrder.Grid.rectangle
+#check TTOrder.Grid.rank_grid
+#print axioms TTOrder.Grid.rank_grid
+
+-- TTOrder.Upper.Grid.Interpolation
+#check TTOrder.Grid.interpolate
+#print axioms TTOrder.Grid.interpolate
+
+-- TTOrder.Upper.Grid
+#check TTOrder.gain_partial
+#print axioms TTOrder.gain_partial
+#check TTOrder.gain_local
+#print axioms TTOrder.gain_local
+
+-- TTOrder.Upper.Implication
+#check TTOrder.gain_map
+#print axioms TTOrder.gain_map
+#check TTOrder.witness_four
+#print axioms TTOrder.witness_four
+#check TTOrder.tensor_follows_iff
+#print axioms TTOrder.tensor_follows_iff
+#check TTOrder.eraseBlocks_subset
+#print axioms TTOrder.eraseBlocks_subset
+#check TTOrder.tensor_cube
+#print axioms TTOrder.tensor_cube
+#check TTOrder.singleton_reach
+#print axioms TTOrder.singleton_reach
+
 -- TTOrder.Algebra.Orbit
 #check TTOrder.orbitMap_apply
 #print axioms TTOrder.orbitMap_apply
@@ -701,3 +733,67 @@ import TTOrder
 #print axioms TTOrder.decode_good_order
 #check TTOrder.no_width_four
 #print axioms TTOrder.no_width_four
+
+-- TTOrder.Clock.Encode.Cut
+#check TTOrder.Encode.mem_node
+#print axioms TTOrder.Encode.mem_node
+#check TTOrder.Encode.separated
+#print axioms TTOrder.Encode.separated
+#check TTOrder.Encode.side
+#print axioms TTOrder.Encode.side
+#check TTOrder.Encode.crossing
+#print axioms TTOrder.Encode.crossing
+#check TTOrder.Encode.good_of_tracks
+#print axioms TTOrder.Encode.good_of_tracks
+#check TTOrder.Encode.closed_no_cross
+#print axioms TTOrder.Encode.closed_no_cross
+#check TTOrder.Encode.good_closed
+#print axioms TTOrder.Encode.good_closed
+#check TTOrder.Encode.good_opened
+#print axioms TTOrder.Encode.good_opened
+
+-- TTOrder.Clock.Encode.Path
+#check TTOrder.Encode.good_small
+#print axioms TTOrder.Encode.good_small
+#check TTOrder.Encode.node_start
+#print axioms TTOrder.Encode.node_start
+#check TTOrder.Encode.node_finish
+#print axioms TTOrder.Encode.node_finish
+
+-- TTOrder.Clock.Encode.Item
+#check TTOrder.Encode.ticks_step
+#print axioms TTOrder.Encode.ticks_step
+#check TTOrder.Encode.ticks_color
+#print axioms TTOrder.Encode.ticks_color
+#check TTOrder.Encode.position_lt
+#print axioms TTOrder.Encode.position_lt
+#check TTOrder.Encode.good_item
+#print axioms TTOrder.Encode.good_item
+#check TTOrder.Encode.opened_zero
+#print axioms TTOrder.Encode.opened_zero
+#check TTOrder.Encode.opened_full
+#print axioms TTOrder.Encode.opened_full
+
+-- TTOrder.Clock.Encode.Bin
+#check TTOrder.Encode.weight_le
+#print axioms TTOrder.Encode.weight_le
+#check TTOrder.Encode.within_next
+#print axioms TTOrder.Encode.within_next
+#check TTOrder.Encode.within_skip
+#print axioms TTOrder.Encode.within_skip
+#check TTOrder.Encode.weight_next
+#print axioms TTOrder.Encode.weight_next
+#check TTOrder.Encode.passed_next
+#print axioms TTOrder.Encode.passed_next
+#check TTOrder.Encode.weight_full
+#print axioms TTOrder.Encode.weight_full
+#check TTOrder.Encode.passed_full
+#print axioms TTOrder.Encode.passed_full
+
+-- TTOrder.Clock.Encode
+#check TTOrder.Encode.finish_position
+#print axioms TTOrder.Encode.finish_position
+#check TTOrder.Encode.order_fits
+#print axioms TTOrder.Encode.order_fits
+#check TTOrder.order_of_packing
+#print axioms TTOrder.order_of_packing
