@@ -2497,3 +2497,77 @@ import TTOrder
 #print axioms TTOrder.Encoding.fixed_length
 #check TTOrder.Encoding.read_fixed
 #print axioms TTOrder.Encoding.read_fixed
+
+-- TTOrder.Cost.Encoding.Header
+#check TTOrder.Encoding.shape_rights
+#print axioms TTOrder.Encoding.shape_rights
+#check TTOrder.Encoding.read_dimensions
+#print axioms TTOrder.Encoding.read_dimensions
+#check TTOrder.Encoding.read_header
+#print axioms TTOrder.Encoding.read_header
+#check TTOrder.Encoding.reject_short_header
+#print axioms TTOrder.Encoding.reject_short_header
+#check TTOrder.Encoding.read_order
+#print axioms TTOrder.Encoding.read_order
+#check TTOrder.Encoding.encode_prefix
+#print axioms TTOrder.Encoding.encode_prefix
+#check TTOrder.Encoding.encode_injective
+#print axioms TTOrder.Encoding.encode_injective
+
+-- TTOrder.Cost.Encoding.Input
+#check TTOrder.Encoding.Input.size_bounds
+#print axioms TTOrder.Encoding.Input.size_bounds
+#check TTOrder.Encoding.Input.dimensions_map
+#print axioms TTOrder.Encoding.Input.dimensions_map
+#check TTOrder.Encoding.Input.read_body
+#print axioms TTOrder.Encoding.Input.read_body
+#check TTOrder.Encoding.Input.parse_write
+#print axioms TTOrder.Encoding.Input.parse_write
+#check TTOrder.Encoding.Input.decode_write
+#print axioms TTOrder.Encoding.Input.decode_write
+#check TTOrder.Encoding.Input.decode_iff
+#print axioms TTOrder.Encoding.Input.decode_iff
+#check TTOrder.Encoding.Input.write_injective
+#print axioms TTOrder.Encoding.Input.write_injective
+#check TTOrder.Encoding.Input.reject_iff
+#print axioms TTOrder.Encoding.Input.reject_iff
+#check TTOrder.Encoding.Input.read_bounds
+#print axioms TTOrder.Encoding.Input.read_bounds
+#check TTOrder.Encoding.Input.reject_suffix
+#print axioms TTOrder.Encoding.Input.reject_suffix
+#check TTOrder.Encoding.Input.rational_bounds
+#print axioms TTOrder.Encoding.Input.rational_bounds
+
+-- TTOrder.Cost.Encoding.Order
+#check TTOrder.Encoding.rename_data
+#print axioms TTOrder.Encoding.rename_data
+#check TTOrder.Encoding.rename_encode
+#print axioms TTOrder.Encoding.rename_encode
+#check TTOrder.Encoding.rename_run
+#print axioms TTOrder.Encoding.rename_run
+#check TTOrder.Encoding.decode_order
+#print axioms TTOrder.Encoding.decode_order
+
+-- TTOrder.Upper.Search.Global
+#check TTOrder.Search.table_mono
+#print axioms TTOrder.Search.table_mono
+#check TTOrder.Search.row_mono
+#print axioms TTOrder.Search.row_mono
+#check TTOrder.Search.table_add
+#print axioms TTOrder.Search.table_add
+#check TTOrder.Search.row_add
+#print axioms TTOrder.Search.row_add
+#check TTOrder.Search.sum_rows_le
+#print axioms TTOrder.Search.sum_rows_le
+#check TTOrder.Search.component_rows
+#print axioms TTOrder.Search.component_rows
+#check TTOrder.Search.forest_rows
+#print axioms TTOrder.Search.forest_rows
+
+-- TTOrder.Cost.Encoding.Answer
+#check TTOrder.TableOutput.within
+#print axioms TTOrder.TableOutput.within
+#check TTOrder.search_tables
+#print axioms TTOrder.search_tables
+#check TTOrder.Encoding.Input.on_bits
+#print axioms TTOrder.Encoding.Input.on_bits
