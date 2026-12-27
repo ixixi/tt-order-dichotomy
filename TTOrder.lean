@@ -23,3 +23,6 @@ public import TTOrder.Cost.Oracle.Sparse
 public import TTOrder.Cost.Oracle.Sweep
 public import TTOrder.Upper.Restricted
 public import TTOrder.Cost.Oracle.Work
+public import TTOrder.Upper.Window
+public import TTOrder.Upper.Count.Intervals
+public import TTOrder.Upper.Repair.Bridge

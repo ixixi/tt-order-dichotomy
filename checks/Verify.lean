@@ -1799,3 +1799,163 @@ import TTOrder
 #print axioms TTOrder.Oracle.row_pivot
 #check TTOrder.Oracle.compressed_threshold
 #print axioms TTOrder.Oracle.compressed_threshold
+
+-- TTOrder.Upper.Window.Cuts
+#check TTOrder.Window.mem_completed
+#print axioms TTOrder.Window.mem_completed
+#check TTOrder.Window.mem_untouched
+#print axioms TTOrder.Window.mem_untouched
+#check TTOrder.Window.touched_iff
+#print axioms TTOrder.Window.touched_iff
+#check TTOrder.Window.cover
+#print axioms TTOrder.Window.cover
+#check TTOrder.Window.cover_card
+#print axioms TTOrder.Window.cover_card
+#check TTOrder.Window.completion
+#print axioms TTOrder.Window.completion
+#check TTOrder.Window.untouched_step
+#print axioms TTOrder.Window.untouched_step
+#check TTOrder.Window.of_walk
+#print axioms TTOrder.Window.of_walk
+
+-- TTOrder.Upper.Window.Candidates
+#check TTOrder.Window.left_subset
+#print axioms TTOrder.Window.left_subset
+#check TTOrder.Window.right_subset
+#print axioms TTOrder.Window.right_subset
+#check TTOrder.Window.left_frozen
+#print axioms TTOrder.Window.left_frozen
+#check TTOrder.Window.right_frozen
+#print axioms TTOrder.Window.right_frozen
+#check TTOrder.Window.disjoint
+#print axioms TTOrder.Window.disjoint
+#check TTOrder.Window.mem_candidates
+#print axioms TTOrder.Window.mem_candidates
+#check TTOrder.Window.before
+#print axioms TTOrder.Window.before
+#check TTOrder.Window.after
+#print axioms TTOrder.Window.after
+#check TTOrder.Window.outside_groups
+#print axioms TTOrder.Window.outside_groups
+#check TTOrder.Window.candidate_count
+#print axioms TTOrder.Window.candidate_count
+#check TTOrder.Window.interior
+#print axioms TTOrder.Window.interior
+#check TTOrder.Window.open_between
+#print axioms TTOrder.Window.open_between
+#check TTOrder.Window.step
+#print axioms TTOrder.Window.step
+#check TTOrder.Window.induced
+#print axioms TTOrder.Window.induced
+#check TTOrder.Window.induced_cut
+#print axioms TTOrder.Window.induced_cut
+#check TTOrder.Window.exists_open
+#print axioms TTOrder.Window.exists_open
+
+-- TTOrder.Upper.Window.Tensor
+#check TTOrder.Window.erase_rank
+#print axioms TTOrder.Window.erase_rank
+#check TTOrder.Window.project_block
+#print axioms TTOrder.Window.project_block
+#check TTOrder.Window.block_size
+#print axioms TTOrder.Window.block_size
+#check TTOrder.Window.open_subset
+#print axioms TTOrder.Window.open_subset
+#check TTOrder.Window.of_tensor
+#print axioms TTOrder.Window.of_tensor
+#check TTOrder.Window.local_bound
+#print axioms TTOrder.Window.local_bound
+#check TTOrder.Window.local_count
+#print axioms TTOrder.Window.local_count
+#check TTOrder.Window.reject
+#print axioms TTOrder.Window.reject
+#check TTOrder.Window.after_deletion
+#print axioms TTOrder.Window.after_deletion
+
+-- TTOrder.Upper.Window.Test
+#check TTOrder.Window.value_base
+#print axioms TTOrder.Window.value_base
+#check TTOrder.Window.value_residual
+#print axioms TTOrder.Window.value_residual
+#check TTOrder.Window.value_eq
+#print axioms TTOrder.Window.value_eq
+#check TTOrder.Window.test_bound
+#print axioms TTOrder.Window.test_bound
+
+-- TTOrder.Upper.Window.Context
+#check TTOrder.Window.context_separates
+#print axioms TTOrder.Window.context_separates
+#check TTOrder.Window.axes_disjoint
+#print axioms TTOrder.Window.axes_disjoint
+#check TTOrder.Window.placement_axes
+#print axioms TTOrder.Window.placement_axes
+#check TTOrder.Window.placement_context
+#print axioms TTOrder.Window.placement_context
+#check TTOrder.Window.context_bound
+#print axioms TTOrder.Window.context_bound
+
+-- TTOrder.Upper.Window.Stable
+#check TTOrder.Window.constant_candidate
+#print axioms TTOrder.Window.constant_candidate
+
+-- TTOrder.Upper.Window.Persistence
+#check TTOrder.Window.persists
+#print axioms TTOrder.Window.persists
+#check TTOrder.Window.three_candidate
+#print axioms TTOrder.Window.three_candidate
+
+-- TTOrder.Upper.Window.Whole
+#check TTOrder.Window.split_whole
+#print axioms TTOrder.Window.split_whole
+#check TTOrder.Window.rank_whole
+#print axioms TTOrder.Window.rank_whole
+
+-- TTOrder.Upper.Window
+#check TTOrder.Window.context_congr
+#print axioms TTOrder.Window.context_congr
+#check TTOrder.Window.restore_one
+#print axioms TTOrder.Window.restore_one
+
+-- TTOrder.Upper.Count.Intervals
+#check TTOrder.innerWitness_exists
+#print axioms TTOrder.innerWitness_exists
+#check TTOrder.InnerWitness.small
+#print axioms TTOrder.InnerWitness.small
+#check TTOrder.inner_branching_bound
+#print axioms TTOrder.inner_branching_bound
+#check TTOrder.total_branching_bound
+#print axioms TTOrder.total_branching_bound
+
+-- TTOrder.Upper.Repair.Path
+#check TTOrder.Repair.left_path
+#print axioms TTOrder.Repair.left_path
+#check TTOrder.Repair.right_path
+#print axioms TTOrder.Repair.right_path
+#check TTOrder.Repair.restore
+#print axioms TTOrder.Repair.restore
+
+-- TTOrder.Upper.Repair.Move
+#check TTOrder.Product.Group.empty_axes
+#print axioms TTOrder.Product.Group.empty_axes
+#check TTOrder.Product.Group.move_left
+#print axioms TTOrder.Product.Group.move_left
+#check TTOrder.Product.Group.move_right
+#print axioms TTOrder.Product.Group.move_right
+#check TTOrder.Product.Group.restore_gap
+#print axioms TTOrder.Product.Group.restore_gap
+
+-- TTOrder.Upper.Repair.Gap
+#check TTOrder.Repair.Gap.left_away
+#print axioms TTOrder.Repair.Gap.left_away
+#check TTOrder.Repair.Gap.right_away
+#print axioms TTOrder.Repair.Gap.right_away
+#check TTOrder.Repair.Gap.move
+#print axioms TTOrder.Repair.Gap.move
+#check TTOrder.Repair.Gap.next
+#print axioms TTOrder.Repair.Gap.next
+#check TTOrder.Repair.Gap.insert_path
+#print axioms TTOrder.Repair.Gap.insert_path
+
+-- TTOrder.Upper.Repair.Bridge
+#check TTOrder.Repair.bridge
+#print axioms TTOrder.Repair.bridge
