@@ -21,3 +21,5 @@ public import TTOrder.Algebra.Example
 public import TTOrder.Algebra.Switch
 public import TTOrder.Cost.Oracle.Sparse
 public import TTOrder.Cost.Oracle.Sweep
+public import TTOrder.Upper.Restricted
+public import TTOrder.Cost.Oracle.Work

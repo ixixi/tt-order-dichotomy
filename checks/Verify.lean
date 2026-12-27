@@ -1747,3 +1747,55 @@ import TTOrder
 #print axioms TTOrder.Oracle.sweep_vanish
 #check TTOrder.Oracle.sweep_nonzero
 #print axioms TTOrder.Oracle.sweep_nonzero
+
+-- TTOrder.Upper.Restricted
+#check TTOrder.factorOn_ne_zero
+#print axioms TTOrder.factorOn_ne_zero
+#check TTOrder.Restricted.mem_image
+#print axioms TTOrder.Restricted.mem_image
+#check TTOrder.Restricted.image_subset
+#print axioms TTOrder.Restricted.image_subset
+#check TTOrder.Restricted.image_univ
+#print axioms TTOrder.Restricted.image_univ
+#check TTOrder.Restricted.rank
+#print axioms TTOrder.Restricted.rank
+#check TTOrder.factorOn_rank
+#print axioms TTOrder.factorOn_rank
+#check TTOrder.factorOn_single
+#print axioms TTOrder.factorOn_single
+#check TTOrder.factorOn_walk_iff
+#print axioms TTOrder.factorOn_walk_iff
+#check TTOrder.factorOn_hasOrder_iff
+#print axioms TTOrder.factorOn_hasOrder_iff
+#check TTOrder.hasOrder_iff_factorOn
+#print axioms TTOrder.hasOrder_iff_factorOn
+#check TTOrder.factorOn_project
+#print axioms TTOrder.factorOn_project
+#check TTOrder.factorOn_concat
+#print axioms TTOrder.factorOn_concat
+
+-- TTOrder.Cost.Oracle.Menu
+#check TTOrder.Oracle.sparseRead_onto
+#print axioms TTOrder.Oracle.sparseRead_onto
+#check TTOrder.Oracle.menu_card
+#print axioms TTOrder.Oracle.menu_card
+
+-- TTOrder.Cost.Oracle.Threshold
+#check TTOrder.Oracle.table_mem
+#print axioms TTOrder.Oracle.table_mem
+#check TTOrder.Oracle.table_of_mem
+#print axioms TTOrder.Oracle.table_of_mem
+#check TTOrder.Oracle.table_det
+#print axioms TTOrder.Oracle.table_det
+#check TTOrder.Oracle.row_witness
+#print axioms TTOrder.Oracle.row_witness
+#check TTOrder.Oracle.sweep_threshold
+#print axioms TTOrder.Oracle.sweep_threshold
+
+-- TTOrder.Cost.Oracle.Work
+#check TTOrder.Oracle.trials_bound
+#print axioms TTOrder.Oracle.trials_bound
+#check TTOrder.Oracle.row_pivot
+#print axioms TTOrder.Oracle.row_pivot
+#check TTOrder.Oracle.compressed_threshold
+#print axioms TTOrder.Oracle.compressed_threshold
