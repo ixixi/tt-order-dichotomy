@@ -2,7 +2,7 @@
 
 [Preprint on Zenodo](https://doi.org/10.5281/zenodo.25687212) · [PDF](paper/main.pdf) · [TeX](paper/main.tex) · [Lean audit](checks/Verify.lean) · [Machine audit](machine/Audit.lean)
 
-**Can a permutation of the axes save one state?** Take a tensor train on binary axes with six states at every internal bond. Each slice has entries in $\{0,1\}$ and at most one $1$ per row. The cut after axis 14 has rank six, so that order really needs all six states. Deciding whether *some* order needs only five is NP-complete, even on this class of inputs.
+**Can a permutation of the axes save one state?** Take a tensor train on binary axes with six states at every internal bond. Each slice has entries in $\lbrace 0,1\rbrace$ and at most one $1$ per row. The cut after axis 14 has rank six, so that order really needs all six states. Deciding whether *some* order needs only five is NP-complete, even on this class of inputs.
 
 Drop the target width to four and there is a deterministic polynomial-time algorithm over the rationals and every fixed finite field. It handles input trains of arbitrary width. What changes between four and five?
 
