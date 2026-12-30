@@ -2,26 +2,30 @@
 
 [Preprint on Zenodo](https://doi.org/10.5281/zenodo.25687212) · [PDF](paper/main.pdf) · [TeX](paper/main.tex) · [Lean audit](checks/Verify.lean) · [Machine audit](machine/Audit.lean)
 
-Given the cores of an exact tensor train, can we permute its axes so that the same tensor has a train of width at most `b`? Equivalently, every nontrivial prefix of the new order must have matrix rank at most `b` across its cut. The input train may have arbitrary positive dimensions and bonds.
+**Can a permutation of the axes save one state?** Take a tensor train on binary axes with six states at every internal bond. Each slice has entries in $\{0,1\}$ and at most one $1$ per row. The cut after axis 14 has rank six, so that order really needs all six states. Deciding whether *some* order needs only five is NP-complete, even on this class of inputs.
 
-**Theorem 1.1** fixes a target width `b ≥ 1`. We work over the rationals with the paper's binary code or over any fixed finite field with a coefficient code and reader.
+Drop the target width to four and there is a deterministic polynomial-time algorithm over the rationals and every fixed finite field. It handles input trains of arbitrary width. What changes between four and five?
+
+## The width threshold
+
+The input lists the core slices of an exact tensor train. For any proposed order, the least possible positive bond dimension at a cut is the larger of one and the matrix rank across that cut. For $d$ binary axes the matrix has $2^d$ entries, but the rank tests run directly on the cores. The difficulty lies in choosing the order.
+
+[Theorem 1.1](paper/main.pdf) fixes the target width $b\ge1$ and uses the paper's binary code for the rationals or a coefficient code and reader for a fixed finite field. Time is measured in the bit length of the input.
 
 | Target | Result for explicit tensor trains |
 | --- | --- |
-| `1 ≤ b ≤ 4` | A deterministic polynomial-time algorithm finds a successful order and writes an exact train with every bond of minimum positive dimension in that order, or reports failure. |
-| `b ≥ 5` | Deciding whether a successful order exists is NP-complete. |
+| $1\le b\le4$ | Find an order in deterministic polynomial time and write an exact train with every bond of minimum positive dimension in that order, or report failure. |
+| $b\ge5$ | Deciding whether a successful order exists is NP-complete. |
 
-**Theorem 1.2 (Saving one state).** At `b = 5` consider a train with binary axes and six states at each internal bond. If the cut after axis 14 needs all six, can reordering make five states suffice at every cut?
+**Theorem 1.2 extends the six-state example to every fixed $b\ge5$.** Over any field with a coefficient code and reader the general decision problem is NP-hard. The restricted language is NP-complete under the following conditions on the supplied train.
 
-For every fixed `b ≥ 5` over any field with a coefficient code and reader, the general decision language is NP-hard. The restricted language is NP-complete. It consists of the yes instances whose supplied trains satisfy all the following conditions.
-
-- There are more than 14 axes, each of dimension `b−3`.
-- Each internal bond has dimension `b+1`. The cut after the first 14 axes has rank `b+1`.
+- There are more than 14 axes, each of dimension $b-3$.
+- Each internal bond has dimension $b+1$. The cut after the first 14 axes has rank $b+1$.
 - Every slice is zero-one with at most one 1 per row.
 
 The reordered train may use arbitrary cores over the field. Section 8.3 verifies the restricted language with a finite-state cut test whose acceptance table may depend on the field.
 
-A single polynomial-time many-one reduction from unary 3-Partition proves hardness for both languages (§8.2). It always prints a train satisfying the input restrictions, with at most linear output length. Only the coefficient words for zero and one depend on the field and code. For each source string, the output train admits an optimal order common to all fields. Any packing gives such an order of width `b`. If no packing exists, the supplied order is optimal with width `b+1`.
+A single polynomial-time many-one reduction from unary 3-Partition proves hardness for both languages (§8.2). It always prints a train satisfying the input restrictions, with at most linear output length. Only the coefficient words for zero and one depend on the field and code. For each source string, the output train admits an optimal order common to all fields. Any packing gives such an order of width $b$. If no packing exists, the supplied order is optimal with width $b+1$.
 
 ## Finding an order
 
