@@ -61,6 +61,8 @@ The [Palomar metadata](machine/formalization.yaml) describes the decision part o
 
 [comparator.json](machine/comparator.json) pairs [Challenge.lean](machine/TTOrderReview/Challenge.lean) and [Solution.lean](machine/TTOrderReview/Solution.lean). The challenge defines the tensor, encoding, cut ranks and general decision language without importing project definitions. Its single intentional `sorry` marks `TTOrderReview.fixed_width_dichotomy`. The solution proves that statement with no holes. It covers NP membership at every fixed positive bound, membership in P through width four and NP-completeness from width five, over the rationals and all fixed finite fields with nonempty prefix-free coefficient words. The project proofs also cover the output guarantee and Theorem 1.2.
 
+### Results by section
+
 The theorem names below are relative to their file namespaces.
 
 | Paper | Lean source and scope |
