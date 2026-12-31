@@ -47,6 +47,8 @@ Proposition 7.4 counts field operations and zero tests for reconstruction over a
 
 ## Guide to the formal statements
 
+The Lean 4 proofs of Theorems 1.1–1.3 assume no unproved external theorem. The [proof for unary 3-Partition](machine/TTOrderMachine/Unary.lean) transfers Cslib Frontier’s NP membership and NP-hardness results to the paper’s encoding. The [two audits](#reproduce-the-checks) find no transitive axiom dependencies beyond the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 [Dichotomy.lean](machine/TTOrderMachine/Dichotomy.lean) states the classification for every fixed positive target, including search and output through width four. [TestOrder.lean](machine/TTOrderMachine/TestOrder.lean) tests a proposed order, and [Permutation.lean](machine/TTOrderMachine/Permutation.lean) gives the permutation-only certificate. [Reconstruct.lean](machine/TTOrderMachine/Reconstruct.lean) writes the train with minimal bonds. [Transducer.lean](machine/TTOrderMachine/Transducer.lean) combines this reconstruction with a polynomial-time map on all strings that returns a successful order on every yes instance. It supplies the order at width one. [Low.lean](machine/TTOrderMachine/Low.lean) completes the search and reconstruction at widths two and three.
 
 [General.lean](machine/TTOrderMachine/General.lean) uses the local equations to establish NP membership and NP-completeness independently. [Complete.lean](machine/TTOrderMachine/Complete.lean) states Theorem 1.2 as `TTOrder.saving_one_state` for `b = 5 + t` over any field with a code and reader. [Paper.lean](TTOrder/Paper.lean) contains the search theorem and the rank gap `uniform_rank_gap` for the reduction.
@@ -141,7 +143,7 @@ lake build TTOrderMachine
 lake env lean Audit.lean
 ```
 
-Both audits print theorem statements and their transitive axiom dependencies. The accepted set consists of `propext`, `Classical.choice` and `Quot.sound`.
+Both audits print theorem statements and their transitive axiom dependencies.
 
 On Linux with Bash, after building both packages, run [the replay script](checks/replay.sh) from the repository root in a trusted checkout.
 
